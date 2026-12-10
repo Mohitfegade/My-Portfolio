@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next"
 import { Anton, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { siteMetadata } from "@/lib/seo";
 import "./globals.css";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
         {children}
+        <Analytics />
       </body>
     </html>
   );

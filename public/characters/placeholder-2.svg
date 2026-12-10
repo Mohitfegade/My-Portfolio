@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="none">
+  <!-- Student 2: Glasses + Cardigan + Lanyard (Laptop lid center: 124, 171 -> 62%, 57%) -->
+  <!-- Back leg -->
+  <path
+    d="M80 198L72 276H87L96 200Z"
+    fill="#D8D0C4"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Back sock + loafer -->
+  <rect x="73" y="274" width="12" height="7" fill="#FFFDF8" stroke="#14110F" stroke-width="2" />
+  <path
+    d="M66 281H89C91.5 281 93 283 93 286V288C93 289.8 91.5 291 89.5 291H64C62 291 61 289.5 61.5 287.5L63 283C63.5 281.8 64.6 281 66 281Z"
+    fill="#14110F"
+    stroke="#14110F"
+    stroke-width="2.3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Front leg -->
+  <path
+    d="M95 198L104 276H119L112 198Z"
+    fill="#D8D0C4"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Front sock + loafer -->
+  <rect x="105" y="274" width="12" height="7" fill="#FFFDF8" stroke="#14110F" stroke-width="2" />
+  <path
+    d="M103 281H127L131 286C132 288 130.8 291 128 291H102C100 291 99 289.5 99.5 287.5L100.8 283C101.2 281.8 102 281 103 281Z"
+    fill="#14110F"
+    stroke="#14110F"
+    stroke-width="2.3"
+    stroke-linejoin="round"
+  />
+  <path d="M105 285H118" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round" />
+
+  <!-- Back arm supporting laptop -->
+  <path
+    d="M108 122C118 136 122 154 120 172L108 174C108 158 104 142 97 128Z"
+    fill="#D8D0C4"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner Tee + Cardigan Torso -->
+  <path
+    d="M65 124C67 112 77 107 90 107C103 107 113 112 115 124L118 198C118 201.5 115.5 204 112 204H68C64.5 204 62 201.5 62 198L65 124Z"
+    fill="#E9E3DA"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Inner white tee V-opening -->
+  <path
+    d="M80 108L92 146L104 108Z"
+    fill="#FFFDF8"
+    stroke="#14110F"
+    stroke-width="2.3"
+    stroke-linejoin="round"
+  />
+  <!-- Cardigan placket & buttons -->
+  <path d="M92 146V204" stroke="#14110F" stroke-width="2.3" stroke-linecap="round" />
+  <circle cx="96.5" cy="158" r="2" fill="#14110F" />
+  <circle cx="96.5" cy="173" r="2" fill="#14110F" />
+  <circle cx="96.5" cy="188" r="2" fill="#14110F" />
+  <!-- Orange lanyard & badge -->
+  <path d="M84 108L90 144L99 108" stroke="#FF6A13" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="85" y="143" width="11" height="14" rx="2.5" fill="#FFFDF8" stroke="#14110F" stroke-width="2" />
+  <rect x="87.5" y="146" width="6" height="4" rx="1" fill="#FF6A13" />
+
+  <!-- Hair back layer -->
+  <path
+    d="M62 76C60 54 73 40 92 40C111 40 120 53 117 75C117 90 112 100 104 103H71C65 98 63 87 62 76Z"
+    fill="#14110F"
+  />
+  <!-- Neck & Head -->
+  <rect x="82" y="94" width="16" height="16" rx="7" fill="#D8D0C4" stroke="#14110F" stroke-width="2.5" />
+  <ellipse cx="91" cy="75" rx="22" ry="25" fill="#FFFDF8" stroke="#14110F" stroke-width="2.5" />
+  <!-- Hair bangs / side sweep -->
+  <path
+    d="M67 74C67 53 81 42 96 44C108 45 114 55 113 66C104 60 95 57 84 62C77 65 73 72 72 80C69 78 68 76 67 74Z"
+    fill="#14110F"
+  />
+  <!-- Ear -->
+  <circle cx="69" cy="79" r="5" fill="#FFFDF8" stroke="#14110F" stroke-width="2.2" />
+  <!-- Round glasses & face -->
+  <circle cx="93" cy="77" r="6.5" fill="#FFFDF8" fill-opacity="0.35" stroke="#14110F" stroke-width="2.2" />
+  <circle cx="107" cy="77" r="6" fill="#FFFDF8" fill-opacity="0.35" stroke="#14110F" stroke-width="2.2" />
+  <path d="M99.5 77H101M74 77L86.5 77" stroke="#14110F" stroke-width="2" stroke-linecap="round" />
+  <circle cx="94" cy="77" r="1.9" fill="#14110F" />
+  <circle cx="108" cy="77" r="1.9" fill="#14110F" />
+  <path d="M94 90C97.5 92.5 102 92 104.5 89.5" stroke="#14110F" stroke-width="2.1" stroke-linecap="round" />
+
+  <!-- Open Laptop (lid centered at 124, 171) -->
+  <!-- Keyboard base -->
+  <path
+    d="M91 191L106 184L142 182L129 194C127.5 195.2 125.5 195.8 123.5 195.8H94C91.2 195.8 89.5 192.8 91 191Z"
+    fill="#D8D0C4"
+    stroke="#14110F"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <!-- Laptop lid centered at 124, 171 -->
+  <g transform="rotate(-6 124 171)">
+    <rect
+      x="101"
+      y="153"
+      width="46"
+      height="36"
+      rx="5"
+      fill="#E9E3DA"
+      stroke="#14110F"
+      stroke-width="2.5"
+    />
+    <rect
+      x="105"
+      y="157"
+      width="38"
+      height="28"
+      rx="3"
+      fill="#FFFDF8"
+      stroke="#14110F"
+      stroke-width="1.5"
+      stroke-opacity="0.35"
+    />
+  </g>
+
+  <!-- Front arm & hand holding laptop -->
+  <path
+    d="M68 125C60 143 62 170 73 182C80 190 91 191 100 189L98 177C91 178 84 176 80 171C74 164 74 146 79 131Z"
+    fill="#E9E3DA"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <circle cx="99" cy="184" r="5.8" fill="#FFFDF8" stroke="#14110F" stroke-width="2.3" />
+  <circle cx="132" cy="189" r="5.5" fill="#FFFDF8" stroke="#14110F" stroke-width="2.3" />
+</svg>

@@ -1,0 +1,179 @@
+import { TOWN_PALETTE } from "@/data/projects";
+
+export type SectionDividerVariant =
+  | "hero-to-about"
+  | "about-to-skills"
+  | "skills-to-projects";
+
+export interface SectionDividerProps {
+  variant?: SectionDividerVariant;
+  className?: string;
+}
+
+export function SectionDivider({
+  variant = "hero-to-about",
+  className = "",
+}: SectionDividerProps) {
+  if (variant === "about-to-skills") {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none relative mx-auto h-9 w-full max-w-[1440px] select-none overflow-hidden bg-[var(--bg)] sm:h-10 ${className}`.trim()}
+      >
+        <svg
+          viewBox="0 0 1200 40"
+          preserveAspectRatio="none"
+          focusable="false"
+          className="block h-full w-full"
+        >
+          <rect x="0" y="18.5" width="1200" height="3" fill="#E9E3DA" />
+          <line
+            x1="0"
+            y1="20"
+            x2="1200"
+            y2="20"
+            stroke="#D8D0C4"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        <svg
+          viewBox="0 0 96 20"
+          preserveAspectRatio="xMidYMid meet"
+          focusable="false"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-5 w-24 -translate-x-1/2 -translate-y-1/2"
+        >
+          <rect
+            x="24"
+            y="4"
+            width="48"
+            height="12"
+            rx="6"
+            fill="#FAF7F2"
+            stroke="#D8D0C4"
+            strokeWidth="1.25"
+          />
+          <line
+            x1="31"
+            y1="10"
+            x2="39"
+            y2="10"
+            stroke="#BDB3A5"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <circle cx="48" cy="10" r="3" fill="#FF6A13" />
+          <line
+            x1="57"
+            y1="10"
+            x2="65"
+            y2="10"
+            stroke="#BDB3A5"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  if (variant === "skills-to-projects") {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none relative h-12 w-full select-none overflow-hidden bg-[var(--bg)] sm:h-14 ${className}`.trim()}
+      >
+        <svg
+          viewBox="0 0 1440 56"
+          preserveAspectRatio="xMidYMax slice"
+          focusable="false"
+          className="block h-full w-full"
+        >
+          {/* Distant muted roofline silhouettes */}
+          <path
+            d="M0 54 H110 V40 L132 28 L154 40 V54 H260 V36 H312 V54 H445 V38 L472 25 L499 38 V54 H640 V42 H704 V54 H840 V35 L868 23 L896 35 V54 H1035 V39 H1098 V54 H1230 V37 L1258 26 L1286 37 V54 H1440"
+            fill="#E9E3DA"
+          />
+          {/* Foreground sharper flat roofs, gables & chimneys */}
+          <path
+            d="M48 54 V43 H92 V54 M176 54 V38 L198 29 L220 38 V54 M344 54 V34 H360 V27 H368 V34 H392 V54 M540 54 V37 L566 26 L592 37 V54 M736 54 V36 H798 V54 M930 54 V39 L958 28 L986 39 V54 M1136 54 V35 H1196 V54 M1324 54 V41 H1382 V54"
+            fill="#D8D0C4"
+          />
+          <line
+            x1="0"
+            y1="54"
+            x2="1440"
+            y2="54"
+            stroke="#BDB3A5"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none relative h-10 w-full select-none overflow-hidden bg-[var(--bg)] sm:h-12 ${className}`.trim()}
+    >
+      <svg
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        focusable="false"
+        className="block h-full w-full"
+      >
+        <path
+          d="M 0 18 C 240 10, 480 26, 720 19 C 960 12, 1200 25, 1440 17 L 1440 24 C 1200 31, 960 20, 720 26 C 480 33, 240 18, 0 25 Z"
+          fill={TOWN_PALETTE.grayLight}
+        />
+        <path
+          d="M 0 24 C 240 16, 480 31, 720 24 C 960 17, 1200 29, 1440 22"
+          fill="none"
+          stroke={TOWN_PALETTE.grayMid}
+          strokeWidth="1.25"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      <svg
+        viewBox="0 0 80 16"
+        preserveAspectRatio="xMidYMid meet"
+        focusable="false"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-4 w-20 -translate-x-1/2 -translate-y-1/2"
+      >
+        <rect
+          x="26"
+          y="4"
+          width="28"
+          height="8"
+          rx="4"
+          fill={TOWN_PALETTE.bg}
+        />
+        <line
+          x1="29"
+          y1="8"
+          x2="34"
+          y2="8"
+          stroke={TOWN_PALETTE.grayMid}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <circle cx="40" cy="8" r="2.75" fill="#FF6A13" />
+        <line
+          x1="46"
+          y1="8"
+          x2="51"
+          y2="8"
+          stroke={TOWN_PALETTE.grayMid}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+export default SectionDivider;

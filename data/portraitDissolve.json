@@ -1,0 +1,43 @@
+{
+  "width": 1123,
+  "height": 1400,
+  "dissolveZone": {
+    "top": 95,
+    "bottom": 100,
+    "left": 0,
+    "right": 100
+  },
+  "outerSideFraction": 0.14,
+  "rows": [
+    {
+      "y": 95,
+      "left": 0,
+      "right": 100
+    },
+    {
+      "y": 96,
+      "left": 0,
+      "right": 100
+    },
+    {
+      "y": 97,
+      "left": 0,
+      "right": 100
+    },
+    {
+      "y": 98,
+      "left": 0,
+      "right": 100
+    },
+    {
+      "y": 99,
+      "left": 0,
+      "right": 100
+    },
+    {
+      "y": 100,
+      "left": 0,
+      "right": 100
+    }
+  ]
+}

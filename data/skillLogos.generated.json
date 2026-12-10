@@ -1,0 +1,280 @@
+[
+  {
+    "id": "html",
+    "slug": "html5",
+    "title": "HTML5",
+    "brandHex": "#E34F26",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/html5",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "css",
+    "slug": "css3",
+    "title": "Css3",
+    "brandHex": "#3D8FC6",
+    "license": "MIT",
+    "source": "https://thesvg.org/icon/css3",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "javascript",
+    "slug": "javascript",
+    "title": "JavaScript",
+    "brandHex": "#F7DF1E",
+    "license": "MIT",
+    "source": "https://thesvg.org/icon/javascript",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "react",
+    "slug": "react",
+    "title": "React",
+    "brandHex": "#61DAFB",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/react",
+    "variants": [
+      "default",
+      "mono",
+      "dark"
+    ]
+  },
+  {
+    "id": "nextjs",
+    "slug": "nextdotjs",
+    "title": "Next.js",
+    "brandHex": "#000000",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/nextdotjs",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "tailwind-css",
+    "slug": "tailwind-css",
+    "title": "Tailwind CSS",
+    "brandHex": "#06B6D4",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/tailwind-css",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "nodejs",
+    "slug": "nodedotjs",
+    "title": "Node.js",
+    "brandHex": "#5FA04E",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/nodedotjs",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "express",
+    "slug": "express",
+    "title": "Express",
+    "brandHex": "#000000",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/express",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "postman",
+    "slug": "postman",
+    "title": "Postman",
+    "brandHex": "#FF6C37",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/postman",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "mongodb",
+    "slug": "mongodb",
+    "title": "MongoDB",
+    "brandHex": "#47A248",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/mongodb",
+    "variants": [
+      "default",
+      "mono",
+      "dark"
+    ]
+  },
+  {
+    "id": "python",
+    "slug": "python",
+    "title": "Python",
+    "brandHex": "#3776AB",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/python",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "pyside6",
+    "slug": "qt",
+    "title": "Qt",
+    "brandHex": "#41CD52",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/qt",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "vercel",
+    "slug": "vercel",
+    "title": "Vercel",
+    "brandHex": "#000000",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/vercel",
+    "variants": [
+      "default",
+      "mono",
+      "dark"
+    ]
+  },
+  {
+    "id": "render",
+    "slug": "render",
+    "title": "Render",
+    "brandHex": "#000000",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/render",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "claude",
+    "slug": "claude",
+    "title": "Claude",
+    "brandHex": "#D97757",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/claude",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "slug": "openai-chatgpt",
+    "title": "OpenAI (ChatGPT, old)",
+    "brandHex": "#000000",
+    "license": "MIT",
+    "source": "https://thesvg.org/icon/openai-chatgpt",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "vscode",
+    "slug": "visual-studio-code",
+    "title": "Visual Studio Code",
+    "brandHex": "#000000",
+    "license": "MIT",
+    "source": "https://thesvg.org/icon/visual-studio-code",
+    "variants": [
+      "default"
+    ]
+  },
+  {
+    "id": "github",
+    "slug": "github",
+    "title": "GitHub",
+    "brandHex": "#181717",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/github",
+    "variants": [
+      "default",
+      "mono",
+      "dark"
+    ]
+  },
+  {
+    "id": "linkedin",
+    "slug": "linkedin-badge",
+    "title": "Linkedin",
+    "brandHex": "#0A66C2",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/linkedin-badge",
+    "variants": [
+      "default"
+    ]
+  },
+  {
+    "id": "youtube",
+    "slug": "youtube",
+    "title": "YouTube",
+    "brandHex": "#FF0000",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/youtube",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "instagram",
+    "slug": "instagram",
+    "title": "Instagram",
+    "brandHex": "#FF0069",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/instagram",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "davinci",
+    "slug": "davinci-resolve",
+    "title": "DaVinci Resolve",
+    "brandHex": "#233A51",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/davinci-resolve",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "spotify",
+    "slug": "spotify",
+    "title": "Spotify",
+    "brandHex": "#1ED760",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/spotify",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  }
+]

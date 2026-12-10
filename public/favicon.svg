@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Mohit monogram favicon">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#FAF7F2" stroke="#14110F" stroke-opacity="0.14" stroke-width="2" />
+  <!-- Bold condensed editorial 'M' -->
+  <path
+    d="M 13 48 V 16 H 22.5 L 29.5 34.5 L 36.5 16 H 46 V 48 H 39.2 V 27.5 L 32.3 45.5 H 26.7 L 19.8 27.5 V 48 H 13 Z"
+    fill="#14110F"
+  />
+  <!-- Signature accent dot '.' -->
+  <rect x="49" y="40.5" width="7.5" height="7.5" rx="1.5" fill="#FF6A13" />
+</svg>

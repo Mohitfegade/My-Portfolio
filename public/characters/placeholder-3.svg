@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="none">
+  <!-- Student 3: Cap + Varsity Jacket + High-tops (Laptop lid center: 126, 174 -> 63%, 58%) -->
+  <!-- Backpack silhouette behind shoulders -->
+  <path
+    d="M52 126C48 126 45 130 45 135V178C45 184 49 188 55 188H64V126H52Z"
+    fill="#FF6A13"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path d="M46 146H61" stroke="#14110F" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Back leg -->
+  <path
+    d="M82 197L71 275H86L97 200Z"
+    fill="#14110F"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Back high-top sneaker -->
+  <path
+    d="M68 272H88L93 286C93.8 288.5 92 291 89 291H64C61.8 291 60.5 289 61 286.8L64.5 275C65 273.2 66.4 272 68 272Z"
+    fill="#FFFDF8"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path d="M62 286H92" stroke="#14110F" stroke-width="2" stroke-linecap="round" />
+  <circle cx="75" cy="280" r="2.5" fill="#FF6A13" />
+
+  <!-- Front leg -->
+  <path
+    d="M96 197L107 275H122L113 197Z"
+    fill="#14110F"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Front high-top sneaker -->
+  <path
+    d="M104 272H124L133 284C134.5 286 133.2 291 130 291H103C100.8 291 99.5 289.2 100 287L101.8 274.8C102 273.2 103 272 104 272Z"
+    fill="#FFFDF8"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path d="M100.5 286H132" stroke="#14110F" stroke-width="2" stroke-linecap="round" />
+  <circle cx="111" cy="280" r="2.5" fill="#FF6A13" />
+
+  <!-- Back sleeve reaching to support laptop -->
+  <path
+    d="M109 124C119 138 123 156 121 174L109 176C109 160 105 144 98 130Z"
+    fill="#FFFDF8"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Varsity Jacket Torso -->
+  <path
+    d="M64 126C66 114 76 108 91 108C106 108 116 114 118 126L120 197C120 200.5 117 203 113 203H66C62 203 59 200.5 59 197L64 126Z"
+    fill="#D8D0C4"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Center snap strip + hem band -->
+  <path d="M94 114V203" stroke="#14110F" stroke-width="2.2" stroke-linecap="round" />
+  <rect x="60" y="193" width="59" height="10" rx="3" fill="#FFFDF8" stroke="#14110F" stroke-width="2.2" />
+  <path d="M62 198H117" stroke="#FF6A13" stroke-width="2.2" />
+  <!-- Collar band -->
+  <path
+    d="M78 109C84 116 98 116 104 109"
+    stroke="#14110F"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M79 109C84 115 97 115 103 109"
+    stroke="#FF6A13"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <!-- Chest patch -->
+  <rect x="72" y="130" width="14" height="14" rx="3" fill="#FFFDF8" stroke="#14110F" stroke-width="2" />
+  <path d="M76 137H82M79 134V140" stroke="#FF6A13" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Neck & Head -->
+  <rect x="83" y="96" width="16" height="16" rx="7" fill="#E9E3DA" stroke="#14110F" stroke-width="2.5" />
+  <!-- Curly hair puff behind cap -->
+  <circle cx="67" cy="68" r="10" fill="#14110F" />
+  <circle cx="65" cy="79" r="8" fill="#14110F" />
+  <circle cx="74" cy="56" r="10" fill="#14110F" />
+  <ellipse cx="92" cy="77" rx="22" ry="25" fill="#E9E3DA" stroke="#14110F" stroke-width="2.5" />
+  <!-- Hair curls along forehead -->
+  <path
+    d="M70 67C74 58 84 55 96 57C104 58 110 61 113 67C107 65 98 64 89 65C82 66 76 69 72 74Z"
+    fill="#14110F"
+  />
+  <!-- Ear -->
+  <circle cx="70" cy="80" r="5" fill="#E9E3DA" stroke="#14110F" stroke-width="2.2" />
+  <!-- Cap facing forward/right -->
+  <path
+    d="M69 59C71 42 84 34 97 36C109 38 115 47 115 58Z"
+    fill="#FFFDF8"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M72 58H124C126.5 58 127.5 61 124.5 62.5C116 65 102 64 88 62Z"
+    fill="#FF6A13"
+    stroke="#14110F"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <circle cx="92" cy="36" r="2.5" fill="#FF6A13" stroke="#14110F" stroke-width="1.8" />
+  <!-- Smile & eyes -->
+  <circle cx="96" cy="78" r="2.2" fill="#14110F" />
+  <circle cx="107" cy="78" r="2.2" fill="#14110F" />
+  <path d="M95 89C98.5 92.5 103.5 92.5 106.5 89" stroke="#14110F" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- Open Laptop (lid centered at 126, 174) -->
+  <!-- Keyboard base -->
+  <path
+    d="M93 194L108 187L144 185L131 197C129.5 198.2 127.5 198.8 125.5 198.8H96C93.2 198.8 91.5 195.8 93 194Z"
+    fill="#D8D0C4"
+    stroke="#14110F"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <!-- Laptop lid centered at 126, 174 -->
+  <g transform="rotate(-7 126 174)">
+    <rect
+      x="103"
+      y="156"
+      width="46"
+      height="36"
+      rx="5"
+      fill="#FFFDF8"
+      stroke="#14110F"
+      stroke-width="2.5"
+    />
+    <rect
+      x="107"
+      y="160"
+      width="38"
+      height="28"
+      rx="3"
+      fill="#E9E3DA"
+      stroke="#14110F"
+      stroke-width="1.5"
+      stroke-opacity="0.35"
+    />
+  </g>
+
+  <!-- Front varsity sleeve & hand -->
+  <path
+    d="M68 126C60 144 62 172 74 184C81 192 92 193 101 191L99 179C92 180 85 178 81 173C75 166 74 147 79 132Z"
+    fill="#FFFDF8"
+    stroke="#14110F"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path d="M96 180L98 191" stroke="#FF6A13" stroke-width="3" stroke-linecap="round" />
+  <circle cx="101" cy="186" r="5.8" fill="#E9E3DA" stroke="#14110F" stroke-width="2.3" />
+  <circle cx="134" cy="192" r="5.5" fill="#E9E3DA" stroke="#14110F" stroke-width="2.3" />
+</svg>

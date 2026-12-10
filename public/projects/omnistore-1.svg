@@ -1,0 +1,103 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="750" fill="#FAF7F2"/>
+
+  <!-- Desktop App Frame (Windows PySide6 Style) -->
+  <rect x="44" y="36" width="1112" height="678" rx="12" fill="#FFFDF8" stroke="#14110F" stroke-width="2"/>
+  <path d="M44 48C44 41.3726 49.3726 36 56 36H1144C1150.63 36 1156 41.3726 1156 48V78H44V48Z" fill="#E9E3DA"/>
+  <line x1="44" y1="78" x2="1156" y2="78" stroke="#14110F" stroke-width="2"/>
+  <rect x="64" y="48" width="18" height="18" rx="4" fill="#0F766E"/>
+  <text x="92" y="62" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="13">OmniStore — Windows Disk Analyzer</text>
+  <!-- Windows Min / Max / Close Controls -->
+  <line x1="1062" y1="58" x2="1074" y2="58" stroke="#14110F" stroke-width="1.8"/>
+  <rect x="1092" y="51" width="12" height="12" stroke="#14110F" stroke-width="1.8"/>
+  <line x1="1122" y1="51" x2="1134" y2="63" stroke="#14110F" stroke-width="1.8"/>
+  <line x1="1134" y1="51" x2="1122" y2="63" stroke="#14110F" stroke-width="1.8"/>
+
+  <!-- Left Drives Sidebar -->
+  <rect x="44" y="78" width="236" height="636" fill="#FAF7F2"/>
+  <line x1="280" y1="78" x2="280" y2="714" stroke="#D8D0C4" stroke-width="1.5"/>
+  <text x="68" y="114" fill="#14110F" fill-opacity="0.55" font-family="monospace" font-weight="700" font-size="11">LOCAL VOLUMES</text>
+
+  <!-- Drive C (Active) -->
+  <rect x="64" y="130" width="196" height="72" rx="10" fill="#FFFDF8" stroke="#0F766E" stroke-width="2"/>
+  <text x="80" y="154" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Local Disk (C:)</text>
+  <text x="80" y="172" fill="#14110F" fill-opacity="0.6" font-family="monospace" font-size="11">412 GB / 512 GB</text>
+  <rect x="80" y="182" width="164" height="8" rx="4" fill="#E9E3DA"/>
+  <rect x="80" y="182" width="132" height="8" rx="4" fill="#0F766E"/>
+
+  <!-- Drive D -->
+  <rect x="64" y="216" width="196" height="72" rx="10" fill="#FFFDF8" stroke="#D8D0C4" stroke-width="1.5"/>
+  <text x="80" y="240" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Projects (D:)</text>
+  <text x="80" y="258" fill="#14110F" fill-opacity="0.6" font-family="monospace" font-size="11">540 GB / 1.0 TB</text>
+  <rect x="80" y="268" width="164" height="8" rx="4" fill="#E9E3DA"/>
+  <rect x="80" y="268" width="88" height="8" rx="4" fill="#14110F"/>
+
+  <!-- Quick Views -->
+  <text x="68" y="330" fill="#14110F" fill-opacity="0.55" font-family="monospace" font-weight="700" font-size="11">ANALYZER</text>
+  <rect x="64" y="346" width="196" height="34" rx="8" fill="#0F766E"/>
+  <text x="84" y="368" fill="#FFFDF8" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Storage Map</text>
+  <rect x="64" y="388" width="196" height="34" rx="8" fill="#FAF7F2"/>
+  <text x="84" y="410" fill="#14110F" font-family="system-ui, sans-serif" font-size="13">Large Files (&gt;500MB)</text>
+  <rect x="64" y="430" width="196" height="34" rx="8" fill="#FAF7F2"/>
+  <text x="84" y="452" fill="#14110F" font-family="system-ui, sans-serif" font-size="13">Cleanup Queue</text>
+
+  <!-- Main Workspace Header -->
+  <text x="310" y="124" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="22">C:\ Storage Overview</text>
+  <rect x="974" y="98" width="150" height="36" rx="8" fill="#0F766E"/>
+  <text x="1049" y="121" text-anchor="middle" fill="#FFFDF8" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Rescan Drive</text>
+
+  <!-- Segmented Storage Bar -->
+  <rect x="310" y="150" width="814" height="64" rx="12" fill="#FAF7F2" stroke="#D8D0C4" stroke-width="1.5"/>
+  <rect x="328" y="168" width="310" height="18" rx="4" fill="#0F766E"/>
+  <rect x="642" y="168" width="188" height="18" rx="4" fill="#14110F"/>
+  <rect x="834" y="168" width="118" height="18" rx="4" fill="#BDB3A5"/>
+  <rect x="956" y="168" width="150" height="18" rx="4" fill="#E9E3DA"/>
+  <text x="328" y="204" fill="#0F766E" font-family="monospace" font-weight="700" font-size="11">Apps &amp; Builds 186 GB</text>
+  <text x="518" y="204" fill="#14110F" font-family="monospace" font-size="11">System 118 GB</text>
+  <text x="668" y="204" fill="#14110F" fill-opacity="0.7" font-family="monospace" font-size="11">Media 72 GB</text>
+  <text x="802" y="204" fill="#14110F" fill-opacity="0.55" font-family="monospace" font-size="11">Caches 36 GB</text>
+
+  <!-- Treemap Grid Visualization -->
+  <rect x="310" y="234" width="814" height="270" rx="12" fill="#E9E3DA" stroke="#14110F" stroke-width="1.5"/>
+  <rect x="322" y="246" width="376" height="246" rx="8" fill="#0F766E"/>
+  <text x="342" y="278" fill="#FFFDF8" font-family="system-ui, sans-serif" font-weight="700" font-size="16">C:\Users\Mohit\Dev</text>
+  <text x="342" y="300" fill="#FFFDF8" fill-opacity="0.8" font-family="monospace" font-size="12">148.4 GB · node_modules &amp; venvs</text>
+
+  <rect x="708" y="246" width="236" height="134" rx="8" fill="#14110F"/>
+  <text x="726" y="276" fill="#FFFDF8" font-family="system-ui, sans-serif" font-weight="700" font-size="14">C:\Windows</text>
+  <text x="726" y="296" fill="#FFFDF8" fill-opacity="0.75" font-family="monospace" font-size="11">94.2 GB</text>
+
+  <rect x="954" y="246" width="158" height="134" rx="8" fill="#FFFDF8" stroke="#14110F" stroke-width="1.5"/>
+  <text x="970" y="276" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Downloads</text>
+  <text x="970" y="296" fill="#0F766E" font-family="monospace" font-weight="700" font-size="11">48.6 GB</text>
+
+  <rect x="708" y="390" width="200" height="102" rx="8" fill="#FFFDF8" stroke="#14110F" stroke-width="1.5"/>
+  <text x="724" y="420" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="14">AppData\Local</text>
+  <text x="724" y="440" fill="#14110F" fill-opacity="0.65" font-family="monospace" font-size="11">38.1 GB</text>
+
+  <rect x="918" y="390" width="194" height="102" rx="8" fill="#D8D0C4" stroke="#14110F" stroke-width="1.5"/>
+  <text x="934" y="420" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Temp &amp; Cache</text>
+  <text x="934" y="440" fill="#0F766E" font-family="monospace" font-weight="700" font-size="11">24.8 GB reclaimable</text>
+
+  <!-- Bottom Top Folders Table -->
+  <rect x="310" y="522" width="814" height="168" rx="12" fill="#FFFDF8" stroke="#D8D0C4" stroke-width="1.5"/>
+  <text x="330" y="552" fill="#14110F" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Heaviest Directories</text>
+  <line x1="310" y1="566" x2="1124" y2="566" stroke="#E9E3DA"/>
+
+  <text x="330" y="594" fill="#14110F" font-family="monospace" font-size="12">C:\Users\Mohit\Dev\archive\node_modules</text>
+  <rect x="740" y="584" width="210" height="10" rx="5" fill="#E9E3DA"/>
+  <rect x="740" y="584" width="164" height="10" rx="5" fill="#0F766E"/>
+  <text x="1102" y="594" text-anchor="end" fill="#14110F" font-family="monospace" font-weight="700" font-size="12">32.4 GB</text>
+
+  <line x1="310" y1="612" x2="1124" y2="612" stroke="#E9E3DA"/>
+  <text x="330" y="640" fill="#14110F" font-family="monospace" font-size="12">C:\Users\Mohit\Downloads\iso-images</text>
+  <rect x="740" y="630" width="210" height="10" rx="5" fill="#E9E3DA"/>
+  <rect x="740" y="630" width="122" height="10" rx="5" fill="#0F766E"/>
+  <text x="1102" y="640" text-anchor="end" fill="#14110F" font-family="monospace" font-weight="700" font-size="12">24.1 GB</text>
+
+  <text x="330" y="674" fill="#14110F" font-family="monospace" font-size="12">C:\Users\Mohit\AppData\Local\pip\cache</text>
+  <rect x="740" y="664" width="210" height="10" rx="5" fill="#E9E3DA"/>
+  <rect x="740" y="664" width="84" height="10" rx="5" fill="#14110F"/>
+  <text x="1102" y="674" text-anchor="end" fill="#14110F" font-family="monospace" font-weight="700" font-size="12">14.8 GB</text>
+</svg>

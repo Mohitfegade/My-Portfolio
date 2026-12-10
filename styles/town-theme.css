@@ -1,0 +1,263 @@
+/* ==========================================================================
+ * Work Town Scene Theme Tokens & Day/Evening Transitions
+ * Default time: "evening" (overridden by [data-time="day"] or [data-time="evening"])
+ * ========================================================================== */
+
+[data-time="day"] {
+  /* Sky (6 flat bands top -> horizon) */
+  --town-sky-1: #F3ECE2;
+  --town-sky-2: #F3ECE2;
+  --town-sky-3: #F7F2EA;
+  --town-sky-4: #F7F2EA;
+  --town-sky-5: #FAF7F2;
+  --town-sky-6: #FAF7F2;
+
+  /* Celestial */
+  --town-sun-fill: #FFB36B;
+  --town-sun-opacity: 0;
+  --town-moon-fill: #FFF3D6;
+  --town-moon-opacity: 0;
+  --town-star-fill: #FFF3D6;
+  --town-star-opacity: 0;
+
+  /* Clouds */
+  --town-cloud-top: #FFFDF8;
+  --town-cloud-under: #E9E3DA;
+  --town-cloud-mid: #D8D0C4;
+
+  /* Hills & Distant Skyline */
+  --town-hill-back: #E5DDD1;
+  --town-hill-front: #DCD3C5;
+  --town-skyline-back: #E5DDD1;
+  --town-skyline-front: #DCD3C5;
+  --town-skyline-window: #FFE9B0;
+  --town-skyline-window-opacity: 0;
+
+  /* Swifts / Birds */
+  --town-bird-fill: #8E8477;
+
+  /* Core Ink & Surfaces */
+  --town-bg: #FAF7F2;
+  --town-cream: #FFFDF8;
+  --town-cream-shadow: #E9E3DA;
+  --town-ink: #14110F;
+  --town-roof-ink: #231E1B;
+  --town-accent: #FF6A13;
+  --town-gray-light: #E9E3DA;
+  --town-gray-mid: #D8D0C4;
+  --town-gray-dark: #BDB3A5;
+
+  /* Palette Faces (Day) */
+  --town-terracotta: #C9795A;
+  --town-terracotta-shadow: #B06346;
+  --town-sage: #A9B8A0;
+  --town-sage-shadow: #91A387;
+  --town-deep-sage: #7E9275;
+  --town-deep-sage-shadow: #687B60;
+  --town-dusty-blue: #9DB1C3;
+  --town-dusty-blue-shadow: #8399AE;
+  --town-mustard: #E0B25A;
+  --town-mustard-shadow: #C69A44;
+  --town-blush: #E8C4B0;
+  --town-blush-shadow: #D1AA94;
+
+  /* Stylized Trees */
+  --town-tree-back: #7E9275;
+  --town-tree-front: #A9B8A0;
+  --town-tree-shadow: #687B60;
+  --town-tree-rim: #FFFDF8;
+  --town-tree-rim-opacity: 0;
+
+  /* Windows */
+  --town-window-unlit: #14110F;
+  --town-window-lit: #FCD34D;
+  --town-window-core: #FDE68A;
+  --town-window-tv: #8FB4FF;
+
+  /* Ground, Road & Shadows */
+  --town-pavement: #E9E3DA;
+  --town-pavement-seam: #D8D0C4;
+  --town-pavement-curb: #D8D0C4;
+  --town-pavement-curb-shadow: #BDB3A5;
+  --town-road: #26211E;
+  --town-road-edge: #14110F;
+  --town-road-dash: #FFFDF8;
+  --town-crosswalk: #FFFDF8;
+  --town-shadow-color: #14110F;
+  --town-shadow-opacity: 0.09;
+  --town-ground-shadow-opacity: 0.06;
+
+  /* Lamps & Light Pools */
+  --town-lamp-head: #FFFDF8;
+  --town-lamp-glow: #FFD38A;
+  --town-lamp-halo-opacity: 0;
+  --town-light-pool: #F2B97A;
+  --town-light-pool-opacity: 0;
+
+  /* Atmosphere & Overlay */
+  --town-shaft-fill: #FFFDF8;
+  --town-shaft-opacity: 0.06;
+  --town-dusk-overlay: #4A3A78;
+  --town-dusk-opacity: 0;
+  --town-vignette-fill: #14110F;
+  --town-vignette-opacity: 0.045;
+  --town-glow-active: #FFB347;
+  --town-neon-accent: #FF6A13;
+  --town-headlight-opacity: 0;
+  --town-dimmed-shade-opacity: 0;
+}
+
+[data-time="evening"] {
+  /* Sky (6 flat bands top -> horizon) */
+  --town-sky-1: #2B2A55;
+  --town-sky-2: #3E3A73;
+  --town-sky-3: #6A4C86;
+  --town-sky-4: #A6598A;
+  --town-sky-5: #E0766F;
+  --town-sky-6: #F7A66B;
+
+  /* Celestial */
+  --town-sun-fill: #FFB36B;
+  --town-sun-opacity: 1;
+  --town-moon-fill: #FFF3D6;
+  --town-moon-opacity: 1;
+  --town-star-fill: #FFF3D6;
+  --town-star-opacity: 0.92;
+
+  /* Clouds (purple tops, warm coral undersides) */
+  --town-cloud-top: #7A5B8F;
+  --town-cloud-under: #E58F7A;
+  --town-cloud-mid: #B47285;
+
+  /* Hills & Distant Skyline */
+  --town-hill-back: #5A4A78;
+  --town-hill-front: #43395F;
+  --town-skyline-back: #6B4D76;
+  --town-skyline-front: #7C5A82;
+  --town-skyline-window: #FFE9B0;
+  --town-skyline-window-opacity: 0.85;
+
+  /* Swifts / Birds */
+  --town-bird-fill: #2B2446;
+
+  /* Core Ink & Surfaces */
+  --town-bg: #2B2A55;
+  --town-cream: #FBE4D1;
+  --town-cream-shadow: #827C8E;
+  --town-ink: #1B1730;
+  --town-roof-ink: #1B1730;
+  --town-accent: #FB7B2C;
+  --town-gray-light: #ECD2BB;
+  --town-gray-mid: #7A7384;
+  --town-gray-dark: #6E6676;
+
+  /* Palette Faces: lit = mix(day, #F2A56B, 0.28); shadow = mix(dayShadow, #2E2750, 0.55) */
+  --town-terracotta: #D4855F;
+  --town-terracotta-shadow: #69424C;
+  --town-sage: #BDB391;
+  --town-sage-shadow: #5B5F69;
+  --town-deep-sage: #9E9772;
+  --town-deep-sage-shadow: #484D57;
+  --town-dusty-blue: #B5AEAA;
+  --town-dusty-blue-shadow: #545A7A;
+  --town-mustard: #E5AE5F;
+  --town-mustard-shadow: #725B4B;
+  --town-blush: #EBBB9D;
+  --town-blush-shadow: #77626F;
+
+  /* Stylized Trees (deeper evening green + warm rim on left) */
+  --town-tree-back: #3B4958;
+  --town-tree-front: #4F626A;
+  --town-tree-shadow: #2B3544;
+  --town-tree-rim: #F2A56B;
+  --town-tree-rim-opacity: 0.55;
+
+  /* Windows */
+  --town-window-unlit: #2A2442;
+  --town-window-lit: #FFC76B;
+  --town-window-core: #FFE9B0;
+  --town-window-tv: #8FB4FF;
+
+  /* Ground, Road & Long Shadows to the Right */
+  --town-pavement: #6E5F78;
+  --town-pavement-seam: #5B4E66;
+  --town-pavement-curb: #54475F;
+  --town-pavement-curb-shadow: #3E3349;
+  --town-road: #2B2630;
+  --town-road-edge: #1B1730;
+  --town-road-dash: #D8C7CE;
+  --town-crosswalk: #D8C7CE;
+  --town-shadow-color: #2E2750;
+  --town-shadow-opacity: 0.35;
+  --town-ground-shadow-opacity: 0.35;
+
+  /* Lamps & Light Pools */
+  --town-lamp-head: #FFE9B0;
+  --town-lamp-glow: #FFD38A;
+  --town-lamp-halo-opacity: 0.5;
+  --town-light-pool: #F2B97A;
+  --town-light-pool-opacity: 0.35;
+
+  /* Atmosphere & Overlay */
+  --town-shaft-fill: #FFB36B;
+  --town-shaft-opacity: 0.06;
+  --town-dusk-overlay: #4A3A78;
+  --town-dusk-opacity: 0.1;
+  --town-vignette-fill: #1B1730;
+  --town-vignette-opacity: 0.16;
+  --town-glow-active: #FFB347;
+  --town-neon-accent: #FF6A13;
+  --town-headlight-opacity: 0.85;
+  --town-dimmed-shade-opacity: 0.14;
+}
+
+/* Smooth 900ms theme transitions across scene shapes without lagging interactive glow opacity */
+[data-time] svg path:not([data-fast-fade="true"]),
+[data-time] svg rect:not([data-fast-fade="true"]),
+[data-time] svg circle:not([data-fast-fade="true"]),
+[data-time] svg ellipse:not([data-fast-fade="true"]),
+[data-time] svg polygon:not([data-fast-fade="true"]),
+[data-time] svg line:not([data-fast-fade="true"]),
+[data-time] svg stop:not([data-fast-fade="true"]) {
+  transition-property: fill, stroke, stop-color, opacity;
+  transition-duration: 900ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-time] [data-town-transition="fill"] {
+  transition-property: fill, stroke, stop-color;
+  transition-duration: 900ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes townGlowPulse {
+  0%,
+  100% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.town-glow-pulse {
+  animation: townGlowPulse 3s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-time] svg path,
+  [data-time] svg rect,
+  [data-time] svg circle,
+  [data-time] svg ellipse,
+  [data-time] svg polygon,
+  [data-time] svg line,
+  [data-time] svg stop,
+  [data-time] [data-town-transition="fill"] {
+    transition-duration: 200ms !important;
+  }
+
+  .town-glow-pulse {
+    animation: none !important;
+  }
+}

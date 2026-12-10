@@ -1,0 +1,121 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 3687 >>
+stream
+0.078 0.067 0.059 rg
+0.078 0.067 0.059 RG
+BT /F2 26 Tf 1 0 0 1 48 782 Tm (MOHIT) Tj ET
+1 0.416 0.075 rg
+BT /F2 26 Tf 1 0 0 1 142 782 Tm (.) Tj ET
+0.078 0.067 0.059 rg
+BT /F1 11 Tf 1 0 0 1 48 760 Tm (Full-Stack Developer  |  Pune, India  |  Build Your Legacy) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 743 Tm (Email: mohit@example.com   |   GitHub: github.com/mohit   |   LinkedIn: linkedin.com/in/mohit) Tj ET
+1.2 w 48 730 m 547 730 l S
+BT /F2 11 Tf 1 0 0 1 48 706 Tm (PROFILE) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 688 Tm (Full-stack product engineer based in Pune, India specializing in Next.js, TypeScript,) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 674 Tm (and resilient system architecture. Focused on high-craft web interfaces, developer tooling,) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 660 Tm (and community-driven technical leadership. Currently available for software engineering internships.) Tj ET
+0.5 w 48 644 m 547 644 l S
+BT /F2 11 Tf 1 0 0 1 48 622 Tm (COMMUNITY & LEADERSHIP) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 602 Tm (Google Student Ambassador) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 440 602 Tm (Pune, India  |  2025 - 2026) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 586 Tm (- Organized campus developer workshops on modern web architecture, Cloud, and AI tooling.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 572 Tm (- Mentored 200+ student builders from ideation through deployment in hands-on study jams.) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 548 Tm (GDG Pune - Active Organizer & Speaker) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 440 548 Tm (Pune, India  |  2024 - 2026) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 532 Tm (- Co-hosted community tech meetups and DevFest tracks focused on Next.js and Web Performance.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 518 Tm (- Collaborated with regional engineers to run live code reviews and system design clinics.) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 494 Tm (Postman Student Expert) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 440 494 Tm (Remote / Pune  |  2024 - 2026) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 478 Tm (- Delivered API design, automated contract testing, and collection workflow sessions.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 464 Tm (- Authored reusable REST and GraphQL starter workspaces for student hackathon teams.) Tj ET
+0.5 w 48 446 m 547 446 l S
+BT /F2 11 Tf 1 0 0 1 48 424 Tm (SELECTED ENGINEERING PROJECTS) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 404 Tm (Editorial Portfolio & Motion Engine \(Next.js App Router, TypeScript, Framer Motion\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 388 Tm (- Engineered a 60fps interactive editorial portfolio with layered z-index architecture and) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 374 Tm (  spring-based cursor spotlighting while maintaining full reduced-motion accessibility.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 360 Tm (- Structured strict data/UI separation, Tailwind v4 CSS design tokens, and Vercel-ready builds.) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 334 Tm (PulseAPI - Distributed API Telemetry & Latency Monitor \(TypeScript, Node.js, PostgreSQL\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 318 Tm (- Designed multi-region health probe workers ingesting P95/P99 latency metrics in real time.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 304 Tm (- Implemented sliding-window alerting rules and OpenAPI schema drift detection.) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 278 Tm (CampusGrid - Event & Study Jam Platform \(Next.js, Tailwind CSS, Prisma\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 262 Tm (- Built registration, QR check-in, and speaker scheduling workflows serving 1,200+ attendees.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 248 Tm (- Reduced cold-start page transitions via server components and edge-cached schedule feeds.) Tj ET
+0.5 w 48 68 m 547 68 l S
+BT /F1 8.5 Tf 1 0 0 1 48 52 Tm (Mohit  |  Full-Stack Developer  |  Pune, India) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 495 52 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 2569 >>
+stream
+0.078 0.067 0.059 rg
+0.078 0.067 0.059 RG
+BT /F2 14 Tf 1 0 0 1 48 782 Tm (MOHIT  -  CURRICULUM VITAE \(CONTINUED\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 764 Tm (Full-Stack Developer  |  Pune, India  |  mohit@example.com) Tj ET
+1 w 48 750 m 547 750 l S
+BT /F2 11 Tf 1 0 0 1 48 724 Tm (TECHNICAL SKILLS & ARCHITECTURE) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 48 704 Tm (Languages & Core:) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 168 704 Tm (TypeScript, JavaScript \(ES2024\), Python, SQL, HTML5, CSS3) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 48 686 Tm (Frontend & Motion:) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 168 686 Tm (Next.js \(App Router\), React 19, Tailwind CSS v4, Framer Motion, WCAG 2.2 A11y) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 48 668 Tm (Backend & APIs:) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 168 668 Tm (Node.js, RESTful API Design, GraphQL, OpenAPI, Postman Test Suites, Auth) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 48 650 Tm (Data & Infrastructure:) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 168 650 Tm (PostgreSQL, Redis, Prisma, Docker, GitHub Actions, Vercel Edge Deployment) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 48 632 Tm (Engineering Focus:) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 168 632 Tm (System Architecture, Product Engineering, Core Web Vitals, Design Systems) Tj ET
+0.5 w 48 612 m 547 612 l S
+BT /F2 11 Tf 1 0 0 1 48 588 Tm (EDUCATION) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 568 Tm (Bachelor of Engineering / Technology in Computer Science) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 440 568 Tm (Pune, India  |  2023 - 2027) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 552 Tm (- Relevant Coursework: Data Structures, Operating Systems, Computer Networks, DBMS.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 538 Tm (- Active technical lead for campus developer chapters and inter-collegiate hackathons.) Tj ET
+0.5 w 48 518 m 547 518 l S
+BT /F2 11 Tf 1 0 0 1 48 494 Tm (CREDENTIALS & RECOGNITION) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 474 Tm (- Google Student Ambassador - Campus Developer Advocacy & Technical Enablement) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 458 Tm (- GDG Pune - Community Speaker & Workshop Facilitator) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 58 442 Tm (- Postman Student Expert - API Fundamentals, Testing & Automation) Tj ET
+0.5 w 48 420 m 547 420 l S
+BT /F2 11 Tf 1 0 0 1 48 396 Tm (AVAILABILITY) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 376 Tm (Available for Software Engineering & Full-Stack Product Internships \(2026\).) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 360 Tm (Open to on-site roles in Pune / Bengaluru or remote engineering teams worldwide.) Tj ET
+0.5 w 48 68 m 547 68 l S
+BT /F1 8.5 Tf 1 0 0 1 48 52 Tm (Mohit  |  Placeholder CV generated for portfolio preview) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 495 52 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000393 00000 n 
+0000000463 00000 n 
+0000000538 00000 n 
+0000004277 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+6898
+%%EOF

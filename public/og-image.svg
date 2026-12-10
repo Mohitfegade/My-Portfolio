@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="Mohit — Full-stack developer in Pune, India. Build Your Legacy.">
+  <defs>
+    <radialGradient id="og-glow" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#FF6A13" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Warm White Editorial Canvas -->
+  <rect width="1200" height="630" fill="#FAF7F2" />
+  <rect width="1200" height="630" fill="url(#og-glow)" />
+
+  <!-- Outer Editorial Frame -->
+  <rect x="36" y="36" width="1128" height="558" rx="20" fill="#FFFDF8" fill-opacity="0.6" stroke="#14110F" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Top Bar Metadata -->
+  <text x="84" y="102" fill="#14110F" fill-opacity="0.65" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" letter-spacing="3">
+    PORTFOLIO · 2026
+  </text>
+
+  <!-- Top-Right Monogram Mark -->
+  <g transform="translate(1056, 68)">
+    <rect width="56" height="56" rx="10" fill="#FAF7F2" stroke="#14110F" stroke-opacity="0.16" stroke-width="2" />
+    <path
+      d="M 11 42 V 14 H 19.5 L 25.8 30.2 L 32.1 14 H 40.6 V 42 H 34.6 V 24.2 L 28.4 39.8 H 23.2 L 17 24.2 V 42 H 11 Z"
+      fill="#14110F"
+    />
+    <rect x="43.5" y="35.2" width="6.8" height="6.8" rx="1.4" fill="#FF6A13" />
+  </g>
+
+  <!-- Divider Hairline -->
+  <line x1="84" y1="142" x2="1116" y2="142" stroke="#14110F" stroke-opacity="0.12" stroke-width="1.5" />
+
+  <!-- Giant Display Name -->
+  <text x="80" y="328" fill="#14110F" font-family="'Anton', Impact, 'Arial Black', sans-serif" font-size="188" font-weight="400" letter-spacing="-2">
+    MOHIT
+  </text>
+
+  <!-- Role & Location -->
+  <text x="86" y="388" fill="#14110F" fill-opacity="0.78" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="34" font-weight="500">
+    Full-stack developer · Pune, India
+  </text>
+
+  <!-- Tagline with Accent Word -->
+  <text x="86" y="458" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-1">
+    <tspan fill="#14110F">Build Your </tspan>
+    <tspan fill="#FF6A13">Legacy</tspan>
+  </text>
+
+  <!-- Bottom Divider -->
+  <line x1="84" y1="502" x2="1116" y2="502" stroke="#14110F" stroke-opacity="0.12" stroke-width="1.5" />
+
+  <!-- Credential Pills -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600">
+    <rect x="84" y="524" width="286" height="40" rx="20" fill="#FAF7F2" stroke="#14110F" stroke-opacity="0.18" stroke-width="1.5" />
+    <circle cx="106" cy="544" r="4.5" fill="#FF6A13" />
+    <text x="120" y="549" fill="#14110F">Google Student Ambassador</text>
+
+    <rect x="386" y="524" width="136" height="40" rx="20" fill="#FAF7F2" stroke="#14110F" stroke-opacity="0.18" stroke-width="1.5" />
+    <circle cx="408" cy="544" r="4.5" fill="#FF6A13" />
+    <text x="422" y="549" fill="#14110F">GDG Pune</text>
+
+    <rect x="538" y="524" width="256" height="40" rx="20" fill="#FAF7F2" stroke="#14110F" stroke-opacity="0.18" stroke-width="1.5" />
+    <circle cx="560" cy="544" r="4.5" fill="#FF6A13" />
+    <text x="574" y="549" fill="#14110F">Postman Student Expert</text>
+  </g>
+
+  <!-- Availability Stamp -->
+  <text x="1116" y="549" text-anchor="end" fill="#14110F" fill-opacity="0.65" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="1.5">
+    NEXT.JS · TYPESCRIPT
+  </text>
+</svg>

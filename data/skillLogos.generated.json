@@ -49,18 +49,6 @@
     ]
   },
   {
-    "id": "nextjs",
-    "slug": "nextdotjs",
-    "title": "Next.js",
-    "brandHex": "#000000",
-    "license": "CC0-1.0",
-    "source": "https://thesvg.org/icon/nextdotjs",
-    "variants": [
-      "default",
-      "mono"
-    ]
-  },
-  {
     "id": "tailwind-css",
     "slug": "tailwind-css",
     "title": "Tailwind CSS",
@@ -73,73 +61,12 @@
     ]
   },
   {
-    "id": "nodejs",
-    "slug": "nodedotjs",
-    "title": "Node.js",
-    "brandHex": "#5FA04E",
-    "license": "CC0-1.0",
-    "source": "https://thesvg.org/icon/nodedotjs",
-    "variants": [
-      "default",
-      "mono"
-    ]
-  },
-  {
-    "id": "express",
-    "slug": "express",
-    "title": "Express",
-    "brandHex": "#000000",
-    "license": "CC0-1.0",
-    "source": "https://thesvg.org/icon/express",
-    "variants": [
-      "default",
-      "mono"
-    ]
-  },
-  {
     "id": "postman",
     "slug": "postman",
     "title": "Postman",
     "brandHex": "#FF6C37",
     "license": "CC0-1.0",
     "source": "https://thesvg.org/icon/postman",
-    "variants": [
-      "default",
-      "mono"
-    ]
-  },
-  {
-    "id": "mongodb",
-    "slug": "mongodb",
-    "title": "MongoDB",
-    "brandHex": "#47A248",
-    "license": "CC0-1.0",
-    "source": "https://thesvg.org/icon/mongodb",
-    "variants": [
-      "default",
-      "mono",
-      "dark"
-    ]
-  },
-  {
-    "id": "python",
-    "slug": "python",
-    "title": "Python",
-    "brandHex": "#3776AB",
-    "license": "CC0-1.0",
-    "source": "https://thesvg.org/icon/python",
-    "variants": [
-      "default",
-      "mono"
-    ]
-  },
-  {
-    "id": "pyside6",
-    "slug": "qt",
-    "title": "Qt",
-    "brandHex": "#41CD52",
-    "license": "CC0-1.0",
-    "source": "https://thesvg.org/icon/qt",
     "variants": [
       "default",
       "mono"
@@ -275,6 +202,29 @@
     "variants": [
       "default",
       "mono"
+    ]
+  },
+  {
+    "id": "intellij-idea",
+    "slug": "intellij-idea",
+    "title": "IntelliJ IDEA",
+    "brandHex": "#000000",
+    "license": "CC0-1.0",
+    "source": "https://thesvg.org/icon/intellij-idea",
+    "variants": [
+      "default",
+      "mono"
+    ]
+  },
+  {
+    "id": "antigravity",
+    "slug": "google-antigravity",
+    "title": "Google Antigravity",
+    "brandHex": "#000000",
+    "license": "MIT",
+    "source": "https://thesvg.org/icon/google-antigravity",
+    "variants": [
+      "default"
     ]
   }
 ]

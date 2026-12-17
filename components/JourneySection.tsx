@@ -13,6 +13,7 @@ import { isDevMode } from "@/lib/todo";
 import type { Chapter } from "@/types/journey";
 import JourneyStage from "./JourneyStage";
 import JourneyStatic from "./JourneyStatic";
+import SectionDivider from "./SectionDivider";
 
 export interface JourneySectionProps {
   chapters?: readonly Chapter[];
@@ -52,13 +53,8 @@ export function JourneySection({
       ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      style={
-        isScrollMode
-          ? { height: `${(count + 0.8) * 100}svh` }
-          : undefined
-      }
       className={`relative w-full bg-[var(--bg)] text-[var(--ink)] ${
-        isScrollMode ? "scroll-mt-0" : "scroll-mt-24 pt-6 pb-16"
+        isScrollMode ? "scroll-mt-0" : "scroll-mt-24 pt-2 pb-0"
       }`.trim()}
     >
       <h2 id="journey-heading" className="sr-only">
@@ -66,12 +62,17 @@ export function JourneySection({
       </h2>
 
       {isScrollMode ? (
-        <JourneyContext.Provider value={journeyContextValue}>
-          <JourneyStage
-            stageRef={stageRef}
-            totalDefinedChapters={chapters.length}
-          />
-        </JourneyContext.Provider>
+        <div
+          className="relative w-full"
+          style={{ height: `${Math.max(2, count) * 100}svh` }}
+        >
+          <JourneyContext.Provider value={journeyContextValue}>
+            <JourneyStage
+              stageRef={stageRef}
+              totalDefinedChapters={chapters.length}
+            />
+          </JourneyContext.Provider>
+        </div>
       ) : (
         <JourneyStatic
           chapters={visibleChapters}
@@ -79,6 +80,8 @@ export function JourneySection({
           reducedMotion={reducedMotion}
         />
       )}
+
+      <SectionDivider variant="about-to-skills" />
     </section>
   );
 }

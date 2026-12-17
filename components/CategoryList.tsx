@@ -3,52 +3,85 @@ import type { GithubCategoryTotal } from "@/lib/github/types";
 
 export interface CategoryListProps {
   categories: readonly GithubCategoryTotal[];
-  range: { from: string; to: string };
+  range?: { from: string; to: string };
 }
 
-export function CategoryList({ categories, range }: CategoryListProps) {
+function groupCategories(
+  categories: readonly GithubCategoryTotal[],
+): GithubCategoryTotal[] {
+  if (categories.length <= 6) {
+    return [...categories];
+  }
+
+  const topSix = categories.slice(0, 6);
+  const rest = categories.slice(6);
+  const otherCount = rest.reduce((sum, cat) => sum + cat.count, 0);
+  const restNames = rest.map((cat) => cat.name.trim()).filter(Boolean);
+  const otherSubtitle =
+    restNames.length > 0 && restNames.length <= 3
+      ? restNames.join(", ")
+      : `${rest.length} categories`;
+
+  return [
+    ...topSix,
+    {
+      name: "Other",
+      subtitle: otherSubtitle,
+      color: "#8C867E",
+      count: otherCount,
+    },
+  ];
+}
+
+export function CategoryRowContent({
+  category,
+}: {
+  category: GithubCategoryTotal;
+}) {
+  return (
+    <>
+      <div className="flex min-w-0 items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          style={{ backgroundColor: category.color }}
+          className="h-[14px] w-[14px] shrink-0 rounded-[3px] border border-[#14110F]/15"
+        />
+        <div className="min-w-0">
+          <p className="truncate font-sans text-[15px] font-bold leading-[1.1] text-[#14110F]">
+            {category.name}
+          </p>
+          {category.subtitle ? (
+            <p className="truncate font-sans text-[12px] leading-[1.15] text-[#14110F]/60">
+              {category.subtitle}
+            </p>
+          ) : null}
+        </div>
+      </div>
+
+      <span className="shrink-0 font-mono text-[14px] font-bold tabular-nums text-[#14110F]">
+        {category.count.toLocaleString("en-US")}
+      </span>
+    </>
+  );
+}
+
+export function CategoryList({ categories }: CategoryListProps) {
   if (categories.length === 0) return null;
 
-  const hasRange = Boolean(range.from && range.to);
+  const visibleCategories = groupCategories(categories);
 
   return (
     <div>
-      {hasRange ? (
-        <p className="mb-4 text-left font-sans text-sm font-bold text-[#14110F] lg:text-right">
-          {range.from} to {range.to}
-        </p>
-      ) : null}
-
-      <ul className="space-y-2.5" aria-label="Contribution categories">
-        {categories.map((cat) => {
+      <ul className="space-y-0" aria-label="Contribution categories">
+        {visibleCategories.map((cat, idx) => {
           const slug = slugifyCategory(cat.name);
           return (
             <li
-              key={cat.name}
+              key={`${cat.name}-${idx}`}
               data-cat-hover={slug}
-              className="flex items-start justify-between gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-[#14110F]/[0.04]"
+              className="flex h-[31px] items-center justify-between gap-2.5 rounded-lg px-1.5 transition-colors hover:bg-[#14110F]/[0.04]"
             >
-              <div className="flex items-start gap-2.5 min-w-0">
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundColor: cat.color }}
-                  className="mt-1 h-3.5 w-3.5 shrink-0 rounded-[4px] border border-[#14110F]/15"
-                />
-                <div className="min-w-0">
-                  <p className="truncate font-sans text-sm font-bold leading-tight text-[#14110F]">
-                    {cat.name}
-                  </p>
-                  {cat.subtitle ? (
-                    <p className="mt-0.5 truncate font-sans text-xs text-[#14110F]/60">
-                      {cat.subtitle}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-
-              <span className="shrink-0 font-mono text-sm font-bold tabular-nums text-[#14110F]">
-                {cat.count.toLocaleString("en-US")}
-              </span>
+              <CategoryRowContent category={cat} />
             </li>
           );
         })}

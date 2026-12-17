@@ -234,7 +234,7 @@ export function SkillsSection({
     clear,
     registerItemElement,
   } = useMess({
-    maxTags: isMobile ? 60 : 200,
+    maxTags: isMobile ? 150 : 500,
     reducedMotion,
   });
 
@@ -489,7 +489,7 @@ export function SkillsSection({
       ref={sectionRef}
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative w-full scroll-mt-24 overflow-x-clip bg-[var(--bg)] pt-28 pb-24 text-[var(--ink)]"
+      className="relative w-full scroll-mt-24 overflow-x-clip bg-[var(--bg)] pt-[calc(var(--section-pad-y)*0.5)] pb-0 text-[var(--ink)]"
     >
       <div
         className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8"
@@ -510,7 +510,7 @@ export function SkillsSection({
               reducedMotion={reducedMotion}
             />
           }
-          className="mt-10 min-h-[clamp(520px,72svh,640px)] md:min-h-[clamp(460px,62svh,560px)]"
+          className="mt-6 md:mt-8 min-h-[clamp(520px,72svh,640px)] md:min-h-[clamp(460px,62svh,560px)]"
         >
           <div
             aria-hidden="true"

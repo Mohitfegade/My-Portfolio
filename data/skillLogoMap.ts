@@ -14,15 +14,8 @@ export const SKILL_LOGO_MAP: Record<string, SkillLogoMapEntry> = {
   css: { candidates: ["css3"] },
   javascript: { candidates: ["javascript"] },
   react: { candidates: ["react"] },
-  nextjs: { candidates: ["nextdotjs"] },
   "tailwind-css": { candidates: ["tailwind-css"] },
-  nodejs: { candidates: ["nodedotjs"] },
-  express: { candidates: ["express"] },
-  "rest-apis": { candidates: [], lucideFallback: "Network" },
   postman: { candidates: ["postman"] },
-  mongodb: { candidates: ["mongodb"] },
-  python: { candidates: ["python"] },
-  pyside6: { candidates: ["qt"] },
   vercel: { candidates: ["vercel"] },
   render: { candidates: ["render"] },
   claude: { candidates: ["claude"] },
@@ -34,6 +27,8 @@ export const SKILL_LOGO_MAP: Record<string, SkillLogoMapEntry> = {
   instagram: { candidates: ["instagram"] },
   davinci: { candidates: ["davinci-resolve"] },
   spotify: { candidates: ["spotify"] },
+  "intellij-idea": { candidates: ["intellij-idea"] },
+  antigravity: { candidates: ["google-antigravity"] },
 };
 
 export default SKILL_LOGO_MAP;

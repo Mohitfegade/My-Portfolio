@@ -80,7 +80,7 @@ export interface RawGithubGraphQLUser {
 const DEFAULT_LANG_COLOR = "#8C867E";
 const ISSUES_REVIEWS_CATEGORY = {
   name: "Issues & reviews",
-  subtitle: "Pull requests, issues & discussions",
+  subtitle: "Pull requests, issues & reviews",
   color: "#FF6A13",
 } as const;
 const TOP_REPOS_LIMIT = 6;
@@ -147,6 +147,32 @@ export function computeStreaks(days: readonly GithubDay[]): {
   }
 
   return { longestStreak, currentStreak };
+}
+
+function formatCategorySubtitle(
+  repos: readonly RawRepoNode[],
+  repoCount: number,
+  fallbackNames: readonly string[] = [],
+): string {
+  const sortedNames = [...repos]
+    .sort(
+      (a, b) =>
+        (b.stargazerCount ?? 0) - (a.stargazerCount ?? 0) ||
+        b.updatedAt.localeCompare(a.updatedAt),
+    )
+    .map((repo) => repo.name.trim())
+    .filter(Boolean);
+
+  const names =
+    sortedNames.length > 0
+      ? sortedNames
+      : fallbackNames.map((name) => name.trim()).filter(Boolean);
+
+  if (names.length > 0) {
+    return names.slice(0, 3).join(", ");
+  }
+
+  return `${repoCount} repositories`;
 }
 
 function collectCalendarDays(
@@ -267,24 +293,62 @@ export function deriveGithubData(
   const repoToCategoryName = new Map<string, string>();
 
   if (validConfigCategories.length > 0) {
+    const rawRepoByLower = new Map<string, RawRepoNode>();
+    for (const repo of rawRepos) {
+      rawRepoByLower.set(repo.name.toLowerCase(), repo);
+    }
+
     for (const cat of validConfigCategories) {
       const cleanSub = cat.subtitle && !isTodo(cat.subtitle) ? cat.subtitle : "";
-      categoryMeta.set(cat.name, {
-        name: cat.name,
-        subtitle: cleanSub,
-        color: cat.color,
-      });
+      const cleanRepoNames: string[] = [];
+      const matchedRepos: RawRepoNode[] = [];
+      const seenRepoNames = new Set<string>();
+
       for (const repoName of cat.repos ?? []) {
         if (repoName && !isTodo(repoName)) {
-          repoToCategoryName.set(repoName.toLowerCase(), cat.name);
+          const lower = repoName.toLowerCase();
+          repoToCategoryName.set(lower, cat.name);
+          if (!seenRepoNames.has(lower)) {
+            seenRepoNames.add(lower);
+            cleanRepoNames.push(repoName);
+            const matched = rawRepoByLower.get(lower);
+            if (matched) {
+              matchedRepos.push(matched);
+            }
+          }
         }
       }
+
+      const repoCount =
+        matchedRepos.length > 0 ? matchedRepos.length : cleanRepoNames.length;
+      const subtitle =
+        cleanSub ||
+        formatCategorySubtitle(matchedRepos, repoCount, cleanRepoNames);
+
+      categoryMeta.set(cat.name, {
+        name: cat.name,
+        subtitle,
+        color: cat.color,
+      });
     }
   } else {
+    const reposByLanguage = new Map<string, RawRepoNode[]>();
+    for (const repo of rawRepos) {
+      const langName = repo.primaryLanguage?.name?.trim();
+      if (!langName) continue;
+      const list = reposByLanguage.get(langName);
+      if (list) {
+        list.push(repo);
+      } else {
+        reposByLanguage.set(langName, [repo]);
+      }
+    }
+
     for (const lang of languages) {
+      const langRepos = reposByLanguage.get(lang.name) ?? [];
       categoryMeta.set(lang.name, {
         name: lang.name,
-        subtitle: "Repositories & commits",
+        subtitle: formatCategorySubtitle(langRepos, langRepos.length),
         color: lang.color,
       });
     }

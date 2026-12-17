@@ -58,7 +58,7 @@ export function JourneyStatic({
   const activeTheme = getChapterTheme(getChapterColor(visibleIndex));
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6">
+    <div className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 md:py-8">
       {/* Mobile-only sticky chapter indicator echoing the card in view */}
       {activeChapter ? (
         <div className="sticky top-20 z-20 mb-6 flex justify-start md:hidden">

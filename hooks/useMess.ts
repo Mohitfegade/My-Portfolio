@@ -49,8 +49,8 @@ export interface UseMessReturn {
 
 const DESKTOP_COUNTS = { pill: 12, glyph: 8, logo: 3 } as const;
 const MOBILE_COUNTS = { pill: 7, glyph: 5, logo: 2 } as const;
-const DESKTOP_DEFAULT_CAP = 200;
-const MOBILE_DEFAULT_CAP = 60;
+const DESKTOP_DEFAULT_CAP = 500;
+const MOBILE_DEFAULT_CAP = 150;
 
 const CANVAS_RAY_PAD = 20;
 const CANVAS_LAND_PAD = 16;

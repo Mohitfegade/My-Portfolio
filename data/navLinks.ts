@@ -17,12 +17,11 @@ const journeyAvailable = shouldRenderJourneySection(journeyChapters);
 
 export const navLinksConfig: readonly NavLinkItem[] = [
   { label: "About", id: "about", enabled: true },
+  { label: "Social", id: "social", enabled: true },
   { label: "Skills", id: "skills", enabled: true },
   { label: "Projects", id: "projects", enabled: true },
   { label: "Journey", id: "journey", enabled: journeyAvailable },
-  { label: "GitHub", id: "github", enabled: true },
-  { label: "Coding", id: "coding", enabled: false },
-  { label: "Social", id: "social", enabled: false },
+  { label: "Activity", id: "activity", enabled: true },
   { label: "Contact", id: "footer", enabled: true },
 ] as const;
 

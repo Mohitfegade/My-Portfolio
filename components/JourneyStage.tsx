@@ -26,7 +26,6 @@ export function JourneyStage({
     innerClipPath,
     borderOpacity,
     capsuleShellOpacity,
-    capsuleLabelOpacity,
     contentOpacity,
     chapterProgressRatio,
     bgColor,
@@ -43,12 +42,10 @@ export function JourneyStage({
       className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[var(--bg)] will-change-transform"
     >
       <JourneyPanel
-        chapterCount={chapters.length}
         outerClipPath={outerClipPath}
         innerClipPath={innerClipPath}
         borderOpacity={borderOpacity}
         capsuleShellOpacity={capsuleShellOpacity}
-        capsuleLabelOpacity={capsuleLabelOpacity}
         bgColor={bgColor}
       />
 

@@ -69,41 +69,13 @@ export const BURST_PACKS: Record<string, BurstPack> = {
     pills: BURST_WORDS.react,
     glyphs: ["orbit", "circle", "star4"],
   },
-  nextjs: {
-    pills: BURST_WORDS.nextjs,
-    glyphs: ["triangle", "circle", "bolt"],
-  },
   "tailwind-css": {
     pills: BURST_WORDS["tailwind-css"],
     glyphs: ["wave", "circle", "square"],
   },
-  nodejs: {
-    pills: BURST_WORDS.nodejs,
-    glyphs: ["hexagon", "circle", "bolt"],
-  },
-  express: {
-    pills: BURST_WORDS.express,
-    glyphs: ["arrowRight", "brackets", "bolt"],
-  },
-  "rest-apis": {
-    pills: BURST_WORDS["rest-apis"],
-    glyphs: ["arrows", "globe", "check"],
-  },
   postman: {
     pills: BURST_WORDS.postman,
     glyphs: ["rocket", "bolt", "check"],
-  },
-  mongodb: {
-    pills: BURST_WORDS.mongodb,
-    glyphs: ["leaf", "circle", "hexagon"],
-  },
-  python: {
-    pills: BURST_WORDS.python,
-    glyphs: ["circle", "brackets", "star4"],
-  },
-  pyside6: {
-    pills: BURST_WORDS.pyside6,
-    glyphs: ["square", "circle", "bolt"],
   },
   vercel: {
     pills: BURST_WORDS.vercel,
@@ -248,6 +220,14 @@ export const BURST_PACKS: Record<string, BurstPack> = {
       "Up next",
     ],
     glyphs: ["note", "notes", "play", "circle", "wave", "star4"],
+  },
+  "intellij-idea": {
+    pills: BURST_WORDS["intellij-idea"],
+    glyphs: ["braces", "brackets", "terminal", "bolt", "check"],
+  },
+  antigravity: {
+    pills: BURST_WORDS.antigravity,
+    glyphs: ["orbit", "sparkLines", "star4", "rocket", "circle"],
   },
 };
 

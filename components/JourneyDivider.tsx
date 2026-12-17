@@ -6,7 +6,7 @@ export function JourneyDivider({ className = "" }: JourneyDividerProps) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none relative w-full select-none overflow-hidden bg-[var(--bg)] pt-2 pb-1 ${className}`.trim()}
+      className={`pointer-events-none relative max-h-[48px] w-full select-none overflow-hidden bg-[var(--bg)] pt-2 pb-1 ${className}`.trim()}
     >
       <div className="mx-3 flex flex-col items-center gap-2">
         <div className="h-px w-full bg-[#D8D0C4]/80" />

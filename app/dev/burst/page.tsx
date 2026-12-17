@@ -18,8 +18,8 @@ import { shouldRenderTodoValue } from "@/lib/todo";
 import type { SkillItem, SkillTab } from "@/types/skills";
 
 const PLAYGROUND_HEIGHT_PX = 360;
-const DESKTOP_ITEM_CAP = 200;
-const MOBILE_ITEM_CAP = 60;
+const DESKTOP_ITEM_CAP = 500;
+const MOBILE_ITEM_CAP = 150;
 const DESKTOP_COUNTS = { pills: 12, glyphs: 8, logos: 3 } as const; // 23
 const MOBILE_COUNTS = { pills: 7, glyphs: 5, logos: 2 } as const; // 14
 

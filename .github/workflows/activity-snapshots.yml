@@ -1,0 +1,42 @@
+name: Refresh Activity Snapshots
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Update LeetCode snapshot JSON
+        run: node scripts/update-leetcode-snapshot.mjs || true
+
+      - name: Update YouTube snapshot JSON
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/update-youtube-snapshot.mjs || true
+
+      - name: Commit snapshots if changed
+        run: |
+          if [ ! -f data/leetcode-snapshot.json ] && [ ! -f data/youtube-snapshot.json ]; then
+            exit 0
+          fi
+          git diff --quiet -- data/leetcode-snapshot.json data/youtube-snapshot.json && [ -z "$(git ls-files --others --exclude-standard -- data/leetcode-snapshot.json data/youtube-snapshot.json)" ] && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- data/leetcode-snapshot.json data/youtube-snapshot.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: refresh activity snapshots"
+          git push

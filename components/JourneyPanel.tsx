@@ -1,35 +1,25 @@
 "use client";
 
 import { motion, type MotionValue } from "framer-motion";
-import { getChapterTheme } from "@/lib/colorUtils";
-import { getChapterColor } from "@/lib/journeyConfig";
-import CapsuleLabel from "./CapsuleLabel";
 
 export interface JourneyPanelProps {
-  chapterCount: number;
   outerClipPath: MotionValue<string>;
   innerClipPath: MotionValue<string>;
   borderOpacity: MotionValue<number>;
   capsuleShellOpacity: MotionValue<number>;
-  capsuleLabelOpacity: MotionValue<number>;
   bgColor: MotionValue<string>;
 }
 
 export function JourneyPanel({
-  chapterCount,
   outerClipPath,
   innerClipPath,
   borderOpacity,
   capsuleShellOpacity,
-  capsuleLabelOpacity,
   bgColor,
 }: JourneyPanelProps) {
-  const lastHex = getChapterColor(Math.max(0, chapterCount - 1));
-  const lastTheme = getChapterTheme(lastHex);
-
   return (
     <>
-      {/* Thin 1.5px border layer that fades out across first half of shrink (invisible in capsule state) */}
+      {/* Thin 1.5px border layer */}
       <motion.div
         aria-hidden="true"
         style={{
@@ -57,11 +47,6 @@ export function JourneyPanel({
           }}
         />
       </motion.div>
-
-      <CapsuleLabel
-        opacity={capsuleLabelOpacity}
-        textColor={lastTheme.text}
-      />
     </>
   );
 }

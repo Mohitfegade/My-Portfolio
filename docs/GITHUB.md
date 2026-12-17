@@ -60,3 +60,5 @@ export const githubConfig: GithubConfig = {
 - **Automatic 6-hour refresh:** `lib/github/fetch.ts` uses Next.js ISR (`next: { revalidate: 21600 }`), refreshing server data automatically every 6 hours with zero client-side token exposure.
 - **Force a refresh:** Redeploy the site or purge/revalidate the ISR cache in Vercel.
 - **Offline / Missing-token Fallback:** If `GITHUB_TOKEN` is missing, set to `PASTE_YOUR_TOKEN_HERE`, or a request fails, `getGithubData()` returns `data/github-snapshot.json` cleanly (`isSnapshot: true`). A daily GitHub Action (`.github/workflows/github-snapshot.yml`) runs `scripts/update-github-snapshot.mjs` to refresh `data/github-snapshot.json` when changes occur.
+
+See also: [Activity & Stats Section](./ACTIVITY.md) for multi-platform Activity configuration (`GitHub`, `LeetCode`, `YouTube`), `YOUTUBE_API_KEY`, and snapshot workflows.

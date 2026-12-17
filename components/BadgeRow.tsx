@@ -25,8 +25,8 @@ export function BadgeRow({ badges }: BadgeRowProps) {
     selectedIdx !== null ? visibleBadges[selectedIdx] ?? null : null;
 
   return (
-    <div className="mt-6 w-full max-w-[300px]">
-      <div className="flex items-center justify-center gap-3 pb-3">
+    <div className="mt-[10px] w-full max-w-[320px]">
+      <div className="flex items-center justify-center gap-2.5 pb-2">
         {visibleBadges.map((badge, idx) => {
           const isSelected = selectedIdx === idx;
           return (
@@ -37,7 +37,7 @@ export function BadgeRow({ badges }: BadgeRowProps) {
               aria-pressed={isSelected}
               onClick={() => setSelectedIdx((prev) => (prev === idx ? null : idx))}
               onFocus={() => setSelectedIdx(idx)}
-              className={`relative h-14 w-14 shrink-0 rounded-full border-2 bg-[#FAF7F2] p-1 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13] motion-reduce:hover:translate-y-0 sm:h-16 sm:w-16 ${
+              className={`relative h-14 w-14 shrink-0 rounded-full border-2 bg-[#FAF7F2] p-1 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13] motion-reduce:hover:translate-y-0 ${
                 isSelected ? "border-[#FF6A13]" : "border-[#14110F]/15"
               }`}
             >
@@ -61,9 +61,9 @@ export function BadgeRow({ badges }: BadgeRowProps) {
       </div>
 
       {/* Thin ink underline bar */}
-      <div aria-hidden="true" className="h-[2px] w-full bg-[#14110F]" />
+      <div aria-hidden="true" className="h-[1.5px] w-full bg-[#14110F]" />
 
-      <div aria-live="polite" className="mt-3 text-center">
+      <div aria-live="polite" className="mt-2 text-center">
         {activeBadge ? (
           <>
             <p className="font-sans text-sm font-bold text-[#14110F]">

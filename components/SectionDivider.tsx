@@ -82,29 +82,29 @@ export function SectionDivider({
     return (
       <div
         aria-hidden="true"
-        className={`pointer-events-none relative h-12 w-full select-none overflow-hidden bg-[var(--bg)] sm:h-14 ${className}`.trim()}
+        className={`pointer-events-none relative h-[var(--divider-h,48px)] max-h-12 w-full select-none overflow-hidden bg-[var(--bg)] ${className}`.trim()}
       >
         <svg
-          viewBox="0 0 1440 56"
+          viewBox="0 0 1440 48"
           preserveAspectRatio="xMidYMax slice"
           focusable="false"
           className="block h-full w-full"
         >
           {/* Distant muted roofline silhouettes */}
           <path
-            d="M0 54 H110 V40 L132 28 L154 40 V54 H260 V36 H312 V54 H445 V38 L472 25 L499 38 V54 H640 V42 H704 V54 H840 V35 L868 23 L896 35 V54 H1035 V39 H1098 V54 H1230 V37 L1258 26 L1286 37 V54 H1440"
+            d="M0 47.5 H110 V32 L132 19 L154 32 V47.5 H260 V28 H312 V47.5 H445 V30 L472 16 L499 30 V47.5 H640 V34 H704 V47.5 H840 V27 L868 13 L896 27 V47.5 H1035 V31 H1098 V47.5 H1230 V29 L1258 17 L1286 29 V47.5 H1440"
             fill="#E9E3DA"
           />
           {/* Foreground sharper flat roofs, gables & chimneys */}
           <path
-            d="M48 54 V43 H92 V54 M176 54 V38 L198 29 L220 38 V54 M344 54 V34 H360 V27 H368 V34 H392 V54 M540 54 V37 L566 26 L592 37 V54 M736 54 V36 H798 V54 M930 54 V39 L958 28 L986 39 V54 M1136 54 V35 H1196 V54 M1324 54 V41 H1382 V54"
+            d="M48 47.5 V35 H92 V47.5 M176 47.5 V30 L198 20 L220 30 V47.5 M344 47.5 V26 H360 V18 H368 V26 H392 V47.5 M540 47.5 V29 L566 17 L592 29 V47.5 M736 47.5 V28 H798 V47.5 M930 47.5 V31 L958 19 L986 31 V47.5 M1136 47.5 V27 H1196 V47.5 M1324 47.5 V33 H1382 V47.5"
             fill="#D8D0C4"
           />
           <line
             x1="0"
-            y1="54"
+            y1="47.375"
             x2="1440"
-            y2="54"
+            y2="47.375"
             stroke="#BDB3A5"
             strokeWidth="1.25"
             vectorEffect="non-scaling-stroke"

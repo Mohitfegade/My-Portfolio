@@ -23,10 +23,11 @@ export function WeekdayBars({ weekdayTotals }: WeekdayBarsProps) {
 
   const normalized = WEEKDAY_LABELS.map((_, idx) => weekdayTotals[idx] ?? 0);
   const maxVal = Math.max(...normalized);
+  const peakIndex = normalized.findIndex((c) => c === maxVal && c > 0);
 
   return (
-    <div className="mt-6">
-      <p className="mb-3 font-sans text-xs font-bold text-[#14110F]">
+    <div className="mt-2.5">
+      <p className="mb-1.5 font-sans text-[12px] font-bold leading-tight text-[#14110F]">
         Every day of the week
       </p>
 
@@ -35,34 +36,35 @@ export function WeekdayBars({ weekdayTotals }: WeekdayBarsProps) {
         aria-label={`Every day of the week: ${normalized
           .map((n, i) => `${WEEKDAY_FULL[i]} ${n}`)
           .join(", ")}`}
-        className="grid h-32 grid-cols-7 items-end gap-2 pt-3"
+        className="grid grid-cols-7 items-end gap-2"
       >
         {normalized.map((count, idx) => {
-          const isPeak = count === maxVal && count > 0;
-          const heightPct =
+          const isPeak = idx === peakIndex;
+          const barHeightPx =
             maxVal > 0 && count > 0
-              ? Math.max(12, Math.round((count / maxVal) * (isPeak ? 100 : 88)))
-              : 4;
+              ? Math.max(6, Math.round((count / maxVal) * 48))
+              : 6;
 
           return (
             <div
               key={`${WEEKDAY_FULL[idx]}-${idx}`}
-              className="flex h-full flex-col items-center justify-end gap-1"
+              className="flex flex-col items-center justify-end gap-1"
             >
-              <span className="font-mono text-[10px] tabular-nums text-[#14110F]/75">
+              <span className="font-mono text-[10px] leading-none tabular-nums text-[#14110F]/75">
                 {count}
               </span>
-              <div className="flex h-20 w-full items-end justify-center">
+              <div className="flex h-[48px] w-full items-end justify-center">
                 <div
-                  style={{ height: `${heightPct}%` }}
-                  className={`w-full max-w-[20px] rounded-t-[6px] transition-[height] duration-300 motion-reduce:transition-none ${
+                  data-rise-bar={idx}
+                  style={{ height: `${barHeightPx}px` }}
+                  className={`w-full max-w-[20px] rounded-t-[5px] transition-[height] duration-300 motion-reduce:transition-none ${
                     count > 0 ? "bg-[#14110F]" : "bg-[#D8D0C4]"
-                  } ${isPeak ? "ring-2 ring-[#FF6A13]/40" : ""}`}
+                  } ${isPeak ? "ring-2 ring-[#FF6A13]" : ""}`}
                 />
               </div>
               <span
                 aria-hidden="true"
-                className="font-mono text-[11px] font-medium text-[#14110F]/70"
+                className="font-mono text-[11px] font-medium leading-none text-[#14110F]/70"
               >
                 {WEEKDAY_LABELS[idx]}
               </span>

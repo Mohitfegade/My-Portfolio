@@ -6,14 +6,14 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import SectionDivider from "@/components/SectionDivider";
 import JourneyDivider from "@/components/JourneyDivider";
-import GithubSection from "@/components/GithubSection";
-import GithubSkeleton from "@/components/GithubSkeleton";
+import ActivitySection from "@/components/ActivitySection";
+import ActivitySkeleton from "@/components/ActivitySkeleton";
 import CustomCursor from "@/components/CustomCursor";
 import { siteData } from "@/data/site";
 import defaultProjects from "@/data/projects";
 import type { Project } from "@/types/work";
 
-const AboutSection = dynamic(() => import("@/components/AboutSection"));
+import StorySection from "@/components/story/StorySection";
 const SkillsSection = dynamic(() => import("@/components/SkillsSection"));
 const WorkSection = dynamic(() => import("@/components/WorkSection"));
 const JourneySection = dynamic(() => import("@/components/JourneySection"));
@@ -74,16 +74,18 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero portraitSrc={portraitSrc} />
-        <AboutSection />
+        <Suspense fallback={null}>
+          <StorySection />
+        </Suspense>
         <SkillsSection
           customVacuumImageSrc={customVacuumImageSrc || undefined}
         />
-        <SectionDivider variant="skills-to-projects" className="-my-6" />
+        <SectionDivider variant="skills-to-projects" />
         <WorkSection projects={resolvedProjects} />
         <JourneyDivider />
         <JourneySection />
-        <Suspense fallback={<GithubSkeleton />}>
-          <GithubSection />
+        <Suspense fallback={<ActivitySkeleton />}>
+          <ActivitySection />
         </Suspense>
       </main>
       <Footer />

@@ -21,14 +21,8 @@ npm run logos:fetch
 | `css` | Css3 | `css3` | MIT | https://thesvg.org/icon/css3 |
 | `javascript` | JavaScript | `javascript` | MIT | https://thesvg.org/icon/javascript |
 | `react` | React | `react` | CC0-1.0 | https://thesvg.org/icon/react |
-| `nextjs` | Next.js | `nextdotjs` | CC0-1.0 | https://thesvg.org/icon/nextdotjs |
 | `tailwind-css` | Tailwind CSS | `tailwind-css` | CC0-1.0 | https://thesvg.org/icon/tailwind-css |
-| `nodejs` | Node.js | `nodedotjs` | CC0-1.0 | https://thesvg.org/icon/nodedotjs |
-| `express` | Express | `express` | CC0-1.0 | https://thesvg.org/icon/express |
 | `postman` | Postman | `postman` | CC0-1.0 | https://thesvg.org/icon/postman |
-| `mongodb` | MongoDB | `mongodb` | CC0-1.0 | https://thesvg.org/icon/mongodb |
-| `python` | Python | `python` | CC0-1.0 | https://thesvg.org/icon/python |
-| `pyside6` | Qt | `qt` | CC0-1.0 | https://thesvg.org/icon/qt |
 | `vercel` | Vercel | `vercel` | CC0-1.0 | https://thesvg.org/icon/vercel |
 | `render` | Render | `render` | CC0-1.0 | https://thesvg.org/icon/render |
 | `claude` | Claude | `claude` | CC0-1.0 | https://thesvg.org/icon/claude |
@@ -40,4 +34,6 @@ npm run logos:fetch
 | `instagram` | Instagram | `instagram` | CC0-1.0 | https://thesvg.org/icon/instagram |
 | `davinci` | DaVinci Resolve | `davinci-resolve` | CC0-1.0 | https://thesvg.org/icon/davinci-resolve |
 | `spotify` | Spotify | `spotify` | CC0-1.0 | https://thesvg.org/icon/spotify |
+| `intellij-idea` | IntelliJ IDEA | `intellij-idea` | CC0-1.0 | https://thesvg.org/icon/intellij-idea |
+| `antigravity` | Google Antigravity | `google-antigravity` | MIT | https://thesvg.org/icon/google-antigravity |
 <!-- END:LOGO_ATTRIBUTION_TABLE -->

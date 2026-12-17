@@ -11,16 +11,8 @@ import {
   type RefObject,
 } from "react";
 import { motion, useAnimationControls, type MotionValue } from "framer-motion";
-import {
-  ArrowUpRight,
-  Binary,
-  Code2,
-  Network,
-  Webhook,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { socials } from "@/data/site";
-import type { SkillLucideFallback } from "@/data/skillLogoMap";
 import type { TileBinding } from "@/hooks/useZeroGravity";
 import { getBurstBase } from "@/lib/skillColors";
 import { resolveSkillLogo } from "@/lib/skillLogos";
@@ -35,13 +27,6 @@ import type {
 
 const TAP_MAX_DIST_PX = 6;
 const TAP_MAX_TIME_MS = 250;
-
-const LUCIDE_FALLBACK_ICONS: Record<SkillLucideFallback, LucideIcon> = {
-  Network,
-  Webhook,
-  Binary,
-  Code2,
-};
 
 interface PointerTrackSession {
   x: number;
@@ -130,9 +115,6 @@ export function SkillTile({
   const resolvedLogo = resolveSkillLogo(skill.id, undefined, skill.tileTone);
   const logoSrc = skill.logo ?? resolvedLogo.src;
   const showLogo = Boolean(logoSrc) && failedLogo !== logoSrc;
-  const FallbackIcon = resolvedLogo.fallbackIcon
-    ? LUCIDE_FALLBACK_ICONS[resolvedLogo.fallbackIcon]
-    : null;
 
   const linkUrl = skill.link ? socials[skill.link] : undefined;
   const hasValidLink = Boolean(
@@ -144,7 +126,6 @@ export function SkillTile({
   const labelOffsetTop =
     slot.labelY > slot.y ? slot.labelY - slot.y : slot.size + 8;
   const logoSize = Math.max(22, Math.round(slot.size * 0.56));
-  const fallbackIconSize = Math.max(18, Math.round(slot.size * 0.46));
   const glyphFontSize = Math.max(16, Math.round(slot.size * 0.34));
   const labelMaxWidth =
     slot.size + (slot.size <= 52 ? 18 : slot.size <= 56 ? 28 : 42);
@@ -565,13 +546,6 @@ export function SkillTile({
                   onError={() => setFailedLogo(logoSrc)}
                   style={{ width: logoSize, height: logoSize }}
                   className="pointer-events-none select-none object-contain"
-                />
-              ) : FallbackIcon ? (
-                <FallbackIcon
-                  aria-hidden="true"
-                  size={fallbackIconSize}
-                  strokeWidth={2}
-                  className="pointer-events-none select-none"
                 />
               ) : (
                 <span

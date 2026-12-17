@@ -28,6 +28,9 @@ A scroll-driven section where a rounded bar rises from the bottom, expands into 
  
 ### GitHub
 Pinned repos and activity, synced from the GitHub GraphQL API on a 6-hour revalidation cycle.
+
+### Activity
+Multi-platform activity switcher (GitHub, LeetCode, and YouTube) with 6-hour revalidation and snapshot fallbacks — see [docs/ACTIVITY.md](docs/ACTIVITY.md).
  
 ### Footer
 A dark studio-style footer with an email copy button, availability status, links, and a full-width interactive wordmark.

@@ -186,9 +186,9 @@ export function WorkSection({ projects = defaultProjects }: WorkSectionProps) {
       ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative w-full scroll-mt-24 overflow-x-clip bg-[var(--bg)] pt-28 pb-6 text-[var(--ink)] md:pt-28 md:pb-8"
+      className="relative w-full scroll-mt-24 overflow-x-clip bg-[var(--bg)] pt-6 pb-4 text-[var(--ink)] md:pt-8 md:pb-6"
     >
-      <div className="mx-auto mb-8 flex max-w-[1320px] flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto mb-5 flex max-w-[1320px] flex-wrap items-end justify-between gap-4 px-4 sm:px-6 md:mb-6">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[var(--ink)]/75">
             <span

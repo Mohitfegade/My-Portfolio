@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
   FIT_TEXT_SSR_FALLBACK_SIZE,
@@ -22,6 +22,7 @@ import {
   WORDMARK_HOVER_TRANSFORM_MS,
   WORDMARK_LEAVE_DURATION_MS,
 } from "@/lib/footerMotion";
+import { preloadPatSounds } from "@/lib/footerPatSound";
 import WordmarkLetter from "./WordmarkLetter";
 
 export interface FooterWordmarkProps {
@@ -121,6 +122,12 @@ export function FooterWordmark({
   const textRef = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const inView = useInViewOnce(containerRef, { threshold: 0.1 });
+
+  useEffect(() => {
+    if (inView) {
+      preloadPatSounds();
+    }
+  }, [inView]);
 
   const displayText = resolveWordmarkText(text, letterCase);
   const accessibleName = resolveWordmarkText(text, "as-typed");

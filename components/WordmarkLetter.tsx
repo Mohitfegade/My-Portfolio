@@ -12,6 +12,7 @@ import {
   getWordmarkLetterEntranceVariants,
   WORDMARK_TOUCH_RESET_MS,
 } from "@/lib/footerMotion";
+import { playRandomPatSound } from "@/lib/footerPatSound";
 
 export interface WordmarkLetterProps {
   char: string;
@@ -49,6 +50,11 @@ export function WordmarkLetter({
     return <span aria-hidden="true" className="inline-block w-[0.22em]" />;
   }
 
+  const handlePointerEnter = (event: PointerEvent<HTMLSpanElement>) => {
+    if (event.pointerType === "touch") return;
+    playRandomPatSound(index);
+  };
+
   const handlePointerDown = (event: PointerEvent<HTMLSpanElement>) => {
     if (event.pointerType === "mouse") return;
     touchOriginRef.current = { x: event.clientX, y: event.clientY };
@@ -67,6 +73,7 @@ export function WordmarkLetter({
     const slot = slotRef.current;
     if (!slot) return;
 
+    playRandomPatSound(index);
     slot.setAttribute("data-touch-active", "true");
     if (touchTimerRef.current !== null) {
       window.clearTimeout(touchTimerRef.current);
@@ -91,6 +98,7 @@ export function WordmarkLetter({
       variants={entranceVariants}
       initial={reducedMotion ? false : "hidden"}
       animate={inView ? "visible" : "hidden"}
+      onPointerEnter={handlePointerEnter}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}

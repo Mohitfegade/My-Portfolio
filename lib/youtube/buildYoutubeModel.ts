@@ -106,11 +106,29 @@ function formatChannelAge(joinedAt: string, fetchedAt: string): string {
   return years === 1 ? "1 yr" : `${years} yrs`;
 }
 
+function buildDailyViewDays(
+  uploads: ReadonlyArray<{ publishedAt: string; views: number }>,
+): Array<{ date: string; count: number }> {
+  const byDay = new Map<string, number>();
+
+  for (const upload of uploads) {
+    const day = upload.publishedAt.slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const views = Number.isFinite(upload.views) ? Math.max(0, upload.views) : 0;
+    byDay.set(day, (byDay.get(day) ?? 0) + views);
+  }
+
+  return Array.from(byDay.entries())
+    .filter(([, count]) => count > 0)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, count]) => ({ date, count }));
+}
+
 function formatWindowRange(
-  uploadDays: ReadonlyArray<{ date: string; count: number }>,
+  days: ReadonlyArray<{ date: string; count: number }>,
 ): string {
-  if (uploadDays.length === 0) return "";
-  const sortedDates = uploadDays
+  if (days.length === 0) return "";
+  const sortedDates = days
     .map((d) => d.date)
     .filter(Boolean)
     .sort((a, b) => a.localeCompare(b));
@@ -119,7 +137,7 @@ function formatWindowRange(
   const from = formatMonthYear(sortedDates[0]);
   const to = formatMonthYear(sortedDates[sortedDates.length - 1]);
   if (!from || !to) return "";
-  return `${from} to ${to}`;
+  return from === to ? from : `${from} to ${to}`;
 }
 
 /**
@@ -142,19 +160,28 @@ export function buildYoutubeModel(data: YoutubeData): PanelModel {
   const since = joinedMonthYear
     ? `on YouTube since ${joinedMonthYear}`
     : "on YouTube";
-  const range = formatWindowRange(data.uploadDays);
+  const dailyViewDays = buildDailyViewDays(data.uploads);
+  const range = formatWindowRange(dailyViewDays);
 
-  const uploadsIn12Months = data.uploadDays.reduce(
+  const viewsAcrossDaysTotal = dailyViewDays.reduce(
     (sum, day) => sum + Math.max(0, day.count),
     0,
   );
 
-  const ring = buildRing(data.uploadDays, () => "#FF6A13", true, {
-    centerValue: uploadsIn12Months,
-    centerLabel: "uploads in 12 months",
-    unitLabel: "uploads",
+  const baseRing = buildRing(dailyViewDays, () => "#FF6A13", true, {
+    centerValue: viewsAcrossDaysTotal,
+    centerLabel: "views across days",
+    unitLabel: "views",
     referenceIso: data.fetchedAt,
   });
+
+  const ring = {
+    ...baseRing,
+    ticks: baseRing.ticks.map((tick) => ({
+      ...tick,
+      strokeWidth: 2,
+    })),
+  };
 
   const rows: PanelModel["rows"] = data.uploads.slice(0, 4).map((u) => ({
     id: u.id || u.url,
@@ -234,7 +261,7 @@ export function buildYoutubeModel(data: YoutubeData): PanelModel {
     header: {
       identity,
       since,
-      caption: "The rhythm: every tick is a day I published",
+      caption: "The rhythm: views on each upload day",
       range,
       profileUrl: data.channelUrl,
     },

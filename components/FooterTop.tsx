@@ -207,17 +207,6 @@ export function FooterTop() {
             Open to internships
           </span>
         </span>
-
-        <span
-          aria-hidden="true"
-          className="font-mono text-xs text-[#8C867E]/60"
-        >
-          ·
-        </span>
-
-        <span className="font-sans text-sm text-[#8C867E]">
-          Based in {siteData.location}
-        </span>
       </div>
 
       {!emailIsTodo ? (

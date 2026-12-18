@@ -83,7 +83,8 @@ export function makeFilterId(
 }
 
 /**
- * Returns deterministic feTurbulence / feDisplacementMap parameters for a stamp ink filter.
+ * @deprecated Runtime SVG feTurbulence filters were removed from stamp components
+ * for turn performance; retained only for backwards export compatibility.
  */
 export function getInkTurbulenceProps(
   seed: string,

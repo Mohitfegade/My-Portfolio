@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { C_DIVISOR, MAT_INSETS, RULER_POS } from "@/lib/story/stageUnits";
 import "./scene.css";
 
@@ -20,16 +20,23 @@ export interface DeskMatProps {
   className?: string;
 }
 
+function fmt(n: number): string {
+  return n.toFixed(2);
+}
+
 /**
  * Full-bleed precision cutting mat measured dynamically against the viewport stage:
  * - Unit `c = stageHeight / 13.9` (~62.37px at 1918x867)
  * - Outer hairline frame inset: 7.7% L/R, max(8.1%, navHeight + 8px) top, 11.4% bottom
  * - Major grid every `c`, minor grid every `c/5`, ticks along all four inner edges
+ *   rendered via compact repeating SVG `<pattern>` tiles
  * - Dynamic whole-cell column rulers 1..N (top 5.7%, bottom 90.5%) & rows 1..10 (L 6.4%, R 93.6%)
  */
 export function DeskMat({ className = "" }: DeskMatProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [dims, setDims] = useState<StageDimensions>(INITIAL_DIMS);
+  const rawId = useId();
+  const idPrefix = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
 
   useEffect(() => {
     const el = hostRef.current;
@@ -80,47 +87,73 @@ export function DeskMat({ className = "" }: DeskMatProps) {
     const gridH = rowCount * cPx;
     const gridYStart = y1 + (frameH - gridH) / 2;
 
-    const majorXs: number[] = [];
-    for (let k = 0; k <= colCount; k++) {
-      majorXs.push(gridXStart + k * cPx);
-    }
-
-    const majorYs: number[] = [];
-    for (let k = 0; k <= rowCount; k++) {
-      majorYs.push(gridYStart + k * cPx);
-    }
-
     const minorStep = cPx / 5;
-    const minorXs: number[] = [];
-    for (let x = gridXStart; x <= gridXStart + gridW + 0.5; x += minorStep) {
-      minorXs.push(x);
+    const minorGridSegments: string[] = [];
+    const tickHMinorSegments: string[] = [];
+    const tickVMinorSegments: string[] = [];
+
+    for (let i = 1; i < 5; i++) {
+      const offset = fmt(i * minorStep);
+      minorGridSegments.push(`M ${offset} 0 V ${cPx} M 0 ${offset} H ${cPx}`);
+      tickHMinorSegments.push(
+        `M ${offset} 0 V 5 M ${offset} ${fmt(frameH - 5)} V ${frameH}`,
+      );
+      tickVMinorSegments.push(
+        `M 0 ${offset} H 5 M ${fmt(frameW - 5)} ${offset} H ${frameW}`,
+      );
     }
 
-    const minorYs: number[] = [];
-    for (let y = gridYStart; y <= gridYStart + gridH + 0.5; y += minorStep) {
-      minorYs.push(y);
-    }
+    const majorGridPath = `M 0 0 V ${cPx} M ${cPx} 0 V ${cPx} M 0 0 H ${cPx} M 0 ${cPx} H ${cPx}`;
+    const tickHMajorPath = `M 0 0 V 10 M 0 ${fmt(frameH - 10)} V ${frameH} M ${cPx} 0 V 10 M ${cPx} ${fmt(frameH - 10)} V ${frameH}`;
+    const tickVMajorPath = `M 0 0 H 10 M ${fmt(frameW - 10)} 0 H ${frameW} M 0 ${cPx} H 10 M ${fmt(frameW - 10)} ${cPx} H ${frameW}`;
+
+    const tickHStart = Math.max(x1, gridXStart - 0.6);
+    const tickHWidth = Math.max(0, Math.min(x2, gridXStart + gridW + 0.6) - tickHStart);
+    const tickVStart = Math.max(y1, gridYStart - 0.6);
+    const tickVHeight = Math.max(0, Math.min(y2, gridYStart + gridH + 0.6) - tickVStart);
+
+    const colCenters = Array.from({ length: colCount }, (_, k) => ({
+      label: String(k + 1),
+      cx: gridXStart + (k + 0.5) * cPx,
+    }));
+
+    const rowCenters = Array.from({ length: rowCount }, (_, k) => ({
+      label: String(k + 1),
+      cy: gridYStart + (k + 0.5) * cPx,
+    }));
 
     return {
       W,
       H,
       cPx,
       x1,
-      x2,
       y1,
-      y2,
       frameW,
       frameH,
-      colCount,
-      rowCount,
       gridXStart,
       gridYStart,
-      majorXs,
-      majorYs,
-      minorXs,
-      minorYs,
+      minorGridPath: minorGridSegments.join(" "),
+      majorGridPath,
+      tickHMinorPath: tickHMinorSegments.join(" "),
+      tickHMajorPath,
+      tickVMinorPath: tickVMinorSegments.join(" "),
+      tickVMajorPath,
+      tickHStart,
+      tickHWidth,
+      tickVStart,
+      tickVHeight,
+      colCenters,
+      rowCenters,
+      topRulerY: (RULER_POS.topPct / 100) * H,
+      bottomRulerY: (RULER_POS.bottomPct / 100) * H,
+      leftRulerX: (RULER_POS.leftPct / 100) * W,
+      rightRulerX: (RULER_POS.rightPct / 100) * W,
     };
   }, [dims]);
+
+  const gridPatternId = `mat-grid-${idPrefix}`;
+  const tickHPatternId = `mat-tick-h-${idPrefix}`;
+  const tickVPatternId = `mat-tick-v-${idPrefix}`;
 
   return (
     <div
@@ -134,94 +167,104 @@ export function DeskMat({ className = "" }: DeskMatProps) {
         className="absolute inset-0 h-full w-full"
         aria-hidden="true"
       >
-        {/* Outer hairline mat border — zero inner dark rectangle, zero corner crop marks */}
+        <defs>
+          <pattern
+            id={gridPatternId}
+            width={geometry.cPx}
+            height={geometry.cPx}
+            x={geometry.gridXStart}
+            y={geometry.gridYStart}
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d={geometry.minorGridPath}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.06)"
+              strokeWidth={0.75}
+            />
+            <path
+              d={geometry.majorGridPath}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.22)"
+              strokeWidth={0.9}
+            />
+          </pattern>
+
+          <pattern
+            id={tickHPatternId}
+            width={geometry.cPx}
+            height={geometry.frameH}
+            x={geometry.gridXStart}
+            y={geometry.y1}
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d={geometry.tickHMinorPath}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.34)"
+              strokeWidth={0.9}
+            />
+            <path
+              d={geometry.tickHMajorPath}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.48)"
+              strokeWidth={1.1}
+            />
+          </pattern>
+
+          <pattern
+            id={tickVPatternId}
+            width={geometry.frameW}
+            height={geometry.cPx}
+            x={geometry.x1}
+            y={geometry.gridYStart}
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d={geometry.tickVMinorPath}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.34)"
+              strokeWidth={0.9}
+            />
+            <path
+              d={geometry.tickVMajorPath}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.48)"
+              strokeWidth={1.1}
+            />
+          </pattern>
+        </defs>
+
+        {/* Major + minor grid and outer hairline mat border */}
         <rect
           x={geometry.x1}
           y={geometry.y1}
           width={geometry.frameW}
           height={geometry.frameH}
-          fill="none"
+          fill={`url(#${gridPatternId})`}
           stroke="rgba(255, 255, 255, 0.35)"
           strokeWidth={1}
         />
 
-        {/* Faint sub-grid every c/5 (white 6%) */}
-        <g stroke="rgba(255, 255, 255, 0.06)" strokeWidth={0.75}>
-          {geometry.minorXs.map((x, idx) => (
-            <line
-              key={`mx-${idx}`}
-              x1={x}
-              y1={geometry.y1}
-              x2={x}
-              y2={geometry.y2}
-            />
-          ))}
-          {geometry.minorYs.map((y, idx) => (
-            <line
-              key={`my-${idx}`}
-              x1={geometry.x1}
-              y1={y}
-              x2={geometry.x2}
-              y2={y}
-            />
-          ))}
-        </g>
+        {/* Top & bottom inner-edge ticks (5 minor + 1 major per cell) */}
+        <rect
+          x={geometry.tickHStart}
+          y={geometry.y1}
+          width={geometry.tickHWidth}
+          height={geometry.frameH}
+          fill={`url(#${tickHPatternId})`}
+        />
 
-        {/* Major grid lines every c (white 22%) */}
-        <g stroke="rgba(255, 255, 255, 0.22)" strokeWidth={0.9}>
-          {geometry.majorXs.map((x, idx) => (
-            <line
-              key={`gx-${idx}`}
-              x1={x}
-              y1={geometry.y1}
-              x2={x}
-              y2={geometry.y2}
-            />
-          ))}
-          {geometry.majorYs.map((y, idx) => (
-            <line
-              key={`gy-${idx}`}
-              x1={geometry.x1}
-              y1={y}
-              x2={geometry.x2}
-              y2={y}
-            />
-          ))}
-        </g>
+        {/* Left & right inner-edge ticks (5 minor + 1 major per cell) */}
+        <rect
+          x={geometry.x1}
+          y={geometry.tickVStart}
+          width={geometry.frameW}
+          height={geometry.tickVHeight}
+          fill={`url(#${tickVPatternId})`}
+        />
 
-        {/* 5 minor ticks per cell along all four inner edges */}
-        <g stroke="rgba(255, 255, 255, 0.34)" strokeWidth={0.9}>
-          {geometry.minorXs.map((x, idx) => (
-            <g key={`txm-${idx}`}>
-              <line x1={x} y1={geometry.y1} x2={x} y2={geometry.y1 + 5} />
-              <line x1={x} y1={geometry.y2 - 5} x2={x} y2={geometry.y2} />
-            </g>
-          ))}
-          {geometry.minorYs.map((y, idx) => (
-            <g key={`tym-${idx}`}>
-              <line x1={geometry.x1} y1={y} x2={geometry.x1 + 5} y2={y} />
-              <line x1={geometry.x2 - 5} y1={y} x2={geometry.x2} y2={y} />
-            </g>
-          ))}
-        </g>
-
-        {/* Bigger major ticks every c along all four inner edges */}
-        <g stroke="rgba(255, 255, 255, 0.48)" strokeWidth={1.1}>
-          {geometry.majorXs.map((x, idx) => (
-            <g key={`txM-${idx}`}>
-              <line x1={x} y1={geometry.y1} x2={x} y2={geometry.y1 + 10} />
-              <line x1={x} y1={geometry.y2 - 10} x2={x} y2={geometry.y2} />
-            </g>
-          ))}
-          {geometry.majorYs.map((y, idx) => (
-            <g key={`tyM-${idx}`}>
-              <line x1={geometry.x1} y1={y} x2={geometry.x1 + 10} y2={y} />
-              <line x1={geometry.x2 - 10} y1={y} x2={geometry.x2} y2={y} />
-            </g>
-          ))}
-        </g>
-
-        {/* Top & bottom ruler column numbers 1..N (outside frame) */}
+        {/* One single <text> row/column per edge for ruler numbers */}
         <g
           fill="rgba(255, 255, 255, 0.55)"
           fontSize={13}
@@ -231,36 +274,34 @@ export function DeskMat({ className = "" }: DeskMatProps) {
             fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace",
           }}
         >
-          {Array.from({ length: geometry.colCount }, (_, k) => {
-            const cx = geometry.gridXStart + (k + 0.5) * geometry.cPx;
-            const num = String(k + 1);
-            return (
-              <g key={`rc-${k}`}>
-                <text x={cx} y={(RULER_POS.topPct / 100) * geometry.H}>
-                  {num}
-                </text>
-                <text x={cx} y={(RULER_POS.bottomPct / 100) * geometry.H}>
-                  {num}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Left & right ruler row numbers 1..10 */}
-          {Array.from({ length: geometry.rowCount }, (_, k) => {
-            const cy = geometry.gridYStart + (k + 0.5) * geometry.cPx;
-            const num = String(k + 1);
-            return (
-              <g key={`rr-${k}`}>
-                <text x={(RULER_POS.leftPct / 100) * geometry.W} y={cy}>
-                  {num}
-                </text>
-                <text x={(RULER_POS.rightPct / 100) * geometry.W} y={cy}>
-                  {num}
-                </text>
-              </g>
-            );
-          })}
+          <text y={geometry.topRulerY}>
+            {geometry.colCenters.map((col) => (
+              <tspan key={`t-${col.label}`} x={col.cx} y={geometry.topRulerY}>
+                {col.label}
+              </tspan>
+            ))}
+          </text>
+          <text y={geometry.bottomRulerY}>
+            {geometry.colCenters.map((col) => (
+              <tspan key={`b-${col.label}`} x={col.cx} y={geometry.bottomRulerY}>
+                {col.label}
+              </tspan>
+            ))}
+          </text>
+          <text x={geometry.leftRulerX}>
+            {geometry.rowCenters.map((row) => (
+              <tspan key={`l-${row.label}`} x={geometry.leftRulerX} y={row.cy}>
+                {row.label}
+              </tspan>
+            ))}
+          </text>
+          <text x={geometry.rightRulerX}>
+            {geometry.rowCenters.map((row) => (
+              <tspan key={`r-${row.label}`} x={geometry.rightRulerX} y={row.cy}>
+                {row.label}
+              </tspan>
+            ))}
+          </text>
         </g>
 
         {/* Bottom-left caption (SPEC 1): 7.7% left, 94% top */}
@@ -280,7 +321,7 @@ export function DeskMat({ className = "" }: DeskMatProps) {
         </text>
       </svg>
 
-      {/* Subtle 6% overlay film grain */}
+      {/* Subtle static tiled film grain */}
       <div className="desk-mat-grain absolute inset-0" />
     </div>
   );

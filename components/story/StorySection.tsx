@@ -10,7 +10,7 @@ export async function StorySection() {
     <section
       id="story"
       aria-label="Legacy Passport"
-      className="relative w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)]"
+      className="relative min-h-[max(100vh,640px)] w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)]"
     >
       <span
         id="about"

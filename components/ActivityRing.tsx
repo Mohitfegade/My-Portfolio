@@ -20,7 +20,7 @@ import {
   RING_RETRACT_START_MS,
   RING_SWEEP_STAGGER_TOTAL_MS,
 } from "@/lib/activity/flipTimeline";
-import type { RingModel, RingTick } from "@/lib/activity/types";
+import type { RingModel, RingSegment, RingTick } from "@/lib/activity/types";
 
 export interface ActivityRingProps {
   ring: RingModel;
@@ -86,6 +86,89 @@ function getTickHitCenter(tick: RingTick): { x: number; y: number } {
     x: (tick.x1 + tick.x2) / 2,
     y: (tick.y1 + tick.y2) / 2,
   };
+}
+
+function describeClockwiseArc(
+  cx: number,
+  cy: number,
+  radius: number,
+  startDeg: number,
+  endDeg: number,
+): string {
+  const startRad = ((startDeg - 90) * Math.PI) / 180;
+  const endRad = ((endDeg - 90) * Math.PI) / 180;
+  const x1 = cx + radius * Math.cos(startRad);
+  const y1 = cy + radius * Math.sin(startRad);
+  const x2 = cx + radius * Math.cos(endRad);
+  const y2 = cy + radius * Math.sin(endRad);
+  const largeArc = endDeg - startDeg > 180 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${radius.toFixed(2)} ${radius.toFixed(2)} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+interface SegmentArc {
+  seg: RingSegment;
+  d: string;
+  strokeWidth: number;
+}
+
+function buildSegmentArcs(model: RingModel, center: number): SegmentArc[] {
+  const segments = (model.segments ?? []).filter((s) => s.value > 0);
+  if (segments.length === 0) return [];
+
+  const scale = (model.size || 360) / 360;
+  const innerTrack = model.tracks?.[0];
+  const innerRadius = innerTrack
+    ? innerTrack.radius - innerTrack.bandThickness / 2 - 11 * scale
+    : 110 * scale;
+  const strokeWidth = 7 * scale;
+
+  const totalValue = segments.reduce((sum, s) => sum + s.value, 0);
+  if (totalValue <= 0) return [];
+
+  const gapDeg = segments.length > 1 ? 4 : 0;
+  const usableDeg = Math.max(60, 360 - gapDeg * segments.length);
+  const minArcDeg = segments.length > 1 ? 7 : usableDeg;
+
+  const rawAngles = segments.map((s) => (s.value / totalValue) * usableDeg);
+  const adjustedAngles = rawAngles.map((deg) => Math.max(minArcDeg, deg));
+  const adjustedSum = adjustedAngles.reduce((sum, deg) => sum + deg, 0);
+  const normFactor = usableDeg / adjustedSum;
+
+  const arcs: SegmentArc[] = [];
+  let cursor = gapDeg / 2;
+  for (let i = 0; i < segments.length; i++) {
+    const span = Math.max(1, adjustedAngles[i] * normFactor);
+    const startDeg = cursor;
+    const endDeg = Math.min(359.5, cursor + span);
+    arcs.push({
+      seg: segments[i],
+      d: describeClockwiseArc(center, center, innerRadius, startDeg, endDeg),
+      strokeWidth,
+    });
+    cursor = endDeg + gapDeg;
+  }
+  return arcs;
+}
+
+function renderStaticSegments(model: RingModel, center: number) {
+  const arcs = buildSegmentArcs(model, center);
+  if (arcs.length === 0) return null;
+  return (
+    <g>
+      {arcs.map(({ seg, d, strokeWidth }) => (
+        <path
+          key={`seg-${seg.id}`}
+          data-category={seg.categorySlug}
+          d={d}
+          fill="none"
+          stroke={seg.color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          className="ring-segment transition-opacity duration-200"
+        />
+      ))}
+    </g>
+  );
 }
 
 function renderTrackDecor(model: RingModel, center: number) {
@@ -200,6 +283,10 @@ export function ActivityRing({
     index: number;
     ringRef: RingModel;
   } | null>(null);
+  const [segSelection, setSegSelection] = useState<{
+    index: number;
+    ringRef: RingModel;
+  } | null>(null);
 
   const effectiveInView = inView !== undefined ? inView : internalInView;
   const isRevealed = isReducedMotion || (effectiveInView && !replaying);
@@ -207,6 +294,10 @@ export function ActivityRing({
   const selectedIndex =
     !isFlipping && selection && selection.ringRef === ring
       ? selection.index
+      : null;
+  const selectedSegIndex =
+    !isFlipping && segSelection && segSelection.ringRef === ring
+      ? segSelection.index
       : null;
 
   useEffect(() => {
@@ -423,15 +514,20 @@ export function ActivityRing({
 
   const selectedTick: RingTick | null =
     selectedIndex !== null ? ring.ticks[selectedIndex] ?? null : null;
+  const selectedSegment: RingSegment | null =
+    selectedSegIndex !== null ? (ring.segments?.[selectedSegIndex] ?? null) : null;
 
   const trackCount = activeRing.tracks?.length ?? 0;
+  const hasSegments = (activeRing.segments?.length ?? 0) > 0;
   const isCompactCenter = trackCount >= 3;
   const centerButtonSizeClass =
     trackCount >= 3
       ? "h-[31%] w-[31%]"
       : trackCount === 2
         ? "h-[46%] w-[46%]"
-        : "h-[60%] w-[60%]";
+        : hasSegments
+          ? "h-[52%] w-[52%]"
+          : "h-[60%] w-[60%]";
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (isFlipping) return;
@@ -500,17 +596,25 @@ export function ActivityRing({
 
   const reducedFadeMs = REDUCED_MOTION_FADE_MS * safeSpeed;
 
-  const tooltipText = selectedTick
+  const tooltipText = selectedSegment
     ? [
-        selectedTick.formattedDate ?? selectedTick.date,
-        selectedTick.count !== undefined
-          ? selectedTick.count.toLocaleString("en-US")
-          : undefined,
-        selectedTick.category || ring.unitLabel,
+        selectedSegment.label,
+        selectedSegment.percentText,
+        selectedSegment.subLabel,
       ]
         .filter((part): part is string => Boolean(part))
         .join(" · ")
-    : null;
+    : selectedTick
+      ? [
+          selectedTick.formattedDate ?? selectedTick.date,
+          selectedTick.count !== undefined
+            ? selectedTick.count.toLocaleString("en-US")
+            : undefined,
+          selectedTick.category || ring.unitLabel,
+        ]
+          .filter((part): part is string => Boolean(part))
+          .join(" · ")
+      : null;
 
   const defaultAriaLabel =
     activeRing.ariaLabel ??
@@ -528,8 +632,14 @@ export function ActivityRing({
           role="group"
           aria-label={defaultAriaLabel}
           onKeyDown={handleKeyDown}
-          onBlur={() => setSelection(null)}
-          onMouseLeave={() => setSelection(null)}
+          onBlur={() => {
+            setSelection(null);
+            setSegSelection(null);
+          }}
+          onMouseLeave={() => {
+            setSelection(null);
+            setSegSelection(null);
+          }}
           className="relative h-full w-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6A13]"
         >
           <svg
@@ -620,13 +730,14 @@ export function ActivityRing({
                 </>
               ) : (
                 <>
-                  {/* Phase 1 (0..420ms * speedFactor): Outgoing decor + retracting ticks */}
+                  {/* Phase 1 (0..420ms * speedFactor): Outgoing decor + segments + retracting ticks */}
                   <g
                     style={{
                       animation: `activity-ring-fade-out ${retractWindowMs}ms ${FLIP_EASING} ${retractStartMs}ms forwards`,
                     }}
                   >
                     {renderTrackDecor(ring, (ring.size || 360) / 2)}
+                    {renderStaticSegments(ring, (ring.size || 360) / 2)}
                   </g>
                   <g>
                     {ring.ticks.map((tick, idx) => {
@@ -660,13 +771,17 @@ export function ActivityRing({
                     })}
                   </g>
 
-                  {/* Phase 2 (380..900ms * speedFactor): Incoming decor + extending ticks */}
+                  {/* Phase 2 (380..900ms * speedFactor): Incoming decor + segments + extending ticks */}
                   <g
                     style={{
                       animation: `activity-ring-fade-in ${extendWindowMs}ms ${FLIP_EASING} ${extendStartMs}ms both`,
                     }}
                   >
                     {renderTrackDecor(
+                      incomingRing,
+                      (incomingRing.size || 360) / 2,
+                    )}
+                    {renderStaticSegments(
                       incomingRing,
                       (incomingRing.size || 360) / 2,
                     )}
@@ -707,6 +822,70 @@ export function ActivityRing({
             ) : (
               <>
                 {renderTrackDecor(ring, center)}
+
+                {/* Inner concentric segments (e.g. LeetCode Easy/Medium/Hard distribution) */}
+                {buildSegmentArcs(ring, center).length > 0 ? (
+                  <g>
+                    {buildSegmentArcs(ring, center).map(
+                      ({ seg, d, strokeWidth }, segIdx) => {
+                        const isSegSelected = selectedSegIndex === segIdx;
+                        const dimmedBySegHover =
+                          selectedSegIndex !== null && !isSegSelected;
+                        return (
+                          <g key={`seg-${seg.id}`}>
+                            <path
+                              data-category={seg.categorySlug}
+                              d={d}
+                              fill="none"
+                              stroke={seg.color}
+                              strokeWidth={
+                                isSegSelected ? strokeWidth + 2 : strokeWidth
+                              }
+                              strokeLinecap="round"
+                              className="ring-segment pointer-events-none transition-[opacity,stroke-width] duration-200"
+                              style={{
+                                opacity: isReducedMotion
+                                  ? dimmedBySegHover
+                                    ? 0.25
+                                    : 0.92
+                                  : isRevealed
+                                    ? dimmedBySegHover
+                                      ? 0.25
+                                      : 0.92
+                                    : 0,
+                                transitionDelay: isRevealed
+                                  ? `${segIdx * 70}ms`
+                                  : "0ms",
+                              }}
+                            />
+                            <path
+                              d={d}
+                              fill="none"
+                              stroke="transparent"
+                              strokeWidth={18}
+                              strokeLinecap="round"
+                              className="cursor-pointer"
+                              onMouseEnter={() => {
+                                setSelection(null);
+                                setSegSelection({
+                                  index: segIdx,
+                                  ringRef: ring,
+                                });
+                              }}
+                              onPointerDown={() => {
+                                setSelection(null);
+                                setSegSelection({
+                                  index: segIdx,
+                                  ringRef: ring,
+                                });
+                              }}
+                            />
+                          </g>
+                        );
+                      },
+                    )}
+                  </g>
+                ) : null}
 
                 {/* Radial activity ticks */}
                 <g>
@@ -752,12 +931,14 @@ export function ActivityRing({
                           r="8"
                           fill="transparent"
                           className="cursor-pointer"
-                          onMouseEnter={() =>
-                            setSelection({ index: idx, ringRef: ring })
-                          }
-                          onPointerDown={() =>
-                            setSelection({ index: idx, ringRef: ring })
-                          }
+                          onMouseEnter={() => {
+                            setSegSelection(null);
+                            setSelection({ index: idx, ringRef: ring });
+                          }}
+                          onPointerDown={() => {
+                            setSegSelection(null);
+                            setSelection({ index: idx, ringRef: ring });
+                          }}
                         />
                       </g>
                     );

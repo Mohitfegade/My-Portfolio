@@ -1,11 +1,5 @@
-import { useId } from "react";
 import { isTodo } from "@/lib/todo";
-import {
-  getInkTurbulenceProps,
-  hashSeed,
-  makeFilterId,
-  resolveRotation,
-} from "./shared";
+import { hashSeed, resolveRotation } from "./shared";
 
 export interface RubberStampProps {
   id?: string;
@@ -35,14 +29,12 @@ export function RubberStamp({
   ariaLabel,
   className = "",
 }: RubberStampProps) {
-  const reactId = useId();
+  void inkTexture;
   const label = isTodo(text) ? "TODO" : text.trim().toUpperCase() || "STAMPED";
   const cleanSubtext =
     subtext && !isTodo(subtext) ? subtext.trim().toUpperCase() : undefined;
 
   const deg = resolveRotation(id, 8, rotate);
-  const filterId = makeFilterId("rubber-ink", id, reactId);
-  const turb = getInkTurbulenceProps(`${id}-${label}`, "medium");
 
   const len = label.length;
   const fontSize = len <= 7 ? 32 : len <= 10 ? 25 : len <= 14 ? 20 : 16;
@@ -67,28 +59,7 @@ export function RubberStamp({
         style={{ transform: `rotate(${deg}deg)` }}
         className={`select-none overflow-visible ${className}`.trim()}
       >
-        {inkTexture && (
-          <defs>
-            <filter id={filterId} x="-6%" y="-6%" width="112%" height="112%">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency={turb.baseFrequency}
-                numOctaves={turb.numOctaves}
-                seed={turb.seed}
-                result="noise"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="noise"
-                scale={turb.scale}
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </defs>
-        )}
-
-        <g filter={inkTexture ? `url(#${filterId})` : undefined} opacity="0.9">
+        <g opacity="0.9">
           <ellipse
             cx="112"
             cy="60"
@@ -154,28 +125,7 @@ export function RubberStamp({
       style={{ transform: `rotate(${deg}deg)` }}
       className={`select-none overflow-visible ${className}`.trim()}
     >
-      {inkTexture && (
-        <defs>
-          <filter id={filterId} x="-6%" y="-6%" width="112%" height="112%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={turb.baseFrequency}
-              numOctaves={turb.numOctaves}
-              seed={turb.seed}
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale={turb.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      )}
-
-      <g filter={inkTexture ? `url(#${filterId})` : undefined} opacity="0.9">
+      <g opacity="0.9">
         <rect
           x="7"
           y="7"

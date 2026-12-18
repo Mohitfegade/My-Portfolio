@@ -1,12 +1,16 @@
 "use client";
 
 import {
+  isValidElement,
+  memo,
+  startTransition,
   useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import BackCover from "@/components/book/BackCover";
@@ -33,18 +37,26 @@ import {
   useBook,
   type TurnRequest,
 } from "@/components/book/useFlipController";
-import { useLeafGestures } from "@/components/book/useLeafGestures";
+import { useLeafGestures, type CornerHoverState } from "@/components/book/useLeafGestures";
 import { SideCard, type UploadDayPoint } from "@/components/book/art/SideCard";
 import Stage from "@/components/story/scene/Stage";
+import { StampsStagingProvider } from "@/components/story/useStamps";
+import {
+  createBookFrameLoop,
+  type BookFrameLoop,
+  type FrameLoopState,
+} from "@/lib/book/frameLoop";
 import {
   playPageTurnSound,
   preloadPageSoundOnGesture,
 } from "@/lib/book/pageSound";
 import {
-  easeTurnProgress,
-  stepSpring,
-  type Dir,
-} from "@/lib/book/turnMath";
+  getQualityConfig,
+  onTurnPerfSample,
+  type QualityConfig,
+  type QualityLevel,
+} from "@/lib/book/quality";
+import type { Dir } from "@/lib/book/turnMath";
 import {
   getLeafDescriptor,
   type BookPageDescriptor,
@@ -55,7 +67,7 @@ import {
   OPEN_SPREAD_C,
   c,
 } from "@/lib/story/stageUnits";
-import type { Spread } from "@/lib/story/types";
+import type { PageSide, Spread } from "@/lib/story/types";
 import "./book.css";
 
 export interface FlipBookProps {
@@ -64,6 +76,43 @@ export interface FlipBookProps {
   initialOpenIndex?: number;
   leather?: "navy" | "ink";
   className?: string;
+}
+
+const LEFT_SLOT_STYLE: CSSProperties = {
+  borderRadius: `${TURN.CORNER_R}px 2px 2px ${TURN.CORNER_R}px`,
+};
+
+const RIGHT_SLOT_STYLE: CSSProperties = {
+  borderRadius: `2px ${TURN.CORNER_R}px ${TURN.CORNER_R}px 2px`,
+};
+
+const PEEL_INITIAL_STYLE: CSSProperties = {
+  display: "none",
+  width: "42px",
+  height: "42px",
+  boxShadow: "0 4px 10px rgba(0,0,0,0.18)",
+  borderRadius: "6px",
+};
+
+const DEFAULT_SHIFT_TRANSFORM = "translate3d(0, 0, 0) scale(1)";
+const CLOSED_SHIFT_TRANSFORM = "scale(0.96783, 0.957) translate3d(-25%, 0, 0)";
+const BACK_SHIFT_TRANSFORM = "scale(0.96783, 0.957) translate3d(25%, 0, 0)";
+
+const RIGHT_PEEL_BG =
+  "linear-gradient(225deg, rgba(250,247,242,0.95) 0%, rgba(215,205,190,0.8) 48%, rgba(0,0,0,0) 52%)";
+const LEFT_PEEL_BG =
+  "linear-gradient(135deg, rgba(250,247,242,0.95) 0%, rgba(215,205,190,0.8) 48%, rgba(0,0,0,0) 52%)";
+
+let nextSpreadsVersion = 1;
+const spreadsVersionMap = new WeakMap<readonly Spread[], number>();
+
+function getSpreadsVersion(spreads: readonly Spread[]): number {
+  let version = spreadsVersionMap.get(spreads);
+  if (version === undefined) {
+    version = nextSpreadsVersion++;
+    spreadsVersionMap.set(spreads, version);
+  }
+  return version;
 }
 
 function renderDescriptorNode(
@@ -91,7 +140,190 @@ function renderDescriptorNode(
   );
 }
 
-interface ActiveTurnRuntime {
+interface MemoPageDescriptorProps {
+  desc: BookPageDescriptor | null;
+  totalContentPages: number;
+  contentVersion: number;
+}
+
+const MemoPageDescriptor = memo(
+  function MemoPageDescriptorInner({
+    desc,
+    totalContentPages,
+  }: MemoPageDescriptorProps) {
+    return renderDescriptorNode(desc, totalContentPages);
+  },
+  (prev, next) =>
+    prev.desc?.key === next.desc?.key &&
+    prev.desc?.pageIndex === next.desc?.pageIndex &&
+    prev.desc?.kind === next.desc?.kind &&
+    prev.totalContentPages === next.totalContentPages &&
+    prev.contentVersion === next.contentVersion,
+);
+
+interface MemoMobilePageProps {
+  pageId: string;
+  contentVersion: number;
+  side: "left" | "right";
+  pageSide: PageSide;
+  pageNumber: number;
+  totalContentPages: number;
+  isLastPage: boolean;
+  coverBoardRim: boolean;
+  hidden: boolean;
+}
+
+const MemoMobilePage = memo(
+  function MemoMobilePageInner({
+    side,
+    pageSide,
+    pageNumber,
+    totalContentPages,
+    isLastPage,
+    coverBoardRim,
+    hidden,
+  }: MemoMobilePageProps) {
+    return (
+      <div
+        className="w-full shrink-0 snap-center px-0.5"
+        aria-hidden={hidden || undefined}
+      >
+        <div className="aspect-[5/7] w-full">
+          <PaperPage
+            side={side}
+            theme={pageSide.theme}
+            pageNumber={pageNumber}
+            totalPages={totalContentPages}
+            isLastPage={isLastPage}
+            coverBoardRim={coverBoardRim}
+          >
+            {pageSide.node}
+          </PaperPage>
+        </div>
+      </div>
+    );
+  },
+  (prev, next) =>
+    prev.pageId === next.pageId &&
+    prev.contentVersion === next.contentVersion &&
+    prev.side === next.side &&
+    prev.pageNumber === next.pageNumber &&
+    prev.totalContentPages === next.totalContentPages &&
+    prev.isLastPage === next.isLastPage &&
+    prev.coverBoardRim === next.coverBoardRim &&
+    prev.hidden === next.hidden,
+);
+
+const IMAGE_URL_PROP_KEYS = [
+  "coverSrc",
+  "thumbnailUrl",
+  "avatarUrl",
+  "portraitSrc",
+  "src",
+] as const;
+
+const ARRAY_WALK_KEYS = [
+  "items",
+  "stories",
+  "videos",
+  "podcasts",
+  "music",
+  "comedy",
+  "books",
+] as const;
+
+function collectImageUrlsFromValue(
+  value: unknown,
+  out: Set<string>,
+  depth: number,
+): void {
+  if (!value || depth > 4) return;
+  if (typeof value === "string") {
+    if (
+      (value.startsWith("/") || value.startsWith("http")) &&
+      !value.startsWith("data:")
+    ) {
+      out.add(value);
+    }
+    return;
+  }
+
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length && i < 12; i++) {
+      collectImageUrlsFromValue(value[i], out, depth + 1);
+    }
+    return;
+  }
+
+  if (isValidElement(value)) {
+    const props = value.props as Record<string, unknown> | null | undefined;
+    if (!props) return;
+    for (const key of IMAGE_URL_PROP_KEYS) {
+      if (typeof props[key] === "string") {
+        collectImageUrlsFromValue(props[key], out, depth + 1);
+      }
+    }
+    for (const key of ARRAY_WALK_KEYS) {
+      if (props[key]) {
+        collectImageUrlsFromValue(props[key], out, depth + 1);
+      }
+    }
+    if (props.children) {
+      collectImageUrlsFromValue(props.children, out, depth + 1);
+    }
+    return;
+  }
+
+  if (typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    for (const key of IMAGE_URL_PROP_KEYS) {
+      if (typeof obj[key] === "string") {
+        collectImageUrlsFromValue(obj[key], out, depth + 1);
+      }
+    }
+  }
+}
+
+function collectSpreadImageUrls(spread: Spread): string[] {
+  const out = new Set<string>();
+  collectImageUrlsFromValue(spread.left.node, out, 0);
+  collectImageUrlsFromValue(spread.right.node, out, 0);
+  collectImageUrlsFromValue(spread.sideNode, out, 0);
+  return Array.from(out);
+}
+
+function scheduleIdleWork(cb: () => void, timeoutMs = 400): () => void {
+  if (typeof window === "undefined") return () => {};
+  const win = window as Window & {
+    requestIdleCallback?: (
+      callback: () => void,
+      options?: { timeout?: number },
+    ) => number;
+    cancelIdleCallback?: (handle: number) => void;
+  };
+  if (typeof win.requestIdleCallback === "function") {
+    const id = win.requestIdleCallback(cb, { timeout: timeoutMs });
+    return () => {
+      win.cancelIdleCallback?.(id);
+    };
+  }
+  const timer = window.setTimeout(cb, 120);
+  return () => {
+    window.clearTimeout(timer);
+  };
+}
+
+function makeLeafCacheKey(
+  contentVersion: number,
+  leafIndex: number,
+  pageW: number,
+  pageH: number,
+  qualityLevel: QualityLevel,
+): string {
+  return `v${contentVersion}:L${leafIndex}:${Math.round(pageW)}x${Math.round(pageH)}:${qualityLevel}`;
+}
+
+interface TurnLoopState extends FrameLoopState {
   leafIndex: number;
   dir: Dir;
   fromOpen: number;
@@ -100,17 +332,11 @@ interface ActiveTurnRuntime {
   pageH: number;
   isUserInitiated: boolean;
   isTabChain: boolean;
-  mode: "auto" | "drag" | "spring";
-  p: number;
-  v: number;
-  targetP: 0 | 1;
-  startTime: number;
-  durationMs: number;
-  fromP: number;
   density: "soft" | "hard";
   corner: { rotZDeg: number; extraBendDeg: number; sagSign: number };
   soundHandle: { cancel: () => void } | null;
   hasPlayedSound: boolean;
+  quality: QualityConfig;
 }
 
 interface PendingDragState {
@@ -122,6 +348,14 @@ interface PendingDragState {
   ended: boolean;
   hasPlayedSound: boolean;
   soundHandle: { cancel: () => void } | null;
+  triggerTs: number;
+}
+
+interface ActiveLeafVisualState {
+  leafIndex: number;
+  dir: Dir;
+  visualTarget: number;
+  needsStaging: boolean;
 }
 
 function FlipBookStage({
@@ -134,7 +368,6 @@ function FlipBookStage({
   const {
     spreads,
     openIndex,
-    targetIndex,
     totalSpreads,
     activeSpread,
     activeSpreadId,
@@ -154,33 +387,69 @@ function FlipBookStage({
     prev,
   } = useBook();
 
+  const contentVersion = getSpreadsVersion(spreads);
   const bookRootRef = useRef<HTMLDivElement | null>(null);
   const bookShellRef = useRef<HTMLDivElement | null>(null);
+  const lightingRef = useRef<HTMLDivElement | null>(null);
+  const cornerPeelRef = useRef<HTMLDivElement | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const leafRef = useRef<TurningLeafHandle | null>(null);
   const cloneFrontRef = useRef<HTMLDivElement | null>(null);
   const cloneBackRef = useRef<HTMLDivElement | null>(null);
+  const prebuildFrontRef = useRef<HTMLDivElement | null>(null);
+  const prebuildBackRef = useRef<HTMLDivElement | null>(null);
 
   const totalContentPages = totalSpreads * 2;
   const maxOpenIndex = totalSpreads + 1;
-  const isYoutubeDesktop = !isMobile && activeSpreadId === "youtube";
 
-  // Visual active leaf rendered during turns/drags
-  const [activeLeafState, setActiveLeafState] = useState<{
-    leafIndex: number;
-    dir: Dir;
-  } | null>(null);
+  // Visual active leaf rendered only once TurningLeaf is mounted & painted
+  const [activeLeafState, setActiveLeafState] =
+    useState<ActiveLeafVisualState | null>(null);
+  const [stagingLeafIndex, setStagingLeafIndex] = useState<number | null>(null);
+  const [prebuildLeafIndex, setPrebuildLeafIndex] = useState<number | null>(
+    null,
+  );
+  const [qualityLevel, setQualityLevel] = useState<QualityLevel>("HIGH");
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setQualityLevel(getQualityConfig().level);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
-  const runtimeRef = useRef<ActiveTurnRuntime | null>(null);
+  const frameLoopRef = useRef<BookFrameLoop<TurnLoopState> | null>(null);
   const pendingDragRef = useRef<PendingDragState | null>(null);
+  const pendingSettledDestroyRef = useRef<boolean>(false);
   const queuedTargetRef = useRef<number | null>(null);
-  const rafRef = useRef<number | null>(null);
   const prevMobilePageRef = useRef<number>(mobilePageIndex);
   const stagingReadyResolversRef = useRef<Array<() => void>>([]);
+  const prebuiltKeysRef = useRef<string[]>([]);
+  const prefetchedImagesRef = useRef<Set<string>>(new Set());
+  const idleCleanupRef = useRef<(() => void) | null>(null);
+  const prebuildLeafIndexRef = useRef<number | null>(null);
+  useEffect(() => {
+    prebuildLeafIndexRef.current = prebuildLeafIndex;
+  }, [prebuildLeafIndex]);
+  const shellSizeRef = useRef<{ pageW: number; pageH: number }>({
+    pageW: 0,
+    pageH: 0,
+  });
+
+  const cancelIdleTasks = useCallback(() => {
+    if (idleCleanupRef.current) {
+      idleCleanupRef.current();
+      idleCleanupRef.current = null;
+    }
+  }, []);
+
+  const invalidatePrebuildCache = useCallback(() => {
+    prebuiltKeysRef.current = [];
+    leafRef.current?.invalidateCache();
+  }, []);
 
   useLayoutEffect(() => {
     if (
-      activeLeafState &&
+      stagingLeafIndex !== null &&
       cloneFrontRef.current &&
       cloneBackRef.current &&
       stagingReadyResolversRef.current.length > 0
@@ -189,7 +458,10 @@ function FlipBookStage({
       stagingReadyResolversRef.current = [];
       for (const resolve of resolvers) resolve();
     }
-  }, [activeLeafState]);
+    if (activeLeafState && frameLoopRef.current?.isActive()) {
+      frameLoopRef.current.markDirty();
+    }
+  }, [stagingLeafIndex, activeLeafState]);
 
   const waitForStagingCommit = useCallback((): Promise<void> => {
     return new Promise<void>((resolve) => {
@@ -204,112 +476,105 @@ function FlipBookStage({
     });
   }, []);
 
-  const cancelRaf = useCallback(() => {
-    if (rafRef.current !== null) {
-      window.cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
+  const applyFrameToDom = useCallback((state: TurnLoopState) => {
+    const leaf = leafRef.current;
+    if (!leaf) return;
+
+    const metrics = leaf.applyFrame(
+      state.p,
+      state.dir,
+      state.pageW,
+      state.pageH,
+      state.density,
+      state.corner,
+      {
+        perSliceShade: state.quality.perSliceShade,
+        specularEnabled: state.quality.specularEnabled,
+        rigidLeaf: state.quality.rigidLeaf,
+      },
+    );
+
+    const lightingEl = lightingRef.current;
+    if (lightingEl) {
+      const totalShadowW =
+        metrics.shadowW + (state.quality.softCastShadow ? 48 : 0);
+      lightingEl.style.setProperty("--edge-x", `${metrics.edgeX.toFixed(1)}px`);
+      lightingEl.style.setProperty(
+        "--shadow-sx",
+        `${(totalShadowW / 240).toFixed(4)}`,
+      );
+      lightingEl.style.setProperty("--shadow-o", `${metrics.shadowO.toFixed(3)}`);
+      lightingEl.style.setProperty("--crease-o", `${metrics.creaseO.toFixed(3)}`);
     }
   }, []);
 
-  const applyFrameToDom = useCallback(
-    (rt: ActiveTurnRuntime) => {
-      const shell = bookShellRef.current;
-      const leaf = leafRef.current;
-      if (!shell || !leaf) return;
+  const resetLightingVars = useCallback(() => {
+    const lightingEl = lightingRef.current;
+    if (lightingEl) {
+      lightingEl.style.setProperty("--shadow-o", "0");
+      lightingEl.style.setProperty("--crease-o", "0.3");
+    }
+  }, []);
 
-      const metrics = leaf.applyFrame(
-        rt.p,
-        rt.dir,
-        rt.pageW,
-        rt.pageH,
-        rt.density,
-        rt.corner,
-      );
-      shell.style.setProperty("--edge-x", `${metrics.edgeX.toFixed(1)}px`);
-      shell.style.setProperty("--shadow-w", `${metrics.shadowW.toFixed(1)}px`);
-      shell.style.setProperty("--shadow-o", `${metrics.shadowO.toFixed(3)}`);
-      shell.style.setProperty("--crease-o", `${metrics.creaseO.toFixed(3)}`);
-    },
-    [],
-  );
-
-  const settleRuntime = useCallback(
-    (settledOpen: number) => {
-      cancelRaf();
-      runtimeRef.current = null;
+  // Destroy settled TurningLeaf synchronously ONLY AFTER React has committed the new openIndex static pages
+  useLayoutEffect(() => {
+    if (
+      pendingSettledDestroyRef.current &&
+      activeLeafState === null &&
+      !frameLoopRef.current?.isActive()
+    ) {
+      pendingSettledDestroyRef.current = false;
       leafRef.current?.destroy();
-      setActiveLeafState(null);
-      const shell = bookShellRef.current;
-      if (shell) {
-        shell.style.setProperty("--shadow-o", "0");
-        shell.style.setProperty("--crease-o", "0.3");
-      }
-      commitSettledIndex(settledOpen);
-    },
-    [cancelRaf, commitSettledIndex],
-  );
+      resetLightingVars();
+    }
+  }, [openIndex, activeLeafState, resetLightingVars]);
 
-  const runLoop = useCallback(() => {
-    cancelRaf();
-    let lastTime = performance.now();
+  const getFrameLoop = useCallback((): BookFrameLoop<TurnLoopState> => {
+    if (frameLoopRef.current) return frameLoopRef.current;
 
-    const step = (now: number) => {
-      const rt = runtimeRef.current;
-      if (!rt) return;
+    const loop = createBookFrameLoop<TurnLoopState>({
+      applyFrame: (state) => {
+        applyFrameToDom(state);
+      },
+      onSettle: (state, summary) => {
+        const nextLevel = onTurnPerfSample(summary);
+        setTurningActive(false);
+        pendingSettledDestroyRef.current = true;
 
-      const dtMs = Math.min(100, Math.max(4, now - lastTime));
-      lastTime = now;
+        const destOpen = state.targetP === 1 ? state.toOpen : state.fromOpen;
+        setActiveLeafState(null);
+        commitSettledIndex(destOpen);
+        startTransition(() => {
+          setQualityLevel((prevLevel) => {
+            if (prevLevel !== nextLevel) {
+              invalidatePrebuildCache();
+            }
+            return nextLevel;
+          });
+        });
 
-      if (rt.mode === "drag") {
-        applyFrameToDom(rt);
-        return;
-      }
-
-      if (rt.mode === "auto") {
-        const rawT = Math.min(1, (now - rt.startTime) / rt.durationMs);
-        const eased = easeTurnProgress(rawT);
-        rt.p = rt.fromP + (rt.targetP - rt.fromP) * eased;
-        applyFrameToDom(rt);
-
-        if (rawT >= 1) {
-          const destOpen = rt.targetP === 1 ? rt.toOpen : rt.fromOpen;
-          settleRuntime(destOpen);
-
-          const queued = queuedTargetRef.current;
-          queuedTargetRef.current = null;
-          if (queued !== null && queued !== destOpen) {
-            window.requestAnimationFrame(() => {
-              goTo(queued);
-            });
-          }
-          return;
+        const queued = queuedTargetRef.current;
+        queuedTargetRef.current = null;
+        if (queued !== null && queued !== destOpen) {
+          window.requestAnimationFrame(() => {
+            goTo(queued);
+          });
         }
-      } else if (rt.mode === "spring") {
-        const res = stepSpring({ p: rt.p, v: rt.v }, rt.targetP, dtMs);
-        rt.p = res.p;
-        rt.v = res.v;
-        applyFrameToDom(rt);
+      },
+      onCancel: (_state, summary) => {
+        onTurnPerfSample(summary);
+      },
+    });
 
-        if (res.done) {
-          const destOpen = rt.targetP === 1 ? rt.toOpen : rt.fromOpen;
-          settleRuntime(destOpen);
-
-          const queued = queuedTargetRef.current;
-          queuedTargetRef.current = null;
-          if (queued !== null && queued !== destOpen) {
-            window.requestAnimationFrame(() => {
-              goTo(queued);
-            });
-          }
-          return;
-        }
-      }
-
-      rafRef.current = window.requestAnimationFrame(step);
-    };
-
-    rafRef.current = window.requestAnimationFrame(step);
-  }, [applyFrameToDom, cancelRaf, goTo, settleRuntime]);
+    frameLoopRef.current = loop;
+    return loop;
+  }, [
+    applyFrameToDom,
+    commitSettledIndex,
+    goTo,
+    invalidatePrebuildCache,
+    setTurningActive,
+  ]);
 
   const startSingleTurn = useCallback(
     async (
@@ -321,32 +586,63 @@ function FlipBookStage({
         durationMs?: number;
         initialP?: number;
         corner?: { rotZDeg: number; extraBendDeg: number; sagSign: number };
+        triggerTs?: number;
       },
     ) => {
+      cancelIdleTasks();
+      pendingSettledDestroyRef.current = false;
+      if (prebuildLeafIndexRef.current !== null) {
+        setPrebuildLeafIndex(null);
+      }
+
       const dir: Dir = toOpen > fromOpen ? 1 : -1;
       const leafIndex = dir === 1 ? fromOpen : toOpen;
       const density: "soft" | "hard" =
         leafIndex === 0 || leafIndex === totalSpreads ? "hard" : "soft";
+      const quality = getQualityConfig();
+      const triggerTs = opts.triggerTs ?? performance.now();
 
-      setActiveLeafState({ leafIndex, dir });
       setTurningActive(true, toOpen);
-
-      // Wait for React layout commit of hidden staging source clones
-      await waitForStagingCommit();
 
       const shell = bookShellRef.current;
       const leaf = leafRef.current;
-      const frontEl = cloneFrontRef.current;
-      const backEl = cloneBackRef.current;
-      if (!shell || !leaf || !frontEl || !backEl) {
+      if (!shell || !leaf) {
         commitSettledIndex(toOpen);
         return;
       }
 
       const pageW = shell.offsetWidth / 2 || 440;
       const pageH = shell.offsetHeight || 620;
+      const cacheKey = makeLeafCacheKey(
+        contentVersion,
+        leafIndex,
+        pageW,
+        pageH,
+        quality.level,
+      );
 
-      await leaf.mountClones(frontEl, backEl, pageW, pageH, density);
+      const usedCache = leaf.activateCachedLeaf(cacheKey);
+      if (usedCache) {
+        prebuiltKeysRef.current = prebuiltKeysRef.current.filter(
+          (k) => k !== cacheKey,
+        );
+      } else {
+        setStagingLeafIndex(leafIndex);
+        await waitForStagingCommit();
+        const frontEl = cloneFrontRef.current;
+        const backEl = cloneBackRef.current;
+        if (!frontEl || !backEl) {
+          setStagingLeafIndex(null);
+          commitSettledIndex(toOpen);
+          return;
+        }
+        await leaf.mountClones(frontEl, backEl, pageW, pageH, density, {
+          sliceCount: quality.sliceCount,
+          perSliceShade: quality.perSliceShade,
+          specularEnabled: quality.specularEnabled,
+          rigidLeaf: quality.rigidLeaf,
+        });
+      }
 
       let soundHandle: { cancel: () => void } | null = null;
       if (opts.isUserInitiated) {
@@ -358,7 +654,7 @@ function FlipBookStage({
       }
 
       const initialP = opts.initialP ?? 0;
-      const rt: ActiveTurnRuntime = {
+      const turnState: TurnLoopState = {
         leafIndex,
         dir,
         fromOpen,
@@ -378,16 +674,27 @@ function FlipBookStage({
         corner: opts.corner ?? { rotZDeg: 0, extraBendDeg: 0, sagSign: 1 },
         soundHandle,
         hasPlayedSound: opts.isUserInitiated,
+        quality,
       };
 
-      runtimeRef.current = rt;
-      applyFrameToDom(rt);
-      runLoop();
+      applyFrameToDom(turnState);
+      if (!usedCache) {
+        setStagingLeafIndex(null);
+      }
+      setActiveLeafState({
+        leafIndex,
+        dir,
+        visualTarget: toOpen,
+        needsStaging: false,
+      });
+      getFrameLoop().start(turnState, triggerTs);
     },
     [
       applyFrameToDom,
+      cancelIdleTasks,
       commitSettledIndex,
-      runLoop,
+      contentVersion,
+      getFrameLoop,
       setTurningActive,
       totalSpreads,
       waitForStagingCommit,
@@ -398,35 +705,41 @@ function FlipBookStage({
   useEffect(() => {
     const executeTurn = (req: TurnRequest) => {
       const target = req.toOpenIndex;
-      const currentRt = runtimeRef.current;
+      const loop = frameLoopRef.current;
+      const currentRt = loop?.isActive() ? loop.getState() : null;
 
       // Interrupt rule: accelerate active turn smoothly, queue at most 1 next target
-      if (currentRt) {
+      if (loop && currentRt) {
         queuedTargetRef.current = target;
         if (currentRt.mode === "auto") {
           const remaining = Math.abs(currentRt.targetP - currentRt.p);
-          currentRt.fromP = currentRt.p;
-          currentRt.startTime = performance.now();
-          currentRt.durationMs = Math.max(
-            TURN.DURATION_MIN,
-            Math.round(remaining * 380),
-          );
+          loop.transitionTo({
+            mode: "auto",
+            fromP: currentRt.p,
+            startTime: performance.now(),
+            durationMs: Math.max(
+              TURN.DURATION_MIN,
+              Math.round(remaining * 380),
+            ),
+          });
         }
         return;
       }
 
-      const curOpen = openIndex;
+      const curOpen = req.fromOpenIndex ?? openIndex;
       const delta = target - curOpen;
       if (delta === 0) return;
 
       const absDelta = Math.abs(delta);
       const dir: Dir = delta > 0 ? 1 : -1;
+      const triggerTs = performance.now();
 
       if (absDelta === 1) {
         void startSingleTurn(curOpen, target, {
           isUserInitiated: req.isUserInitiated,
           isTabChain: false,
           durationMs: TURN.DURATION_MS,
+          triggerTs,
         });
         return;
       }
@@ -442,6 +755,7 @@ function FlipBookStage({
         isUserInitiated: req.isUserInitiated,
         isTabChain: true,
         durationMs: Math.max(TURN.DURATION_MIN, 360 - TAB_CHAIN_STAGGER_MS),
+        triggerTs,
       });
     };
 
@@ -454,13 +768,232 @@ function FlipBookStage({
     startSingleTurn,
   ]);
 
+  // Invalidate prebuild cache on spreads/contentVersion change
+  useEffect(() => {
+    invalidatePrebuildCache();
+  }, [contentVersion, invalidatePrebuildCache]);
+
+  // Invalidate prebuild cache on book shell resize
+  useEffect(() => {
+    const shell = bookShellRef.current;
+    if (!shell || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = Math.round(entry.contentRect.width / 2);
+        const h = Math.round(entry.contentRect.height);
+        if (
+          w > 0 &&
+          h > 0 &&
+          (shellSizeRef.current.pageW !== w || shellSizeRef.current.pageH !== h)
+        ) {
+          shellSizeRef.current = { pageW: w, pageH: h };
+          invalidatePrebuildCache();
+        }
+      }
+    });
+
+    observer.observe(shell);
+    return () => observer.disconnect();
+  }, [invalidatePrebuildCache]);
+
+  // Cleanup frameLoop & leaf on unmount
   useEffect(() => {
     const leaf = leafRef.current;
     return () => {
-      cancelRaf();
+      cancelIdleTasks();
+      frameLoopRef.current?.stop("cancel");
       leaf?.destroy();
+      leaf?.invalidateCache();
     };
-  }, [cancelRaf]);
+  }, [cancelIdleTasks]);
+
+  // Idle pre-build NEXT & PREV turning leaves + lazy prefetch of next 2 spreads' thumbnails after landing
+  useEffect(() => {
+    if (
+      isMobile ||
+      reducedMotion ||
+      activeLeafState !== null ||
+      frameLoopRef.current?.isActive() ||
+      pendingDragRef.current !== null ||
+      (!hasInteracted && openIndex === 0)
+    ) {
+      return;
+    }
+
+    const cancel = scheduleIdleWork(() => {
+      if (
+        frameLoopRef.current?.isActive() ||
+        pendingDragRef.current !== null
+      ) {
+        return;
+      }
+
+      const shell = bookShellRef.current;
+      const pageW = shell?.offsetWidth ? shell.offsetWidth / 2 : 440;
+      const pageH = shell?.offsetHeight || 620;
+      const quality = getQualityConfig();
+
+      const candidateLeaves: number[] = [];
+      if (openIndex <= totalSpreads) candidateLeaves.push(openIndex);
+      if (openIndex > 0) candidateLeaves.push(openIndex - 1);
+
+      let targetLeafToBuild: number | null = null;
+      for (const leafIdx of candidateLeaves) {
+        const key = makeLeafCacheKey(
+          contentVersion,
+          leafIdx,
+          pageW,
+          pageH,
+          quality.level,
+        );
+        if (!prebuiltKeysRef.current.includes(key)) {
+          targetLeafToBuild = leafIdx;
+          break;
+        }
+      }
+
+      if (targetLeafToBuild !== null) {
+        startTransition(() => {
+          setPrebuildLeafIndex(targetLeafToBuild);
+        });
+      }
+
+      // Lazy prefetch thumbnails of next 2 spreads after landing (idle, never during a turn)
+      if (typeof Image !== "undefined") {
+        const nextTwo = spreads.slice(openIndex, openIndex + 2);
+        for (const sp of nextTwo) {
+          const urls = collectSpreadImageUrls(sp);
+          for (const url of urls) {
+            if (prefetchedImagesRef.current.has(url)) continue;
+            prefetchedImagesRef.current.add(url);
+            const img = new Image();
+            img.decoding = "async";
+            img.src = url;
+          }
+        }
+      }
+    }, 400);
+
+    idleCleanupRef.current = cancel;
+    return () => {
+      cancel();
+      if (idleCleanupRef.current === cancel) {
+        idleCleanupRef.current = null;
+      }
+    };
+  }, [
+    activeLeafState,
+    contentVersion,
+    hasInteracted,
+    isMobile,
+    openIndex,
+    reducedMotion,
+    spreads,
+    totalSpreads,
+  ]);
+
+  // Execute TurningLeaf.prebuildLeaf when offscreen staging for `prebuildLeafIndex` commits
+  useEffect(() => {
+    if (
+      prebuildLeafIndex === null ||
+      isMobile ||
+      reducedMotion ||
+      activeLeafState !== null ||
+      frameLoopRef.current?.isActive() ||
+      pendingDragRef.current !== null
+    ) {
+      return;
+    }
+
+    const shell = bookShellRef.current;
+    const leaf = leafRef.current;
+    const frontEl = prebuildFrontRef.current;
+    const backEl = prebuildBackRef.current;
+    if (!shell || !leaf || !frontEl || !backEl) return;
+
+    let cancelled = false;
+    const pageW = shell.offsetWidth / 2 || 440;
+    const pageH = shell.offsetHeight || 620;
+    const density: "soft" | "hard" =
+      prebuildLeafIndex === 0 || prebuildLeafIndex === totalSpreads
+        ? "hard"
+        : "soft";
+    const quality = getQualityConfig();
+    const cacheKey = makeLeafCacheKey(
+      contentVersion,
+      prebuildLeafIndex,
+      pageW,
+      pageH,
+      quality.level,
+    );
+
+    void leaf
+      .prebuildLeaf(
+        cacheKey,
+        frontEl,
+        backEl,
+        pageW,
+        pageH,
+        density,
+        quality.sliceCount,
+        {
+          sliceCount: quality.sliceCount,
+          perSliceShade: quality.perSliceShade,
+          specularEnabled: quality.specularEnabled,
+          rigidLeaf: quality.rigidLeaf,
+        },
+      )
+      .then(() => {
+        if (cancelled) return;
+        const nextKeys = prebuiltKeysRef.current.filter((k) => k !== cacheKey);
+        nextKeys.push(cacheKey);
+        while (nextKeys.length > 2) {
+          nextKeys.shift();
+        }
+        prebuiltKeysRef.current = nextKeys;
+
+        if (
+          frameLoopRef.current?.isActive() ||
+          pendingDragRef.current !== null
+        ) {
+          startTransition(() => setPrebuildLeafIndex(null));
+          return;
+        }
+
+        // Check if second neighbor (PREV or NEXT) still needs prebuilding
+        const candidateLeaves: number[] = [];
+        if (openIndex <= totalSpreads) candidateLeaves.push(openIndex);
+        if (openIndex > 0) candidateLeaves.push(openIndex - 1);
+
+        const nextCandidate = candidateLeaves.find((idx) => {
+          const k = makeLeafCacheKey(
+            contentVersion,
+            idx,
+            pageW,
+            pageH,
+            quality.level,
+          );
+          return !nextKeys.includes(k);
+        });
+
+        startTransition(() => {
+          setPrebuildLeafIndex(nextCandidate ?? null);
+        });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    activeLeafState,
+    contentVersion,
+    isMobile,
+    openIndex,
+    prebuildLeafIndex,
+    reducedMotion,
+    totalSpreads,
+  ]);
 
   const handleBeginDrag = useCallback(
     async (
@@ -470,17 +1003,28 @@ function FlipBookStage({
       corner: { rotZDeg: number; extraBendDeg: number; sagSign: number },
     ) => {
       preloadPageSoundOnGesture();
-      const existing = runtimeRef.current;
+      cancelIdleTasks();
+      if (prebuildLeafIndexRef.current !== null) {
+        setPrebuildLeafIndex(null);
+      }
+
+      const triggerTs = performance.now();
+      const loop = getFrameLoop();
+      const existing = loop.isActive() ? loop.getState() : null;
       const fromOpen = dir === 1 ? leafIndex : leafIndex + 1;
       const toOpen = dir === 1 ? leafIndex + 1 : leafIndex;
 
-      if (existing && existing.leafIndex === leafIndex && existing.dir === dir) {
-        cancelRaf();
+      if (
+        existing &&
+        existing.leafIndex === leafIndex &&
+        existing.dir === dir
+      ) {
         pendingDragRef.current = null;
-        existing.mode = "drag";
-        existing.p = initialP;
-        existing.corner = corner;
-        applyFrameToDom(existing);
+        loop.transitionTo({
+          mode: "drag",
+          p: initialP,
+          corner,
+        });
         return;
       }
 
@@ -493,20 +1037,17 @@ function FlipBookStage({
         ended: false,
         hasPlayedSound: false,
         soundHandle: null,
+        triggerTs,
       };
       pendingDragRef.current = pending;
 
-      setActiveLeafState({ leafIndex, dir });
       setTurningActive(true, toOpen);
-
-      await waitForStagingCommit();
 
       const shell = bookShellRef.current;
       const leaf = leafRef.current;
-      const frontEl = cloneFrontRef.current;
-      const backEl = cloneBackRef.current;
-      if (!shell || !leaf || !frontEl || !backEl) {
+      if (!shell || !leaf) {
         pendingDragRef.current = null;
+        setTurningActive(false);
         return;
       }
 
@@ -514,18 +1055,50 @@ function FlipBookStage({
       const pageH = shell.offsetHeight || 620;
       const density: "soft" | "hard" =
         leafIndex === 0 || leafIndex === totalSpreads ? "hard" : "soft";
+      const quality = getQualityConfig();
+      const cacheKey = makeLeafCacheKey(
+        contentVersion,
+        leafIndex,
+        pageW,
+        pageH,
+        quality.level,
+      );
 
-      await leaf.mountClones(frontEl, backEl, pageW, pageH, density);
+      pendingSettledDestroyRef.current = false;
+      const usedCache = leaf.activateCachedLeaf(cacheKey);
+      if (usedCache) {
+        prebuiltKeysRef.current = prebuiltKeysRef.current.filter(
+          (k) => k !== cacheKey,
+        );
+      } else {
+        setStagingLeafIndex(leafIndex);
+        await waitForStagingCommit();
+        const frontEl = cloneFrontRef.current;
+        const backEl = cloneBackRef.current;
+        if (!frontEl || !backEl) {
+          setStagingLeafIndex(null);
+          pendingDragRef.current = null;
+          setTurningActive(false);
+          return;
+        }
+        await leaf.mountClones(frontEl, backEl, pageW, pageH, density, {
+          sliceCount: quality.sliceCount,
+          perSliceShade: quality.perSliceShade,
+          specularEnabled: quality.specularEnabled,
+          rigidLeaf: quality.rigidLeaf,
+        });
+      }
 
       const latest = pendingDragRef.current;
       pendingDragRef.current = null;
       if (!latest || latest.leafIndex !== leafIndex || latest.dir !== dir) {
+        setStagingLeafIndex(null);
         leaf.destroy();
-        setActiveLeafState(null);
+        setTurningActive(false);
         return;
       }
 
-      const rt: ActiveTurnRuntime = {
+      const dragState: TurnLoopState = {
         leafIndex,
         dir,
         fromOpen,
@@ -545,33 +1118,48 @@ function FlipBookStage({
         corner: latest.corner,
         soundHandle: latest.soundHandle,
         hasPlayedSound: latest.hasPlayedSound,
+        quality,
       };
-      runtimeRef.current = rt;
-      applyFrameToDom(rt);
+
+      applyFrameToDom(dragState);
+      if (!usedCache) {
+        setStagingLeafIndex(null);
+      }
+      setActiveLeafState({
+        leafIndex,
+        dir,
+        visualTarget: toOpen,
+        needsStaging: false,
+      });
+      loop.start(dragState, latest.triggerTs);
 
       if (latest.ended) {
-        const commit = rt.p > TURN.COMMIT_P || rt.v > TURN.FLICK_V;
-        rt.mode = "spring";
-        rt.targetP = commit ? 1 : 0;
+        const commit = dragState.p > TURN.COMMIT_P || dragState.v > TURN.FLICK_V;
         if (!commit) {
-          setTurningActive(true, rt.fromOpen);
+          setTurningActive(true, dragState.fromOpen);
         }
-        if (commit && !rt.hasPlayedSound) {
-          rt.hasPlayedSound = true;
-          rt.soundHandle = playPageTurnSound({
-            speed: Math.min(1, Math.abs(rt.v) / 2),
-            isCover: rt.density === "hard",
+        if (commit && !dragState.hasPlayedSound) {
+          dragState.hasPlayedSound = true;
+          dragState.soundHandle = playPageTurnSound({
+            speed: Math.min(1, Math.abs(dragState.v) / 2),
+            isCover: dragState.density === "hard",
           });
-        } else if (!commit && rt.soundHandle) {
-          rt.soundHandle.cancel();
+        } else if (!commit && dragState.soundHandle) {
+          dragState.soundHandle.cancel();
         }
-        runLoop();
+        loop.transitionTo({
+          mode: "spring",
+          targetP: commit ? 1 : 0,
+          p: dragState.p,
+          v: dragState.v,
+        });
       }
     },
     [
       applyFrameToDom,
-      cancelRaf,
-      runLoop,
+      cancelIdleTasks,
+      contentVersion,
+      getFrameLoop,
       setTurningActive,
       totalSpreads,
       waitForStagingCommit,
@@ -601,11 +1189,9 @@ function FlipBookStage({
         return;
       }
 
-      const rt = runtimeRef.current;
-      if (!rt || rt.mode !== "drag") return;
-      rt.p = p;
-      rt.v = v;
-      rt.corner = corner;
+      const loop = frameLoopRef.current;
+      const rt = loop?.isActive() ? loop.getState() : null;
+      if (!loop || !rt || rt.mode !== "drag") return;
 
       if (!rt.hasPlayedSound && p > 0.12) {
         rt.hasPlayedSound = true;
@@ -615,9 +1201,9 @@ function FlipBookStage({
         });
       }
 
-      applyFrameToDom(rt);
+      loop.updateDrag(p, { v, corner });
     },
-    [applyFrameToDom, totalSpreads],
+    [totalSpreads],
   );
 
   const handleEndDrag = useCallback(
@@ -630,17 +1216,14 @@ function FlipBookStage({
         return;
       }
 
-      const rt = runtimeRef.current;
-      if (!rt) return;
+      const loop = frameLoopRef.current;
+      const rt = loop?.isActive() ? loop.getState() : null;
+      if (!loop || !rt) return;
 
       const commit = p > TURN.COMMIT_P || v > TURN.FLICK_V;
-      rt.mode = "spring";
-      rt.targetP = commit ? 1 : 0;
       if (!commit) {
         setTurningActive(true, rt.fromOpen);
       }
-      rt.p = p;
-      rt.v = v;
 
       if (commit && !rt.hasPlayedSound) {
         rt.hasPlayedSound = true;
@@ -652,9 +1235,14 @@ function FlipBookStage({
         rt.soundHandle.cancel();
       }
 
-      runLoop();
+      loop.transitionTo({
+        mode: "spring",
+        targetP: commit ? 1 : 0,
+        p,
+        v,
+      });
     },
-    [runLoop, setTurningActive],
+    [setTurningActive],
   );
 
   const handleClickSide = useCallback(
@@ -670,26 +1258,83 @@ function FlipBookStage({
   );
 
   const canGrabRunningTurn = useCallback(() => {
-    const rt = runtimeRef.current;
+    const loop = frameLoopRef.current;
+    const rt = loop?.isActive() ? loop.getState() : null;
     if (!rt) return null;
     return { leafIndex: rt.leafIndex, dir: rt.dir, currentP: rt.p };
   }, []);
 
-  const { hoverCorner, isDraggingUI, handlers } = useLeafGestures({
+  const handleUserGestureStart = useCallback(() => {
+    preloadPageSoundOnGesture();
+    markInteracted();
+  }, [markInteracted]);
+
+  const handleAffordanceChange = useCallback(
+    (hover: CornerHoverState | null, dragging: boolean) => {
+      const shell = bookShellRef.current;
+      if (shell) {
+        shell.classList.toggle("cursor-grabbing", dragging);
+        shell.classList.toggle("cursor-grab", !dragging && hover !== null);
+      }
+
+      const peel = cornerPeelRef.current;
+      if (peel) {
+        if (dragging || !hover) {
+          peel.style.display = "none";
+        } else {
+          peel.style.left = hover.side === "left" ? "0px" : "";
+          peel.style.right = hover.side === "right" ? "0px" : "";
+          peel.style.top = hover.edge === "top" ? "0px" : "";
+          peel.style.bottom = hover.edge === "bottom" ? "0px" : "";
+          peel.style.background =
+            hover.side === "right" ? RIGHT_PEEL_BG : LEFT_PEEL_BG;
+          peel.style.display = "block";
+        }
+      }
+    },
+    [],
+  );
+
+  const { handlers } = useLeafGestures({
     bookShellRef,
+    onAffordanceChange: handleAffordanceChange,
     openIndex,
     totalSpreads,
     enabled: !isMobile && !reducedMotion,
-    onUserGestureStart: () => {
-      preloadPageSoundOnGesture();
-      markInteracted();
-    },
+    onUserGestureStart: handleUserGestureStart,
     onBeginDrag: handleBeginDrag,
     onDragProgress: handleDragProgress,
     onEndDrag: handleEndDrag,
     onClickSide: handleClickSide,
     canGrabRunningTurn,
   });
+
+  const handleGoToAbout = useCallback(() => {
+    preloadPageSoundOnGesture();
+    goTo(1);
+  }, [goTo]);
+
+  const handleChevronPrev = useCallback(() => {
+    preloadPageSoundOnGesture();
+    prev();
+  }, [prev]);
+
+  const handleChevronNext = useCallback(() => {
+    preloadPageSoundOnGesture();
+    next();
+  }, [next]);
+
+  const handleReducedOpen = useCallback(() => {
+    preloadPageSoundOnGesture();
+    playPageTurnSound({ isCover: true });
+    goTo(1);
+  }, [goTo]);
+
+  const handleReducedClose = useCallback(() => {
+    preloadPageSoundOnGesture();
+    playPageTurnSound({ isCover: true });
+    goTo(0);
+  }, [goTo]);
 
   // Mobile (<768px) swipe carousel pages
   const mobilePages = useMemo(
@@ -741,75 +1386,109 @@ function FlipBookStage({
     }
   }, [isMobile, mobilePageIndex, reducedMotion]);
 
+  const staticLeftDesc: BookPageDescriptor | null = useMemo(() => {
+    const activeLeafDesc = activeLeafState
+      ? getLeafDescriptor(spreads, activeLeafState.leafIndex)
+      : null;
+    if (activeLeafDesc) return activeLeafDesc.underLeft;
+    if (openIndex === 0) return null;
+    if (openIndex > totalSpreads) {
+      return {
+        key: "page-back-cover",
+        pageIndex: totalContentPages + 1,
+        spreadIndex: totalSpreads + 1,
+        kind: "back",
+        density: "hard",
+      };
+    }
+    return {
+      key: `page-${spreads[openIndex - 1].id}-left`,
+      pageIndex: (openIndex - 1) * 2 + 1,
+      spreadIndex: openIndex,
+      kind: "spread-left",
+      density: openIndex === 1 ? "hard" : "soft",
+      coverBoardRim: openIndex === 1,
+      spread: spreads[openIndex - 1],
+    };
+  }, [activeLeafState, openIndex, spreads, totalContentPages, totalSpreads]);
+
+  const staticRightDesc: BookPageDescriptor | null = useMemo(() => {
+    const activeLeafDesc = activeLeafState
+      ? getLeafDescriptor(spreads, activeLeafState.leafIndex)
+      : null;
+    if (activeLeafDesc) return activeLeafDesc.underRight;
+    if (openIndex === 0) {
+      return {
+        key: "page-cover",
+        pageIndex: 0,
+        spreadIndex: 0,
+        kind: "cover",
+        density: "hard",
+      };
+    }
+    if (openIndex > totalSpreads) return null;
+    return {
+      key: `page-${spreads[openIndex - 1].id}-right`,
+      pageIndex: (openIndex - 1) * 2 + 2,
+      spreadIndex: openIndex,
+      kind: "spread-right",
+      density: openIndex === totalSpreads ? "hard" : "soft",
+      coverBoardRim: openIndex === totalSpreads,
+      spread: spreads[openIndex - 1],
+    };
+  }, [activeLeafState, openIndex, spreads, totalSpreads]);
+
+  const activeLeafDesc = useMemo(
+    () =>
+      activeLeafState
+        ? getLeafDescriptor(spreads, activeLeafState.leafIndex)
+        : null,
+    [activeLeafState, spreads],
+  );
+
+  const stagingLeafDesc = useMemo(
+    () =>
+      stagingLeafIndex !== null
+        ? getLeafDescriptor(spreads, stagingLeafIndex)
+        : null,
+    [stagingLeafIndex, spreads],
+  );
+
+  const prebuildLeafDesc = useMemo(
+    () =>
+      prebuildLeafIndex !== null
+        ? getLeafDescriptor(spreads, prebuildLeafIndex)
+        : null,
+    [prebuildLeafIndex, spreads],
+  );
+
   if (spreads.length === 0) return null;
 
-  // Desktop center shifts: closed front cover centers right half (-25%); back cover centers left half (+25%); open spreads sit dead-center (0%).
-  const visualIndex = isTurning ? targetIndex : openIndex;
+  const visualIndex = activeLeafState
+    ? activeLeafState.visualTarget
+    : openIndex;
   const isClosed = visualIndex === 0;
   const isBackCover = visualIndex > totalSpreads;
   const isSingleCover = isClosed || isBackCover;
+  const isYoutubeDesktop = !isMobile && activeSpreadId === "youtube";
 
   const desktopShiftTransform = isMobile
-    ? "translate3d(0, 0, 0) scale(1)"
+    ? DEFAULT_SHIFT_TRANSFORM
     : isClosed
-      ? "scale(0.96783, 0.957) translate3d(-25%, 0, 0)"
+      ? CLOSED_SHIFT_TRANSFORM
       : isBackCover
-        ? "scale(0.96783, 0.957) translate3d(25%, 0, 0)"
-        : "translate3d(0, 0, 0) scale(1)";
-
-  // Determine static underlying pages while idle or actively turning leaf L
-  const activeLeafDesc = activeLeafState
-    ? getLeafDescriptor(spreads, activeLeafState.leafIndex)
-    : null;
-
-  const staticLeftDesc: BookPageDescriptor | null = activeLeafDesc
-    ? activeLeafDesc.underLeft
-    : openIndex === 0
-      ? null
-      : openIndex > totalSpreads
-        ? {
-            key: "page-back-cover",
-            pageIndex: totalContentPages + 1,
-            spreadIndex: totalSpreads + 1,
-            kind: "back",
-            density: "hard",
-          }
-        : {
-            key: `page-${spreads[openIndex - 1].id}-left`,
-            pageIndex: (openIndex - 1) * 2 + 1,
-            spreadIndex: openIndex,
-            kind: "spread-left",
-            density: openIndex === 1 ? "hard" : "soft",
-            coverBoardRim: openIndex === 1,
-            spread: spreads[openIndex - 1],
-          };
-
-  const staticRightDesc: BookPageDescriptor | null = activeLeafDesc
-    ? activeLeafDesc.underRight
-    : openIndex === 0
-      ? {
-          key: "page-cover",
-          pageIndex: 0,
-          spreadIndex: 0,
-          kind: "cover",
-          density: "hard",
-        }
-      : openIndex > totalSpreads
-        ? null
-        : {
-            key: `page-${spreads[openIndex - 1].id}-right`,
-            pageIndex: (openIndex - 1) * 2 + 2,
-            spreadIndex: openIndex,
-            kind: "spread-right",
-            density: openIndex === totalSpreads ? "hard" : "soft",
-            coverBoardRim: openIndex === totalSpreads,
-            spread: spreads[openIndex - 1],
-          };
+        ? BACK_SHIFT_TRANSFORM
+        : DEFAULT_SHIFT_TRANSFORM;
 
   const maxStep = Math.max(1, totalSpreads + 1);
   const leftStackRatio = isClosed ? 0 : visualIndex / maxStep;
-  const rightStackRatio = isBackCover ? 0 : isClosed ? 0.45 : 1 - visualIndex / maxStep;
+  const rightStackRatio = isBackCover
+    ? 0
+    : isClosed
+      ? 0.45
+      : 1 - visualIndex / maxStep;
   const currentMobilePage = mobilePages[mobilePageIndex];
+  const qualityConfig = getQualityConfig(qualityLevel);
 
   return (
     <div
@@ -818,6 +1497,7 @@ function FlipBookStage({
         registerBookRoot(node);
       }}
       data-leather={leather}
+      data-book-turning="false"
       role="region"
       aria-roledescription="book"
       aria-label="Mohit Fegade Legacy Passport"
@@ -831,43 +1511,39 @@ function FlipBookStage({
         <div className="relative z-[30] mx-auto w-[92%] pt-[calc(var(--nav-height,62px)+8px)] md:hidden">
           <EdgeTabs mode="mobile" />
 
-          <div
-            ref={carouselRef}
-            onScroll={() => {
-              preloadPageSoundOnGesture();
-              const container = carouselRef.current;
-              if (!container || container.clientWidth <= 0) return;
-              const idx = Math.round(
-                container.scrollLeft / container.clientWidth,
-              );
-              if (idx !== mobilePageIndex) {
-                setMobilePageIndex(idx);
-              }
-            }}
-            aria-label="Passport pages carousel"
-            className="passport-contact-shadow flex snap-x snap-mandatory overflow-x-auto rounded-[24px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {mobilePages.map((page, idx) => (
-              <div
-                key={page.key}
-                className="w-full shrink-0 snap-center px-0.5"
-                aria-hidden={idx !== mobilePageIndex || undefined}
-              >
-                <div className="aspect-[5/7] w-full">
-                  <PaperPage
-                    side={page.side}
-                    theme={page.pageSide.theme}
-                    pageNumber={page.pageNumber}
-                    totalPages={totalContentPages}
-                    isLastPage={page.isLastPage}
-                    coverBoardRim={page.coverBoardRim}
-                  >
-                    {page.pageSide.node}
-                  </PaperPage>
-                </div>
-              </div>
-            ))}
-          </div>
+          <StampsStagingProvider disabled={!isMobile}>
+            <div
+              ref={carouselRef}
+              onScroll={() => {
+                preloadPageSoundOnGesture();
+                const container = carouselRef.current;
+                if (!container || container.clientWidth <= 0) return;
+                const idx = Math.round(
+                  container.scrollLeft / container.clientWidth,
+                );
+                if (idx !== mobilePageIndex) {
+                  setMobilePageIndex(idx);
+                }
+              }}
+              aria-label="Passport pages carousel"
+              className="passport-contact-shadow flex snap-x snap-mandatory overflow-x-auto rounded-[24px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {mobilePages.map((page, idx) => (
+                <MemoMobilePage
+                  key={`${page.key}-${contentVersion}`}
+                  pageId={page.key}
+                  contentVersion={contentVersion}
+                  side={page.side}
+                  pageSide={page.pageSide}
+                  pageNumber={page.pageNumber}
+                  totalContentPages={totalContentPages}
+                  isLastPage={page.isLastPage}
+                  coverBoardRim={page.coverBoardRim}
+                  hidden={idx !== mobilePageIndex}
+                />
+              ))}
+            </div>
+          </StampsStagingProvider>
 
           {currentMobilePage?.spreadId === "youtube" ? (
             <div className="mt-3">
@@ -912,8 +1588,9 @@ function FlipBookStage({
 
         {/* Desktop & Tablet (>=768px): Centered Stage Book + Custom Sliced 3D Engine */}
         <div className="hidden h-full w-full md:block">
+          {/* No z-index here so book pages (z-10) sit under Stage LeafShadows over (z-18) while OrnamentLayer (z-24) and controls (z-28) sit above */}
           <div
-            className="absolute z-[15] flex items-center justify-center overflow-visible transition-transform duration-700 ease-[cubic-bezier(.45,0,.2,1)]"
+            className="absolute flex items-center justify-center overflow-visible transition-transform duration-700 ease-[cubic-bezier(.45,0,.2,1)]"
             style={{
               left: `${BOOK_ANCHOR.centerXPct}%`,
               top: `${BOOK_ANCHOR.centerYPct}%`,
@@ -922,16 +1599,19 @@ function FlipBookStage({
                 : "translate(-50%, -50%)",
             }}
           >
-            {/* Dynamic cast shadow, spine crease & page stack thickness */}
+            {/* Dynamic cast shadow, spine crease & page stack thickness (scoped CSS vars on lightingRef) */}
             <BookLighting
               isSingleCover={isSingleCover}
               leftStackRatio={leftStackRatio}
               rightStackRatio={rightStackRatio}
               isTurnActive={Boolean(activeLeafState)}
+              lightingRef={lightingRef}
+              quality={qualityConfig.level}
+              softCastShadow={qualityConfig.softCastShadow}
             />
 
             {/* Under-book ornaments (top postcard + closed cover peeking stickers) */}
-            <div className="pointer-events-none absolute inset-0 z-[10] flex items-center justify-center">
+            <div className="pointer-events-none absolute inset-0 z-[9] flex items-center justify-center">
               <OrnamentLayer
                 placement="under"
                 openIndex={visualIndex}
@@ -939,10 +1619,7 @@ function FlipBookStage({
                 activeSpreadId={activeSpreadId}
                 isTurning={isTurning}
                 youtubeUploadDays={youtubeUploadDays}
-                onGoToAbout={() => {
-                  preloadPageSoundOnGesture();
-                  goTo(1);
-                }}
+                onGoToAbout={handleGoToAbout}
               />
             </div>
 
@@ -959,24 +1636,12 @@ function FlipBookStage({
                     : c(OPEN_SPREAD_C.pageHeight),
                   animation: `passport-reduced-fade ${REDUCED_MOTION_FADE_MS}ms ease both`,
                 }}
-                className="relative z-[15]"
+                className="relative z-10"
               >
                 {openIndex === 0 ? (
-                  <Cover
-                    onOpen={() => {
-                      preloadPageSoundOnGesture();
-                      playPageTurnSound({ isCover: true });
-                      goTo(1);
-                    }}
-                  />
+                  <Cover onOpen={handleReducedOpen} />
                 ) : openIndex > totalSpreads ? (
-                  <BackCover
-                    onClose={() => {
-                      preloadPageSoundOnGesture();
-                      playPageTurnSound({ isCover: true });
-                      goTo(0);
-                    }}
-                  />
+                  <BackCover onClose={handleReducedClose} />
                 ) : activeSpread ? (
                   <div className="grid h-full w-full grid-cols-2">
                     <PaperPage
@@ -1014,75 +1679,111 @@ function FlipBookStage({
                   transform: desktopShiftTransform,
                   transition: `transform ${TURN.DURATION_MS}ms ${TURN_EASING}`,
                 }}
-                className={`passport-book-shell relative z-[15] overflow-visible touch-pan-y select-none ${
-                  isDraggingUI
-                    ? "cursor-grabbing"
-                    : hoverCorner
-                      ? "cursor-grab"
-                      : ""
-                }`.trim()}
+                className="passport-book-shell relative z-10 overflow-visible touch-pan-y select-none"
               >
-                {/* Static Left Page */}
+                {/* Static Left Page (memoized by page key + contentVersion) */}
                 <div
                   data-page-slot="left"
-                  style={{ borderRadius: `${TURN.CORNER_R}px 2px 2px ${TURN.CORNER_R}px` }}
+                  style={LEFT_SLOT_STYLE}
                   className={`absolute inset-y-0 left-0 w-1/2 overflow-hidden ${
                     openIndex > 0 && !activeLeafState ? "cursor-pointer" : ""
                   }`}
                 >
-                  {renderDescriptorNode(staticLeftDesc, totalContentPages)}
+                  <MemoPageDescriptor
+                    key={
+                      staticLeftDesc
+                        ? `${staticLeftDesc.key}-${contentVersion}`
+                        : "empty-left"
+                    }
+                    desc={staticLeftDesc}
+                    totalContentPages={totalContentPages}
+                    contentVersion={contentVersion}
+                  />
                 </div>
 
-                {/* Static Right Page */}
+                {/* Static Right Page (memoized by page key + contentVersion) */}
                 <div
                   data-page-slot="right"
-                  style={{ borderRadius: `2px ${TURN.CORNER_R}px ${TURN.CORNER_R}px 2px` }}
+                  style={RIGHT_SLOT_STYLE}
                   className={`absolute inset-y-0 right-0 w-1/2 overflow-hidden ${
-                    openIndex <= totalSpreads && !activeLeafState ? "cursor-pointer" : ""
+                    openIndex <= totalSpreads && !activeLeafState
+                      ? "cursor-pointer"
+                      : ""
                   }`}
                 >
-                  {renderDescriptorNode(staticRightDesc, totalContentPages)}
+                  <MemoPageDescriptor
+                    key={
+                      staticRightDesc
+                        ? `${staticRightDesc.key}-${contentVersion}`
+                        : "empty-right"
+                    }
+                    desc={staticRightDesc}
+                    totalContentPages={totalContentPages}
+                    contentVersion={contentVersion}
+                  />
                 </div>
 
-                {/* Lightweight corner peel affordance on hover near outer 14% corners */}
-                {hoverCorner && !activeLeafState ? (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute z-[26] transition-transform duration-150"
-                    style={{
-                      width: "42px",
-                      height: "42px",
-                      left: hoverCorner.side === "left" ? "0px" : undefined,
-                      right: hoverCorner.side === "right" ? "0px" : undefined,
-                      top: hoverCorner.edge === "top" ? "0px" : undefined,
-                      bottom: hoverCorner.edge === "bottom" ? "0px" : undefined,
-                      background:
-                        hoverCorner.side === "right"
-                          ? "linear-gradient(225deg, rgba(250,247,242,0.95) 0%, rgba(215,205,190,0.8) 48%, rgba(0,0,0,0) 52%)"
-                          : "linear-gradient(135deg, rgba(250,247,242,0.95) 0%, rgba(215,205,190,0.8) 48%, rgba(0,0,0,0) 52%)",
-                      boxShadow: "0 4px 10px rgba(0,0,0,0.18)",
-                      borderRadius: "6px",
-                    }}
-                  />
-                ) : null}
+                {/* Corner peel affordance driven directly via DOM ref (zero React re-renders on hover) */}
+                <div
+                  ref={cornerPeelRef}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute z-[26] transition-transform duration-150"
+                  style={PEEL_INITIAL_STYLE}
+                />
 
-                {/* 28-slice 3D TurningLeaf (clones mounted only while active, destroyed on land) */}
+                {/* Sliced 3D TurningLeaf (activates cached leaf or mounts clones on demand, destroyed on land) */}
                 <TurningLeaf ref={leafRef} />
 
-                {/* Pristine non-interactive staging containers for leafFront & leafBack during turns */}
-                {activeLeafDesc ? (
-                  <div
-                    key={`stage-${activeLeafState?.leafIndex ?? "idle"}`}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 -left-[99999px] h-full w-1/2 opacity-0"
-                  >
-                    <div ref={cloneFrontRef} className="absolute inset-0">
-                      {renderDescriptorNode(activeLeafDesc.front, totalContentPages)}
+                {/* Pristine non-interactive staging containers for active turn cache-miss */}
+                {stagingLeafDesc ? (
+                  <StampsStagingProvider disabled>
+                    <div
+                      key={`stage-${stagingLeafDesc.leafIndex}`}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 -left-[99999px] h-full w-1/2 opacity-0"
+                    >
+                      <div ref={cloneFrontRef} className="absolute inset-0">
+                        <MemoPageDescriptor
+                          desc={stagingLeafDesc.front}
+                          totalContentPages={totalContentPages}
+                          contentVersion={contentVersion}
+                        />
+                      </div>
+                      <div ref={cloneBackRef} className="absolute inset-0">
+                        <MemoPageDescriptor
+                          desc={stagingLeafDesc.back}
+                          totalContentPages={totalContentPages}
+                          contentVersion={contentVersion}
+                        />
+                      </div>
                     </div>
-                    <div ref={cloneBackRef} className="absolute inset-0">
-                      {renderDescriptorNode(activeLeafDesc.back, totalContentPages)}
+                  </StampsStagingProvider>
+                ) : null}
+
+                {/* Idle prebuild staging container for NEXT/PREV leaves (mounted only when settled & idle) */}
+                {prebuildLeafDesc && !activeLeafDesc ? (
+                  <StampsStagingProvider disabled>
+                    <div
+                      key={`prebuild-${prebuildLeafDesc.leafIndex}`}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 -left-[99999px] h-full w-1/2 opacity-0"
+                    >
+                      <div ref={prebuildFrontRef} className="absolute inset-0">
+                        <MemoPageDescriptor
+                          desc={prebuildLeafDesc.front}
+                          totalContentPages={totalContentPages}
+                          contentVersion={contentVersion}
+                        />
+                      </div>
+                      <div ref={prebuildBackRef} className="absolute inset-0">
+                        <MemoPageDescriptor
+                          desc={prebuildLeafDesc.back}
+                          totalContentPages={totalContentPages}
+                          contentVersion={contentVersion}
+                        />
+                      </div>
                     </div>
-                  </div>
+                  </StampsStagingProvider>
                 ) : null}
               </div>
             )}
@@ -1096,36 +1797,31 @@ function FlipBookStage({
                 activeSpreadId={activeSpreadId}
                 isTurning={isTurning}
                 youtubeUploadDays={youtubeUploadDays}
-                onGoToAbout={() => {
-                  preloadPageSoundOnGesture();
-                  goTo(1);
-                }}
+                onGoToAbout={handleGoToAbout}
               />
             </div>
           </div>
 
-          <ChevronButtons
-            openIndex={openIndex}
-            maxOpenIndex={maxOpenIndex}
-            isTurning={false}
-            onPrev={() => {
-              preloadPageSoundOnGesture();
-              prev();
-            }}
-            onNext={() => {
-              preloadPageSoundOnGesture();
-              next();
-            }}
-          />
-          <SoundToggle />
-          <OpenHint visible={openIndex === 0 && !hasInteracted} />
+          <div className="pointer-events-none absolute inset-0 z-[28]">
+            <ChevronButtons
+              openIndex={openIndex}
+              maxOpenIndex={maxOpenIndex}
+              isTurning={false}
+              onPrev={handleChevronPrev}
+              onNext={handleChevronNext}
+            />
+            <SoundToggle />
+            <OpenHint visible={openIndex === 0 && !hasInteracted} />
+          </div>
         </div>
 
-        <ChapterPill
-          openIndex={openIndex}
-          totalSpreads={totalSpreads}
-          activeSpread={activeSpread}
-        />
+        <div className="pointer-events-none absolute inset-0 z-[28]">
+          <ChapterPill
+            openIndex={openIndex}
+            totalSpreads={totalSpreads}
+            activeSpread={activeSpread}
+          />
+        </div>
       </Stage>
     </div>
   );

@@ -3,6 +3,7 @@
 import {
   createContext,
   createElement,
+  startTransition,
   useCallback,
   useContext,
   useEffect,
@@ -14,6 +15,7 @@ import {
 import {
   AUTO_OPEN_DELAY_MS,
   AUTO_OPEN_THRESHOLD,
+  BACK_COVER_RESET_DELAY_MS,
   REDUCED_MOTION_FADE_MS,
   clamp,
 } from "@/components/book/bookMotion";
@@ -25,7 +27,31 @@ import {
 
 const SESSION_AUTO_OPEN_KEY = "legacy_passport_auto_opened_v3";
 
+let globalBookTurning = false;
+const turnLifecycleListeners = new Set<(turning: boolean) => void>();
+
+export function isBookTurningActive(): boolean {
+  return globalBookTurning;
+}
+
+export function subscribeBookTurnLifecycle(
+  listener: (turning: boolean) => void,
+): () => void {
+  turnLifecycleListeners.add(listener);
+  return () => {
+    turnLifecycleListeners.delete(listener);
+  };
+}
+
+function notifyBookTurnLifecycle(turning: boolean): void {
+  globalBookTurning = turning;
+  for (const listener of turnLifecycleListeners) {
+    listener(turning);
+  }
+}
+
 export interface TurnRequest {
+  fromOpenIndex?: number;
   toOpenIndex: number;
   isUserInitiated: boolean;
   isTabChain: boolean;
@@ -91,14 +117,24 @@ function useFlipBookController(
   const [bookRootEl, setBookRootEl] = useState<HTMLDivElement | null>(null);
 
   const turnExecutorRef = useRef<((req: TurnRequest) => void) | null>(null);
+  const bookRootElRef = useRef<HTMLDivElement | null>(null);
   const openIndexRef = useRef<number>(clampedInitialOpen);
   const targetIndexRef = useRef<number>(clampedInitialOpen);
+  const isTurningRef = useRef<boolean>(false);
   const hasInteractedRef = useRef<boolean>(clampedInitialOpen > 0);
   const hasAutoOpenedRef = useRef<boolean>(clampedInitialOpen > 0);
   const reducedTimerRef = useRef<number | null>(null);
   const autoOpenTimerRef = useRef<number | null>(null);
+  const backResetTimerRef = useRef<number | null>(null);
 
   const registerBookRoot = useCallback((node: HTMLDivElement | null) => {
+    bookRootElRef.current = node;
+    if (node) {
+      node.setAttribute(
+        "data-book-turning",
+        isTurningRef.current ? "true" : "false",
+      );
+    }
     setBookRootEl((prev) => (prev === node ? prev : node));
   }, []);
 
@@ -150,6 +186,9 @@ function useFlipBookController(
       if (autoOpenTimerRef.current !== null) {
         window.clearTimeout(autoOpenTimerRef.current);
       }
+      if (backResetTimerRef.current !== null) {
+        window.clearTimeout(backResetTimerRef.current);
+      }
     };
   }, []);
 
@@ -173,11 +212,26 @@ function useFlipBookController(
   const markInteracted = useCallback(() => {
     if (hasInteractedRef.current) return;
     hasInteractedRef.current = true;
-    setHasInteracted(true);
     if (autoOpenTimerRef.current !== null) {
       window.clearTimeout(autoOpenTimerRef.current);
       autoOpenTimerRef.current = null;
     }
+    startTransition(() => {
+      setHasInteracted(true);
+    });
+  }, []);
+
+  const syncTurningDomAttr = useCallback((turning: boolean) => {
+    isTurningRef.current = turning;
+    if (turning && backResetTimerRef.current !== null) {
+      window.clearTimeout(backResetTimerRef.current);
+      backResetTimerRef.current = null;
+    }
+    bookRootElRef.current?.setAttribute(
+      "data-book-turning",
+      turning ? "true" : "false",
+    );
+    notifyBookTurnLifecycle(turning);
   }, []);
 
   const commitSettledIndex = useCallback(
@@ -185,38 +239,49 @@ function useFlipBookController(
       const clamped = clamp(settled, 0, maxOpenIndex);
       openIndexRef.current = clamped;
       targetIndexRef.current = clamped;
+      syncTurningDomAttr(false);
+      // Commit openIndex & targetIndex synchronously with FlipBook's setActiveLeafState(null)
+      // so React never renders one frame of `openIndex = fromOpen` after a turn lands.
       setOpenIndex(clamped);
       setTargetIndex(clamped);
       setIsTurning(false);
       if (clamped > 0 && clamped <= totalSpreads) {
-        setMobilePageIndexState((clamped - 1) * 2);
-        markVisited(clamped);
+        startTransition(() => {
+          setMobilePageIndexState((clamped - 1) * 2);
+          markVisited(clamped);
+        });
       }
     },
-    [markVisited, maxOpenIndex, totalSpreads],
+    [markVisited, maxOpenIndex, syncTurningDomAttr, totalSpreads],
   );
 
-  const setTurningActive = useCallback((turning: boolean, pendingTarget?: number) => {
-    setIsTurning(turning);
-    if (typeof pendingTarget === "number") {
-      targetIndexRef.current = pendingTarget;
-      setTargetIndex(pendingTarget);
-    }
-  }, []);
+  const setTurningActive = useCallback(
+    (turning: boolean, pendingTarget?: number) => {
+      if (typeof pendingTarget === "number") {
+        targetIndexRef.current = pendingTarget;
+      }
+      syncTurningDomAttr(turning);
+    },
+    [syncTurningDomAttr],
+  );
 
   const setMobilePageIndex = useCallback(
     (pageIdx: number) => {
       const totalMobilePages = Math.max(1, totalSpreads * 2);
       const clampedPage = clamp(pageIdx, 0, totalMobilePages - 1);
-      setMobilePageIndexState(clampedPage);
       const spreadIdx = Math.floor(clampedPage / 2) + 1;
       if (spreadIdx >= 1 && spreadIdx <= totalSpreads) {
         openIndexRef.current = spreadIdx;
         targetIndexRef.current = spreadIdx;
-        setOpenIndex(spreadIdx);
-        setTargetIndex(spreadIdx);
-        markVisited(spreadIdx);
       }
+      startTransition(() => {
+        setMobilePageIndexState(clampedPage);
+        if (spreadIdx >= 1 && spreadIdx <= totalSpreads) {
+          setOpenIndex(spreadIdx);
+          setTargetIndex(spreadIdx);
+          markVisited(spreadIdx);
+        }
+      });
     },
     [markVisited, totalSpreads],
   );
@@ -248,28 +313,33 @@ function useFlipBookController(
         }
         openIndexRef.current = nextOpen;
         targetIndexRef.current = nextOpen;
-        setOpenIndex(nextOpen);
-        setTargetIndex(nextOpen);
-        if (nextOpen > 0 && nextOpen <= totalSpreads) {
-          setMobilePageIndexState((nextOpen - 1) * 2);
-          markVisited(nextOpen);
-        }
         if (reducedMotion && !options?.instant && !isMobile) {
-          setIsTurning(true);
+          syncTurningDomAttr(true);
           reducedTimerRef.current = window.setTimeout(() => {
             reducedTimerRef.current = null;
-            setIsTurning(false);
+            syncTurningDomAttr(false);
           }, REDUCED_MOTION_FADE_MS);
         } else {
-          setIsTurning(false);
+          syncTurningDomAttr(false);
         }
+        startTransition(() => {
+          setOpenIndex(nextOpen);
+          setTargetIndex(nextOpen);
+          setIsTurning(false);
+          if (nextOpen > 0 && nextOpen <= totalSpreads) {
+            setMobilePageIndexState((nextOpen - 1) * 2);
+            markVisited(nextOpen);
+          }
+        });
         return;
       }
 
       const exec = turnExecutorRef.current;
       if (exec) {
-        const dist = Math.abs(nextOpen - openIndexRef.current);
+        const curOpen = openIndexRef.current;
+        const dist = Math.abs(nextOpen - curOpen);
         exec({
+          fromOpenIndex: curOpen,
           toOpenIndex: nextOpen,
           isUserInitiated: isUser,
           isTabChain: dist > 1,
@@ -285,6 +355,7 @@ function useFlipBookController(
       markVisited,
       maxOpenIndex,
       reducedMotion,
+      syncTurningDomAttr,
       totalSpreads,
     ],
   );
@@ -370,6 +441,43 @@ function useFlipBookController(
     observer.observe(bookRootEl);
     return () => observer.disconnect();
   }, [bookRootEl, internalGoTo, totalSpreads]);
+
+  // After landing on the back cover, pause 1.5s then turn back to the front cover.
+  useEffect(() => {
+    if (backResetTimerRef.current !== null) {
+      window.clearTimeout(backResetTimerRef.current);
+      backResetTimerRef.current = null;
+    }
+
+    if (
+      BACK_COVER_RESET_DELAY_MS <= 0 ||
+      isMobile ||
+      totalSpreads === 0 ||
+      openIndex !== maxOpenIndex ||
+      isTurning
+    ) {
+      return;
+    }
+
+    backResetTimerRef.current = window.setTimeout(() => {
+      backResetTimerRef.current = null;
+      if (
+        openIndexRef.current !== maxOpenIndex ||
+        targetIndexRef.current !== maxOpenIndex ||
+        isTurningRef.current
+      ) {
+        return;
+      }
+      internalGoTo(0);
+    }, BACK_COVER_RESET_DELAY_MS);
+
+    return () => {
+      if (backResetTimerRef.current !== null) {
+        window.clearTimeout(backResetTimerRef.current);
+        backResetTimerRef.current = null;
+      }
+    };
+  }, [internalGoTo, isMobile, isTurning, maxOpenIndex, openIndex, totalSpreads]);
 
   const activeSpread =
     openIndex > 0 && openIndex <= totalSpreads

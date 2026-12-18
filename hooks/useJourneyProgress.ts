@@ -23,6 +23,7 @@ import {
   BAR_SIDE_INSET_VW,
   BAR_START_HEIGHT,
   getChapterColor,
+  getJourneyScrollSvh,
   PANEL_BOTTOM,
   PANEL_INSET,
   PANEL_RADIUS,
@@ -77,11 +78,63 @@ function getPhaseBounds(chapterCount: number): {
   emergeEnd: number;
   shrinkStart: number;
 } {
-  const totalSvhUnits = Math.max(2, chapterCount);
-  // Start pinning occurs at 1.0 * 100svh into ["start end", "end end"]
-  const emergeEnd = clamp01(1 / totalSvhUnits);
+  const totalSvhUnits = getJourneyScrollSvh(chapterCount);
+  // Start pinning occurs strictly after 100svh of travel ("start end" -> "start start")
+  const emergeEnd = clamp01(100 / totalSvhUnits);
   const shrinkStart = 1;
   return { emergeEnd, shrinkStart };
+}
+
+/**
+ * Builds piecewise scroll-to-track stops with comfortable lead-in/lead-out dwell
+ * at first & last chapters and subtle mid-chapter settle plateaus, plus exact
+ * target progress centers for click/keyboard navigation.
+ */
+function buildTrackProgressCurve(
+  count: number,
+  emergeEnd: number,
+  shrinkStart: number,
+): {
+  input: number[];
+  output: number[];
+  chapterCenters: number[];
+} {
+  if (count <= 1) {
+    return {
+      input: [0, 1],
+      output: [0, 0],
+      chapterCenters: [Math.min(1, emergeEnd + (shrinkStart - emergeEnd) * 0.5)],
+    };
+  }
+
+  const pinnedSpan = Math.max(0.05, shrinkStart - emergeEnd);
+  const leadInSpan = pinnedSpan * 0.08;
+  const leadOutSpan = pinnedSpan * 0.14;
+  const slideStart = emergeEnd + leadInSpan;
+  const slideEnd = shrinkStart - leadOutSpan;
+  const activeSpan = Math.max(0.05, slideEnd - slideStart);
+  const segments = count - 1;
+  const segSpan = activeSpan / segments;
+  const midDwellHalf = Math.min(segSpan * 0.12, pinnedSpan * 0.035);
+
+  const input: number[] = [0, emergeEnd, slideStart];
+  const output: number[] = [0, 0, 0];
+  const chapterCenters: number[] = [emergeEnd + leadInSpan * 0.45];
+
+  for (let i = 1; i < count - 1; i += 1) {
+    const knot = slideStart + i * segSpan;
+    const dwellStart = Math.max(input[input.length - 1] + 0.001, knot - midDwellHalf);
+    const dwellEnd = Math.min(slideEnd - 0.001, knot + midDwellHalf);
+    input.push(dwellStart, dwellEnd);
+    output.push(i, i);
+    chapterCenters.push((dwellStart + dwellEnd) * 0.5);
+  }
+
+  input.push(slideEnd, shrinkStart);
+  output.push(count - 1, count - 1);
+  chapterCenters.push(slideEnd + leadOutSpan * 0.42);
+
+  return { input, output, chapterCenters };
 }
 
 function computeClipMetrics(
@@ -122,11 +175,7 @@ function computeClipMetrics(
   };
 }
 
-function buildBackgroundColorStops(
-  chapters: readonly Chapter[],
-  emergeEnd: number,
-  shrinkStart: number,
-): {
+function buildTrackColorStops(chapters: readonly Chapter[]): {
   input: number[];
   output: string[];
 } {
@@ -139,25 +188,15 @@ function buildBackgroundColorStops(
   }
 
   const count = chapters.length;
-  const span = shrinkStart - emergeEnd;
-  const step = span / (count - 1);
-  const fadeHalf = step * 0.1;
-
   const input: number[] = [0];
   const output: string[] = [getChapterColor(0)];
 
   for (let i = 0; i < count - 1; i += 1) {
-    const boundary = emergeEnd + step * (i + 0.5);
-    const startFade = Math.max(
-      input[input.length - 1] + 0.001,
-      boundary - fadeHalf,
-    );
-    const endFade = Math.min(0.999, boundary + fadeHalf);
-    input.push(startFade, endFade);
+    input.push(i + 0.34, i + 0.66);
     output.push(getChapterColor(i), getChapterColor(i + 1));
   }
 
-  input.push(1);
+  input.push(count - 1);
   output.push(getChapterColor(count - 1));
 
   return { input, output };
@@ -212,7 +251,6 @@ export function useJourneyProgress(
     };
   }, [enabled, stageRef]);
 
-  // "start end" -> "end end": EMERGE begins the instant Journey enters bottom edge right under Projects
   const { scrollYProgress: liveScrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end end"],
@@ -220,10 +258,15 @@ export function useJourneyProgress(
   const fallbackProgress = useMotionValue(0);
   const scrollYProgress = enabled ? liveScrollYProgress : fallbackProgress;
 
+  const trackCurve = useMemo(
+    () => buildTrackProgressCurve(count, emergeEnd, shrinkStart),
+    [count, emergeEnd, shrinkStart],
+  );
+
   const rawTrackProgress = useTransform(
     scrollYProgress,
-    [emergeEnd, shrinkStart],
-    [0, Math.max(0, count - 1)],
+    trackCurve.input,
+    trackCurve.output,
     { clamp: true },
   );
 
@@ -234,7 +277,18 @@ export function useJourneyProgress(
     return -clamped * stageSize.width;
   });
 
+  const fixedOuterClip = useMemo(
+    () =>
+      `inset(${PANEL_TOP.toFixed(2)}px ${PANEL_INSET.toFixed(2)}px ${PANEL_BOTTOM.toFixed(2)}px ${PANEL_INSET.toFixed(2)}px round ${PANEL_RADIUS.toFixed(2)}px)`,
+    [],
+  );
+  const fixedInnerClip = useMemo(() => {
+    const insetPad = 1.5;
+    return `inset(${(PANEL_TOP + insetPad).toFixed(2)}px ${(PANEL_INSET + insetPad).toFixed(2)}px ${(PANEL_BOTTOM + insetPad).toFixed(2)}px ${(PANEL_INSET + insetPad).toFixed(2)}px round ${Math.max(0, PANEL_RADIUS - insetPad).toFixed(2)}px)`;
+  }, []);
+
   const outerClipPath = useTransform(scrollYProgress, (p) => {
+    if (p >= emergeEnd) return fixedOuterClip;
     const { t, r, b, l, rad } = computeClipMetrics(
       p,
       stageSize.width,
@@ -245,6 +299,7 @@ export function useJourneyProgress(
   });
 
   const innerClipPath = useTransform(scrollYProgress, (p) => {
+    if (p >= emergeEnd) return fixedInnerClip;
     const { t, r, b, l, rad } = computeClipMetrics(
       p,
       stageSize.width,
@@ -269,18 +324,18 @@ export function useJourneyProgress(
   );
 
   const chapterProgressRatio = useTransform(
-    scrollYProgress,
-    [emergeEnd, shrinkStart],
+    trackProgress,
+    [0, Math.max(1, count - 1)],
     [0, 1],
     { clamp: true },
   );
 
   const colorStops = useMemo(
-    () => buildBackgroundColorStops(chapters, emergeEnd, shrinkStart),
-    [chapters, emergeEnd, shrinkStart],
+    () => buildTrackColorStops(chapters),
+    [chapters],
   );
   const bgColor = useTransform(
-    scrollYProgress,
+    trackProgress,
     colorStops.input,
     colorStops.output,
   );
@@ -319,22 +374,21 @@ export function useJourneyProgress(
 
       const clampedIndex = Math.max(0, Math.min(count - 1, index));
       const targetProgress =
-        count <= 1
-          ? emergeEnd
-          : emergeEnd +
-            (clampedIndex / (count - 1)) * (shrinkStart - emergeEnd);
+        trackCurve.chapterCenters[clampedIndex] ?? emergeEnd;
 
       const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-      // With offset ["start end", "end end"], totalTravel = section.offsetHeight starting at (sectionTop - stageHeight)
-      const targetScrollY =
-        sectionTop - stageSize.height + section.offsetHeight * targetProgress;
+      // Offset ["start end", "end end"] spans section.offsetHeight starting at (sectionTop - stageHeight)
+      const targetScrollY = Math.max(
+        0,
+        sectionTop - stageSize.height + section.offsetHeight * targetProgress,
+      );
 
       window.scrollTo({
         top: targetScrollY,
         behavior: reducedMotion ? "auto" : "smooth",
       });
     },
-    [count, emergeEnd, reducedMotion, sectionRef, shrinkStart, stageSize.height],
+    [count, emergeEnd, reducedMotion, sectionRef, stageSize.height, trackCurve.chapterCenters],
   );
 
   return {

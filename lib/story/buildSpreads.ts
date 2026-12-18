@@ -1,12 +1,17 @@
 import { buildAboutSpread } from "@/components/story/AboutSpread";
-import { buildHelloSpread } from "@/components/story/HelloSpread";
+import { buildConsumptionSpread } from "@/components/story/ConsumptionSpread";
 import { buildInstagramSpread } from "@/components/story/InstagramSpread";
 import { buildLinkedinSpread } from "@/components/story/LinkedinSpread";
-import { buildRoadmapSpread } from "@/components/story/RoadmapSpread";
+import { buildThankYouSpread } from "@/components/story/ThankYouSpread";
 import { buildYoutubeSpread } from "@/components/story/YoutubeSpread";
 import type { UploadDayPoint } from "@/components/book/art/SideCard";
-import { roadmapItems } from "@/data/roadmap";
+import { projects } from "@/data/projects";
+import { skills } from "@/data/skills";
 import { storyData } from "@/data/story";
+import {
+  getConsumptionData,
+  type ConsumptionFeedData,
+} from "@/lib/story/consumptionFeed";
 import type { Spread, StoryChapterMeta, StoryItem } from "@/lib/story/types";
 import { getStoryYoutubeData } from "@/lib/story/youtubeFeed";
 
@@ -21,7 +26,12 @@ export interface StorySceneData {
  * Fetches dynamic chapter feeds and returns the ordered spreads plus YouTube heat-strip data.
  */
 export async function buildStorySceneData(): Promise<StorySceneData> {
-  const [youtubeResult] = await Promise.allSettled([getStoryYoutubeData()]);
+  const [youtubeResult, consumptionResult] = await Promise.allSettled([
+    getStoryYoutubeData(),
+    getConsumptionData(),
+  ]);
+  const consumption: ConsumptionFeedData | null =
+    consumptionResult.status === "fulfilled" ? consumptionResult.value : null;
   const youtubeItems: StoryItem[] =
     youtubeResult.status === "fulfilled" && Array.isArray(youtubeResult.value.items)
       ? youtubeResult.value.items
@@ -32,32 +42,26 @@ export async function buildStorySceneData(): Promise<StorySceneData> {
       ? youtubeResult.value.uploadDays
       : [];
 
+  const youtubeChannel =
+    youtubeResult.status === "fulfilled" ? youtubeResult.value.channel : undefined;
+
   const candidateSpreads: Array<Spread | null> = [
-    buildAboutSpread(storyData),
-    buildYoutubeSpread(storyData, youtubeItems),
+    buildAboutSpread(storyData, {
+      projectsCount: projects.length,
+      skillsCount: skills.length,
+    }),
+    buildYoutubeSpread(storyData, youtubeItems, youtubeChannel),
     buildInstagramSpread(storyData),
     buildLinkedinSpread(storyData),
-    buildRoadmapSpread(roadmapItems, storyData.youtube.channelUrl),
+    consumption ? buildConsumptionSpread(consumption) : null,
   ];
 
   const activeSpreads = candidateSpreads.filter(
     (spread): spread is Spread => spread !== null,
   );
 
-  const chapterMetas: StoryChapterMeta[] = activeSpreads.map((spread) => ({
-    id: spread.id,
-    hash: spread.hash,
-    tabLabel: spread.tabLabel,
-    tabColor: spread.tabColor,
-  }));
-
-  const stampableCount =
-    youtubeItems.length +
-    storyData.chapters.instagram.items.length +
-    storyData.chapters.linkedin.items.length;
-
-  const helloSpread = buildHelloSpread(storyData, chapterMetas, stampableCount);
-  const spreads = helloSpread ? [...activeSpreads, helloSpread] : activeSpreads;
+  const thankYouSpread = buildThankYouSpread();
+  const spreads = [...activeSpreads, thankYouSpread];
 
   return { spreads, youtubeUploadDays };
 }

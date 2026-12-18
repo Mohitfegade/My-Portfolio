@@ -40,6 +40,16 @@ export type RingMonthMark = {
   y: number;
 };
 
+export type RingSegment = {
+  id: string;
+  label: string;
+  color: string;
+  value: number;
+  percentText?: string;
+  subLabel?: string;
+  categorySlug?: string;
+};
+
 export type RingModel = {
   ticks: RingTick[];
   centerValue: number;
@@ -47,6 +57,7 @@ export type RingModel = {
   size: number;
   centerSublabel?: string;
   tracks?: RingTrack[];
+  segments?: RingSegment[];
   months?: RingMonthMark[];
   nowMarker?: { x: number; y: number; labelX: number; labelY: number } | null;
   notch?: { x: number; y1: number; y2: number } | null;

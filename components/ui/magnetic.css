@@ -1,0 +1,24 @@
+@layer components {
+  .magnetic-zone {
+    --magnetic-pad-top: 20px;
+    --magnetic-pad-right: 20px;
+    --magnetic-pad-bottom: 20px;
+    --magnetic-pad-left: 20px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--magnetic-pad-top) var(--magnetic-pad-right) var(--magnetic-pad-bottom)
+      var(--magnetic-pad-left);
+    margin: calc(var(--magnetic-pad-top) * -1) calc(var(--magnetic-pad-right) * -1)
+      calc(var(--magnetic-pad-bottom) * -1) calc(var(--magnetic-pad-left) * -1);
+    touch-action: manipulation;
+  }
+
+  .magnetic-target {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

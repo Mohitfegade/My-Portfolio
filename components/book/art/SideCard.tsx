@@ -14,164 +14,188 @@ export interface SideCardProps {
   className?: string;
 }
 
-interface HeatCell {
-  key: string;
-  date: string;
+const MONTH_LABELS = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+] as const;
+
+const LEGEND_TONES = ["#D9D6CE", "#9BA0A8", "#5A606B", "#1F242B"] as const;
+
+interface MonthSummary {
+  label: string;
+  monthIdx: number;
   count: number;
-  level: 0 | 1 | 2 | 3 | 4;
-}
-
-const CELL_COLORS: Record<HeatCell["level"], string> = {
-  0: "#D5D9E2",
-  1: "#F4B497",
-  2: "#F08358",
-  3: "#EA5242",
-  4: "#B5251A",
-};
-
-function buildHeatGrid(
-  uploadDays: UploadDayPoint[],
-  anchorYear: number,
-): HeatCell[] {
-  const byDate = new Map<string, number>();
-  let maxCount = 0;
-
-  for (const item of uploadDays) {
-    const count = Math.max(0, Number(item.count) || 0);
-    byDate.set(item.date, count);
-    if (count > maxCount) maxCount = count;
-  }
-
-  const totalCols = 14;
-  const totalRows = 16;
-  const totalCells = totalCols * totalRows;
-
-  let endMs = Date.UTC(anchorYear, 11, 31);
-  if (uploadDays.length > 0) {
-    const sorted = [...uploadDays].sort((a, b) => a.date.localeCompare(b.date));
-    const latest = sorted[sorted.length - 1]?.date;
-    const parsed = latest ? Date.parse(`${latest}T00:00:00Z`) : Number.NaN;
-    if (!Number.isNaN(parsed)) {
-      endMs = parsed;
-    }
-  }
-
-  const cells: HeatCell[] = [];
-  const dayMs = 86_400_000;
-  for (let i = totalCells - 1; i >= 0; i--) {
-    const iso = new Date(endMs - i * dayMs).toISOString().slice(0, 10);
-    const count = byDate.get(iso) ?? 0;
-    let level: HeatCell["level"] = 0;
-    if (count > 0) {
-      if (maxCount <= 1) level = 4;
-      else if (count >= maxCount * 0.75) level = 4;
-      else if (count >= maxCount * 0.5) level = 3;
-      else if (count >= maxCount * 0.25) level = 2;
-      else level = 1;
-    }
-    cells.push({
-      key: `${iso}-${i}`,
-      date: iso,
-      count,
-      level,
-    });
-  }
-  return cells;
+  ratio: number;
 }
 
 /**
- * Light gray archive slip card (4.1c x 8.5c) sliding out beside the YouTube spread,
- * showing the real upload heat strip from YouTube uploadDays (never invented numbers).
+ * Light cream archive slip card (4.1c x 8.5c) sliding out beside the YouTube spread,
+ * plotting real monthly upload bars (JAN..DEC) from YouTube `uploadDays` (zero invented data).
  */
 export function SideCard({
   uploadDays = [],
   year = 2026,
   className = "",
 }: SideCardProps) {
-  const cells = useMemo(
-    () => buildHeatGrid(uploadDays, year),
-    [uploadDays, year],
-  );
+  const { resolvedYear, months, totalUploads } = useMemo(() => {
+    const countsByYear = new Map<number, number[]>();
 
-  const totalUploads = useMemo(
-    () => uploadDays.reduce((sum, d) => sum + Math.max(0, Number(d.count) || 0), 0),
-    [uploadDays],
-  );
+    for (const point of uploadDays) {
+      const m = /^(\d{4})-(\d{2})-\d{2}/.exec(point.date);
+      if (!m) continue;
+      const y = Number(m[1]);
+      const monthIdx = Number(m[2]) - 1;
+      if (monthIdx < 0 || monthIdx > 11) continue;
+      const count = Math.max(0, Number(point.count) || 0);
+      if (!countsByYear.has(y)) {
+        countsByYear.set(y, new Array(12).fill(0));
+      }
+      countsByYear.get(y)![monthIdx] += count;
+    }
+
+    const displayYear = countsByYear.has(year)
+      ? year
+      : countsByYear.size > 0
+        ? Math.max(...Array.from(countsByYear.keys()))
+        : year;
+
+    const rawCounts = countsByYear.get(displayYear) ?? new Array(12).fill(0);
+    const maxCount = Math.max(1, ...rawCounts);
+    const sum = rawCounts.reduce((acc, n) => acc + n, 0);
+
+    const monthRows: MonthSummary[] = MONTH_LABELS.map((label, monthIdx) => {
+      const count = rawCounts[monthIdx] ?? 0;
+      return {
+        label,
+        monthIdx,
+        count,
+        ratio: count > 0 ? Math.min(0.76, Math.max(0.24, (count / maxCount) * 0.76)) : 0,
+      };
+    });
+
+    return {
+      resolvedYear: displayYear,
+      months: monthRows,
+      totalUploads: sum,
+    };
+  }, [uploadDays, year]);
 
   return (
     <aside
-      aria-label={`YouTube ${year} upload rhythm slip card`}
-      className={`flex h-full w-full flex-col justify-between bg-[#ECEEF2] text-[#14110F] shadow-[0_18px_36px_rgba(0,0,0,0.34)] ${className}`.trim()}
+      aria-label={`YouTube ${resolvedYear} upload rhythm slip card`}
+      className={`relative flex h-full w-full flex-col justify-between bg-[#F4F1EA] text-[#14110F] shadow-[0_2px_6px_rgba(0,0,0,0.22)] ${className}`.trim()}
       style={{
         borderRadius: c(0.24),
-        padding: `${c(0.32)} ${c(0.3)} ${c(0.26)}`,
+        padding: `${c(0.28)} ${c(0.24)} ${c(0.22)}`,
         border: "1px solid rgba(20, 17, 15, 0.14)",
       }}
     >
-      <div className="flex items-baseline justify-between border-b border-[#14110F]/12 pb-[6%]">
+      {/* Top Year Title */}
+      <div className="flex items-baseline justify-between border-b border-[#14110F]/12 pb-[5%]">
         <span
-          className="font-display tracking-tight text-[#14110F]"
-          style={{ fontSize: c(0.5), lineHeight: 0.95 }}
+          className="font-mono font-bold tracking-tight text-[#14110F]"
+          style={{ fontSize: c(0.26), lineHeight: 1 }}
         >
-          {year}
+          {resolvedYear}
         </span>
         <span
-          className="font-mono uppercase text-[#14110F]/65"
-          style={{ fontSize: c(0.13), letterSpacing: "0.14em" }}
+          className="font-mono uppercase text-[#14110F]/55 tabular-nums"
+          style={{ fontSize: c(0.115), letterSpacing: "0.1em" }}
         >
-          {totalUploads > 0 ? `${totalUploads} UPLOADS` : "UPLOAD LOG"}
+          {totalUploads > 0 ? `${totalUploads} UPLOADS` : "NO LOGS"}
         </span>
       </div>
 
-      <div className="my-auto py-[5%]">
-        <div
-          className="grid gap-[2px]"
-          style={{
-            gridTemplateColumns: "repeat(14, minmax(0, 1fr))",
-          }}
-        >
-          {cells.map((cell) => (
-            <span
-              key={cell.key}
+      {/* Main Chart Body: JAN..DEC tick rows + Vertical Margin Caption */}
+      <div className="relative flex flex-1 items-stretch py-[4%]" style={{ gap: c(0.12) }}>
+        <div className="flex flex-1 flex-col justify-between">
+          {months.map((m) => (
+            <div
+              key={m.label}
               title={
-                cell.count > 0
-                  ? `${cell.date}: ${cell.count} upload${cell.count === 1 ? "" : "s"}`
-                  : `${cell.date}: no uploads`
+                m.count > 0
+                  ? `${m.label} ${resolvedYear}: ${m.count} upload${m.count === 1 ? "" : "s"}`
+                  : `${m.label} ${resolvedYear}: 0 uploads`
               }
-              style={{
-                aspectRatio: "1 / 1",
-                borderRadius: "2px",
-                backgroundColor: CELL_COLORS[cell.level],
-              }}
-            />
+              className="flex items-center"
+              style={{ gap: c(0.14), height: c(0.46) }}
+            >
+              <span
+                className="w-[2.4em] shrink-0 font-mono text-[#14110F]/70"
+                style={{ fontSize: c(0.135), letterSpacing: "0.04em" }}
+              >
+                {m.label}
+              </span>
+
+              <div className="relative flex h-full flex-1 items-center">
+                {/* 7 subtle vertical tick guides */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-between"
+                >
+                  {Array.from({ length: 7 }).map((_, tickIdx) => (
+                    <span
+                      key={tickIdx}
+                      className="block h-[76%] w-[1px] bg-[#14110F]/12"
+                    />
+                  ))}
+                </div>
+
+                {/* Real proportional upload bar */}
+                {m.ratio > 0 ? (
+                  <span
+                    className="relative z-[1] block rounded-full bg-[#1E232A]"
+                    style={{
+                      width: `${Math.round(m.ratio * 100)}%`,
+                      height: c(0.085),
+                    }}
+                  />
+                ) : null}
+              </div>
+            </div>
           ))}
         </div>
 
-        {totalUploads === 0 ? (
-          <p
-            className="mt-[8%] font-mono uppercase text-[#14110F]/55"
-            style={{ fontSize: c(0.13), letterSpacing: "0.1em" }}
-          >
-            Connect YouTube API for live cadence.
-          </p>
-        ) : null}
+        {/* Vertical right caption */}
+        <span
+          aria-hidden="true"
+          className="flex shrink-0 select-none items-center justify-center font-mono uppercase text-[#14110F]/55"
+          style={{
+            writingMode: "vertical-rl",
+            fontSize: c(0.115),
+            letterSpacing: "0.14em",
+          }}
+        >
+          VIDEO UPLOADS · CONSISTENCY
+        </span>
       </div>
 
+      {/* Bottom LESS ... MORE legend */}
       <div
-        className="flex items-center justify-between border-t border-[#14110F]/12 pt-[6%] font-mono uppercase text-[#14110F]/65"
-        style={{ fontSize: c(0.13), letterSpacing: "0.14em" }}
+        className="flex items-center justify-between border-t border-[#14110F]/12 pt-[5%] font-mono uppercase text-[#14110F]/65"
+        style={{ fontSize: c(0.12), letterSpacing: "0.12em" }}
       >
         <span>LESS</span>
         <div className="flex items-center gap-[3px]">
-          {([0, 1, 2, 3, 4] as const).map((lvl) => (
+          {LEGEND_TONES.map((hex) => (
             <span
-              key={lvl}
+              key={hex}
               aria-hidden="true"
               style={{
-                width: c(0.14),
-                height: c(0.14),
+                width: c(0.1),
+                height: c(0.15),
                 borderRadius: "2px",
-                backgroundColor: CELL_COLORS[lvl],
+                backgroundColor: hex,
               }}
             />
           ))}

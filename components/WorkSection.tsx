@@ -190,16 +190,9 @@ export function WorkSection({ projects = defaultProjects }: WorkSectionProps) {
     >
       <div className="mx-auto mb-5 flex max-w-[1320px] flex-wrap items-end justify-between gap-4 px-4 sm:px-6 md:mb-6">
         <div>
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[var(--ink)]/75">
-            <span
-              aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-            />
-            <span>PROJECTS</span>
-          </p>
           <h2
             id="projects-heading"
-            className="mt-1 font-display text-[clamp(2rem,3.6vw,3.15rem)] leading-[0.95] tracking-tight text-[var(--ink)]"
+            className="font-display text-[clamp(2rem,3.6vw,3.15rem)] leading-[0.95] tracking-tight text-[var(--ink)]"
           >
             Projects
           </h2>

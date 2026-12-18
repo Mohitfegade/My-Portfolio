@@ -106,12 +106,11 @@ export function Cover({ onOpen, className = "" }: CoverProps) {
         </h2>
       </div>
 
-      {/* Centered halftone dot MF monogram (3.7c wide, centered at ~48% of cover height) */}
+      {/* Centered halftone dot MF monogram (centered both horizontally in the cover face & vertically on the book) */}
       <div
-        className="pointer-events-none absolute left-1/2 z-[1] -translate-y-1/2"
+        className="pointer-events-none absolute inset-y-0 right-0 z-[1] flex items-center justify-center"
         style={{
-          top: `${CLOSED_BOOK_C.monogramCenterYPct}%`,
-          transform: `translate(-46%, -50%)`,
+          left: c(CLOSED_BOOK_C.spineWidth),
         }}
       >
         <MonogramHalftone

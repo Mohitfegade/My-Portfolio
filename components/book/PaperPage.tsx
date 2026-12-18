@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type CSSProperties, type ReactNode } from "react";
 import { TURN } from "@/lib/book/turnMath";
 import { c } from "@/lib/story/stageUnits";
 import "./book.css";
@@ -36,6 +36,63 @@ const THEME_CLASS: Record<PageTheme, string> = {
   ink: "passport-theme-ink",
 };
 
+const LEFT_RADIUS_STYLE: CSSProperties = {
+  borderTopLeftRadius: `${TURN.CORNER_R}px`,
+  borderBottomLeftRadius: `${TURN.CORNER_R}px`,
+  borderTopRightRadius: "2px",
+  borderBottomRightRadius: "2px",
+};
+
+const RIGHT_RADIUS_STYLE: CSSProperties = {
+  borderTopRightRadius: `${TURN.CORNER_R}px`,
+  borderBottomRightRadius: `${TURN.CORNER_R}px`,
+  borderTopLeftRadius: "2px",
+  borderBottomLeftRadius: "2px",
+};
+
+const ARTICLE_PADDING = `${c(0.42)} ${c(0.46)} ${c(0.32)}`;
+
+const LEFT_ARTICLE_STYLE: CSSProperties = {
+  ...LEFT_RADIUS_STYLE,
+  padding: ARTICLE_PADDING,
+};
+
+const RIGHT_ARTICLE_STYLE: CSSProperties = {
+  ...RIGHT_RADIUS_STYLE,
+  padding: ARTICLE_PADDING,
+};
+
+const FOOTER_STYLE: CSSProperties = {
+  marginTop: c(0.12),
+  fontSize: c(0.14),
+  letterSpacing: "0.08em",
+  color: "var(--page-muted)",
+};
+
+const LEFT_RIM_STYLE: CSSProperties = {
+  ...LEFT_RADIUS_STYLE,
+  paddingTop: "8px",
+  paddingBottom: "8px",
+  paddingLeft: "8px",
+  paddingRight: "0px",
+  backgroundColor: "#26366B",
+  backgroundImage: "url('/story/textures/leather-navy.webp')",
+  backgroundSize: "512px 512px",
+  backgroundBlendMode: "multiply",
+};
+
+const RIGHT_RIM_STYLE: CSSProperties = {
+  ...RIGHT_RADIUS_STYLE,
+  paddingTop: "8px",
+  paddingBottom: "8px",
+  paddingLeft: "0px",
+  paddingRight: "8px",
+  backgroundColor: "#26366B",
+  backgroundImage: "url('/story/textures/leather-navy.webp')",
+  backgroundSize: "512px 512px",
+  backgroundBlendMode: "multiply",
+};
+
 function formatPageNumber(num: number): string {
   return String(Math.max(0, Math.floor(num))).padStart(2, "0");
 }
@@ -46,7 +103,7 @@ function formatPageNumber(num: number): string {
  * - Inside cover boards (`coverBoardRim`) wrap a crisp ~8px navy leather rim around the
  *   outer left/top/bottom (or right/top/bottom) edges, matching `turn-rest.png` (E6).
  */
-export function PaperPage({
+function PaperPageInner({
   side,
   theme,
   pageNumber,
@@ -60,20 +117,8 @@ export function PaperPage({
   const spineClass =
     side === "left" ? "passport-spine-left" : "passport-spine-right";
 
-  const radiusStyle =
-    side === "left"
-      ? {
-          borderTopLeftRadius: `${TURN.CORNER_R}px`,
-          borderBottomLeftRadius: `${TURN.CORNER_R}px`,
-          borderTopRightRadius: "2px",
-          borderBottomRightRadius: "2px",
-        }
-      : {
-          borderTopRightRadius: `${TURN.CORNER_R}px`,
-          borderBottomRightRadius: `${TURN.CORNER_R}px`,
-          borderTopLeftRadius: "2px",
-          borderBottomLeftRadius: "2px",
-        };
+  const articleStyle = side === "left" ? LEFT_ARTICLE_STYLE : RIGHT_ARTICLE_STYLE;
+  const rimStyle = side === "left" ? LEFT_RIM_STYLE : RIGHT_RIM_STYLE;
 
   const formattedPage =
     typeof pageNumber === "number" ? formatPageNumber(pageNumber) : null;
@@ -84,10 +129,7 @@ export function PaperPage({
     <article
       data-page-side={side}
       data-page-theme={theme}
-      style={{
-        ...radiusStyle,
-        padding: `${c(0.42)} ${c(0.46)} ${c(0.32)}`,
-      }}
+      style={articleStyle}
       className={`passport-paper ${themeClass} relative flex h-full w-full flex-col justify-between overflow-hidden ${className}`.trim()}
     >
       <div
@@ -102,12 +144,7 @@ export function PaperPage({
       {(isLastPage || formattedPage !== null) && (
         <footer
           className="relative z-[1] flex items-end justify-between gap-2 font-mono leading-snug"
-          style={{
-            marginTop: c(0.12),
-            fontSize: c(0.14),
-            letterSpacing: "0.08em",
-            color: "var(--page-muted)",
-          }}
+          style={FOOTER_STYLE}
         >
           {side === "left" && formattedPage !== null ? (
             <span className="tabular-nums opacity-65">
@@ -138,23 +175,12 @@ export function PaperPage({
   }
 
   return (
-    <div
-      style={{
-        ...radiusStyle,
-        paddingTop: "8px",
-        paddingBottom: "8px",
-        paddingLeft: side === "left" ? "8px" : "0px",
-        paddingRight: side === "right" ? "8px" : "0px",
-        backgroundColor: "#26366B",
-        backgroundImage: "url('/story/textures/leather-navy.webp')",
-        backgroundSize: "512px 512px",
-        backgroundBlendMode: "multiply",
-      }}
-      className="h-full w-full"
-    >
+    <div style={rimStyle} className="h-full w-full">
       {pageBody}
     </div>
   );
 }
+
+export const PaperPage = memo(PaperPageInner);
 
 export default PaperPage;

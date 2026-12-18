@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import SectionDivider from "@/components/SectionDivider";
 import JourneyDivider from "@/components/JourneyDivider";
 import ActivitySection from "@/components/ActivitySection";
 import ActivitySkeleton from "@/components/ActivitySkeleton";
@@ -80,7 +79,6 @@ export default function HomePage() {
         <SkillsSection
           customVacuumImageSrc={customVacuumImageSrc || undefined}
         />
-        <SectionDivider variant="skills-to-projects" />
         <WorkSection projects={resolvedProjects} />
         <JourneyDivider />
         <JourneySection />

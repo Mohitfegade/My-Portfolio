@@ -95,6 +95,7 @@ export function StoryPolaroids({ stories, className = "" }: StoryPolaroidsProps)
                     fill
                     sizes="64px"
                     loading="lazy"
+                    decoding="async"
                     onError={() =>
                       setFailedKeys((prev) =>
                         prev[key] ? prev : { ...prev, [key]: true },
@@ -110,7 +111,7 @@ export function StoryPolaroids({ stories, className = "" }: StoryPolaroidsProps)
               </span>
             </span>
 
-            <span className="w-full truncate font-mono text-[10px] font-medium tracking-[0.04em] text-[#14110F]/80 transition-colors group-hover:text-[#D63A7A]">
+            <span className="w-full truncate font-mono text-[10px] font-medium tracking-[0.04em] text-[#14110F]/80 transition-opacity group-hover:opacity-100 group-hover:text-[#D63A7A]">
               {label}
             </span>
           </button>

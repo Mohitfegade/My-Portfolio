@@ -90,13 +90,17 @@ html {
   outline-offset: 2px;
 }
 
-/* Anchor scroll offset for floating navbar (Story stage already pads top by --nav-height) */
+/* Anchor scroll offset for floating navbar (Story stage already pads top by --nav-height; scroll-mode Journey pins at top=0) */
 #skills,
 #projects,
-#journey,
+#journey:not([data-journey-scroll="true"]),
 #activity,
 #footer {
   scroll-margin-top: 6rem;
+}
+
+#journey[data-journey-scroll="true"] {
+  scroll-margin-top: 0;
 }
 
 /* Activity section helpers */

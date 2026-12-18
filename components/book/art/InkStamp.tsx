@@ -1,10 +1,6 @@
 import { useId } from "react";
 import { isTodo } from "@/lib/todo";
-import {
-  getInkTurbulenceProps,
-  makeFilterId,
-  resolveRotation,
-} from "./shared";
+import { hashSeed, makeFilterId, resolveRotation } from "./shared";
 
 export interface InkStampProps {
   id?: string;
@@ -88,10 +84,17 @@ export function InkStamp({
     subText && !isTodo(subText) ? subText.trim().toUpperCase() : undefined;
 
   const deg = resolveRotation(id, 9, rotate);
-  const filterId = makeFilterId("ink-ring", id, reactId);
   const topArcId = makeFilterId("ink-top-arc", id, reactId);
   const bottomArcId = makeFilterId("ink-bot-arc", id, reactId);
-  const turb = getInkTurbulenceProps(`${id}-${centerLabel}`, "subtle");
+  const speckHash = hashSeed(`${id}-${centerLabel}::specks`);
+  const specks = inkTexture
+    ? [
+        { x: 42 + (speckHash % 14), y: 46 + ((speckHash >> 4) % 10), r: 1.0 },
+        { x: 138 - ((speckHash >> 8) % 14), y: 48 + ((speckHash >> 12) % 10), r: 0.9 },
+        { x: 44 + ((speckHash >> 16) % 12), y: 132 - ((speckHash >> 20) % 10), r: 1.0 },
+        { x: 136 - ((speckHash >> 24) % 12), y: 130 - ((speckHash >> 28) % 10), r: 0.85 },
+      ]
+    : [];
 
   const centerFontSize =
     centerLabel.length <= 7
@@ -116,27 +119,9 @@ export function InkStamp({
         {/* Top arc (clockwise over top) and bottom arc (counter-clockwise under bottom) so both read upright */}
         <path id={topArcId} d="M 32,90 A 58,58 0 0,1 148,90" />
         <path id={bottomArcId} d="M 24,90 A 66,66 0 0,0 156,90" />
-        {inkTexture && (
-          <filter id={filterId} x="-6%" y="-6%" width="112%" height="112%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={turb.baseFrequency}
-              numOctaves={turb.numOctaves}
-              seed={turb.seed}
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale={turb.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        )}
       </defs>
 
-      <g filter={inkTexture ? `url(#${filterId})` : undefined} opacity="0.9">
+      <g opacity="0.9">
         {/* Double outer & inner concentric rings */}
         <circle
           cx="90"
@@ -247,6 +232,17 @@ export function InkStamp({
           strokeWidth="1.2"
           opacity="0.8"
         />
+
+        {specks.map((s, idx) => (
+          <circle
+            key={idx}
+            cx={s.x}
+            cy={s.y}
+            r={s.r}
+            fill={color}
+            opacity="0.55"
+          />
+        ))}
       </g>
     </svg>
   );

@@ -49,6 +49,20 @@ export const LEETCODE_PROFILE_QUERY = `
         streak
         totalActiveDays
       }
+      tagProblemCounts {
+        advanced {
+          tagName
+          problemsSolved
+        }
+        intermediate {
+          tagName
+          problemsSolved
+        }
+        fundamental {
+          tagName
+          problemsSolved
+        }
+      }
     }
     allQuestionsCount {
       difficulty

@@ -56,7 +56,7 @@ export function PostCard({ item, isPeoplesPick = false }: PostCardProps) {
       onClick={(e) => openPost(e.currentTarget)}
       onKeyDown={handleKeyDown}
       aria-label={`Read LinkedIn post: ${item.title}`}
-      className="group relative flex cursor-pointer items-center gap-3 rounded-xl border border-[#D8D0C4] bg-[#FFFDF8] p-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2458B8] hover:shadow-[0_8px_20px_-10px_rgba(20,17,15,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13]"
+      className="group relative flex cursor-pointer items-center gap-3 rounded-xl border border-[#D8D0C4] bg-[#FFFDF8] p-2.5 text-left transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#2458B8] hover:shadow-[0_8px_20px_-10px_rgba(20,17,15,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13]"
     >
       {isPeoplesPick ? (
         <div className="pointer-events-none absolute -top-3 -right-3 z-20">

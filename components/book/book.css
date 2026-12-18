@@ -5,10 +5,9 @@
   box-sizing: border-box;
 }
 
-/* Tiled navy leather cover with visible grain (multiply + top-left lighting + rim) */
+/* Tiled baked leather cover with pre-composited grain & relief (zero blend modes) */
 .passport-leather {
-  --leather-tex: url("/story/textures/leather-navy.webp");
-  --leather-relief: url("/story/textures/leather-relief.webp");
+  --leather-tex: url("/story/textures/leather-navy-baked.webp");
   --leather-base: #304178;
 
   position: relative;
@@ -17,20 +16,19 @@
   background-image:
     radial-gradient(
       115% 95% at 14% 10%,
-      rgba(214, 218, 240, 0.24) 0%,
-      rgba(120, 142, 200, 0.08) 42%,
-      rgba(16, 22, 48, 0.42) 100%
+      rgba(214, 218, 240, 0.16) 0%,
+      rgba(120, 142, 200, 0.04) 42%,
+      rgba(12, 18, 42, 0.34) 100%
     ),
     linear-gradient(
       155deg,
       rgba(255, 255, 255, 0.1) 0%,
       rgba(0, 0, 0, 0) 45%,
-      rgba(6, 10, 26, 0.48) 100%
+      rgba(6, 10, 26, 0.44) 100%
     ),
     var(--leather-tex);
   background-size: 100% 100%, 100% 100%, 512px 512px;
   background-repeat: no-repeat, no-repeat, repeat;
-  background-blend-mode: soft-light, normal, multiply;
   box-shadow:
     inset calc(0.02 * var(--c, 62px)) calc(0.02 * var(--c, 62px)) 0 rgba(255, 255, 255, 0.22),
     inset calc(-0.04 * var(--c, 62px)) calc(-0.05 * var(--c, 62px)) calc(0.14 * var(--c, 62px)) rgba(5, 8, 20, 0.56);
@@ -38,22 +36,8 @@
 
 [data-leather="ink"] .passport-leather,
 .passport-leather[data-leather="ink"] {
-  --leather-tex: url("/story/textures/leather-ink.webp");
+  --leather-tex: url("/story/textures/leather-ink-baked.webp");
   --leather-base: #1b1815;
-}
-
-.passport-leather::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: var(--leather-relief);
-  background-size: 512px 512px;
-  background-repeat: repeat;
-  mix-blend-mode: overlay;
-  opacity: 0.48;
-  z-index: 0;
 }
 
 /* Paper surface container */
@@ -87,8 +71,19 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.055'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
+  background-image:
+    radial-gradient(
+      95% 85% at 18% 12%,
+      rgba(255, 253, 248, 0.18) 0%,
+      rgba(255, 253, 248, 0) 58%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 17, 15, 0.014) 0px,
+      rgba(20, 17, 15, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    );
 }
 
 .passport-theme-cream,
@@ -192,32 +187,6 @@
   box-shadow:
     0 24px 44px -6px rgba(0, 0, 0, 0.45),
     0 8px 18px -4px rgba(0, 0, 0, 0.28);
-}
-
-.passport-stack-edge-left {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    #f1ebe0 0px,
-    #f1ebe0 1.5px,
-    #cfc6b6 1.5px,
-    #cfc6b6 2.5px
-  );
-  box-shadow: -3px 4px 10px rgba(0, 0, 0, 0.26);
-}
-
-.passport-stack-edge-right {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    #cfc6b6 0px,
-    #cfc6b6 1px,
-    #f1ebe0 1px,
-    #f1ebe0 2.5px
-  );
-  box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.26);
 }
 
 @keyframes passport-reduced-fade {

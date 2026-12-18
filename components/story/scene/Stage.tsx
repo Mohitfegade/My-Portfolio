@@ -14,7 +14,7 @@ export interface StageProps {
 /**
  * Full-bleed viewport-filling desk stage (SPEC 1 & SPEC 4):
  * - width 100vw, height max(100vh, 640px), unit `c = stageHeight / 13.9`
- * - Layer stack: DeskMat (z-0) -> LeafShadows "under" (z-2, 0.65) -> Book + Ornaments (z-10..30) -> LeafShadows "over" (z-40, 0.30)
+ * - Layer stack: DeskMat (z-0) -> LeafShadows "under" (z-2, 0.65) -> Book (z-15) -> LeafShadows "over" (z-18, 0.30) -> Controls/HUD (z-30+)
  */
 export function Stage({
   children,
@@ -44,13 +44,20 @@ export function Stage({
   return (
     <div
       ref={stageRef}
+      data-out-of-view={inView ? "false" : "true"}
       className={`passport-stage-band ${className}`.trim()}
     >
       <div className="passport-stage-viewport">
         <DeskMat />
         <LeafShadows layer="under" inView={inView} reducedMotion={reducedMotion} />
-        <div className="relative z-10 h-full w-full">{children}</div>
-        <LeafShadows layer="over" inView={inView} reducedMotion={reducedMotion} />
+        {/* No z-index stacking context here so book (z-15) sits under LeafShadows "over" (z-18) and HUD controls (z-30+) sit above it */}
+        <div className="relative h-full w-full">{children}</div>
+        <LeafShadows
+          layer="over"
+          inView={inView}
+          reducedMotion={reducedMotion}
+          className="!z-[18]"
+        />
       </div>
     </div>
   );

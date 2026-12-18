@@ -6,6 +6,7 @@ import type {
   LeetcodeData,
   LeetcodeDay,
   LeetcodeDifficultyCounts,
+  LeetcodeTopicCount,
 } from "./types";
 
 export interface RawLeetcodeSubmissionStat {
@@ -24,6 +25,11 @@ export interface RawLeetcodeUserCalendar {
   totalActiveDays?: number | null;
 }
 
+export interface RawLeetcodeTagCount {
+  tagName?: string | null;
+  problemsSolved?: number | null;
+}
+
 export interface RawLeetcodeMatchedUser {
   profile?: {
     ranking?: number | null;
@@ -37,6 +43,11 @@ export interface RawLeetcodeMatchedUser {
   submissionCalendar?: string | Record<string, unknown> | null;
   badges?: ReadonlyArray<RawLeetcodeBadge | null> | null;
   userCalendar?: RawLeetcodeUserCalendar | null;
+  tagProblemCounts?: {
+    advanced?: ReadonlyArray<RawLeetcodeTagCount | null> | null;
+    intermediate?: ReadonlyArray<RawLeetcodeTagCount | null> | null;
+    fundamental?: ReadonlyArray<RawLeetcodeTagCount | null> | null;
+  } | null;
 }
 
 export interface RawLeetcodeQuestionCount {
@@ -300,6 +311,12 @@ export function deriveLeetcodeData(
     medium: acStats.get("medium")?.count ?? 0,
     hard: acStats.get("hard")?.count ?? 0,
   };
+  const submissionsByDifficulty: LeetcodeDifficultyCounts = {
+    all: totalStats.get("all")?.submissions ?? 0,
+    easy: totalStats.get("easy")?.submissions ?? 0,
+    medium: totalStats.get("medium")?.submissions ?? 0,
+    hard: totalStats.get("hard")?.submissions ?? 0,
+  };
   const totals = toDifficultyCounts(allQuestionsCount);
 
   const acAllSubmissions = acStats.get("all")?.submissions ?? 0;
@@ -308,6 +325,24 @@ export function deriveLeetcodeData(
     totalSubmissions > 0
       ? Number(((acAllSubmissions / totalSubmissions) * 100).toFixed(1))
       : 0;
+
+  const topicMap = new Map<string, number>();
+  const tagGroups = [
+    matchedUser.tagProblemCounts?.fundamental,
+    matchedUser.tagProblemCounts?.intermediate,
+    matchedUser.tagProblemCounts?.advanced,
+  ];
+  for (const group of tagGroups) {
+    for (const item of group ?? []) {
+      const name = item?.tagName?.trim() ?? "";
+      const count = toNonNegativeInt(item?.problemsSolved);
+      if (!name || count <= 0) continue;
+      topicMap.set(name, Math.max(topicMap.get(name) ?? 0, count));
+    }
+  }
+  const topicCounts: LeetcodeTopicCount[] = Array.from(topicMap.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   const badges: LeetcodeBadge[] = [];
   for (const badge of matchedUser.badges ?? []) {
@@ -326,6 +361,7 @@ export function deriveLeetcodeData(
     avatarUrl: matchedUser.profile?.userAvatar?.trim() ?? "",
     ranking: toNonNegativeInt(matchedUser.profile?.ranking),
     solved,
+    submissionsByDifficulty,
     totals,
     acceptanceRate,
     totalSubmissions,
@@ -335,6 +371,7 @@ export function deriveLeetcodeData(
     longestStreak,
     weekdayTotals,
     badges,
+    ...(topicCounts.length > 0 ? { topicCounts } : {}),
     ...(contest ? { contest } : {}),
     fetchedAt: nowDate.toISOString(),
     isSnapshot,

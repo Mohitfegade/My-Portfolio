@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useEffect, useRef } from "react";
 import EdgeTabs from "@/components/book/EdgeTabs";
 import {
   DotText,
@@ -26,12 +27,42 @@ export interface OrnamentLayerProps {
   onGoToAbout: () => void;
 }
 
+function syncFadeElement(
+  el: HTMLElement | null,
+  turning: boolean,
+  durationMs: number,
+  timerMap: Map<HTMLElement, number>,
+): void {
+  if (!el) return;
+  const existing = timerMap.get(el);
+  if (existing !== undefined) {
+    window.clearTimeout(existing);
+    timerMap.delete(el);
+  }
+
+  if (turning) {
+    el.style.opacity = "0";
+    const timer = window.setTimeout(() => {
+      timerMap.delete(el);
+      if (el.style.opacity === "0") {
+        el.style.visibility = "hidden";
+      }
+    }, durationMs + 40);
+    timerMap.set(el, timer);
+  } else {
+    el.style.visibility = "visible";
+    el.style.opacity = "1";
+  }
+}
+
 /**
  * Floating ornament layer anchored around the visible book bounds (SPEC 3 item 8):
  * Split into under-book (postcard tab, cover peek seal/nametag) and over-book (EdgeTabs,
  * LeftTab, PunchHoles, SpineStitches, DotText, corner stickers, YouTube SideCard).
+ * Fades via pure GPU `opacity` + `visibility: hidden` driven by `[data-book-turning]`
+ * without triggering React re-renders during turns.
  */
-export function OrnamentLayer({
+function OrnamentLayerInner({
   placement,
   openIndex,
   totalSpreads,
@@ -52,24 +83,106 @@ export function OrnamentLayer({
     ? c(CLOSED_BOOK_C.height)
     : c(OPEN_SPREAD_C.pageHeight);
 
-  const ornamentsVisible = !isTurning;
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const postcardRef = useRef<HTMLDivElement | null>(null);
+  const peekRef = useRef<HTMLDivElement | null>(null);
+  const overRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const anchor = rootRef.current ?? overRef.current;
+    if (!anchor || typeof window === "undefined") return;
+
+    const timerMap = new Map<HTMLElement, number>();
+    const bookRoot = anchor.closest("[data-book-turning]");
+
+    const readTurning = () =>
+      isTurning ||
+      bookRoot?.getAttribute("data-book-turning") === "true";
+
+    const applyAll = () => {
+      const turning = readTurning();
+      if (placement === "under") {
+        syncFadeElement(postcardRef.current, turning, 300, timerMap);
+        syncFadeElement(peekRef.current, turning, 200, timerMap);
+      } else {
+        syncFadeElement(overRef.current, turning, 200, timerMap);
+      }
+    };
+
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.propertyName !== "opacity") return;
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (
+        target !== postcardRef.current &&
+        target !== peekRef.current &&
+        target !== overRef.current
+      ) {
+        return;
+      }
+      if (readTurning()) {
+        const timer = timerMap.get(target);
+        if (timer !== undefined) {
+          window.clearTimeout(timer);
+          timerMap.delete(target);
+        }
+        target.style.visibility = "hidden";
+      }
+    };
+
+    const targets = [postcardRef.current, peekRef.current, overRef.current].filter(
+      (el): el is HTMLDivElement => el !== null,
+    );
+    for (const el of targets) {
+      el.addEventListener("transitionend", handleTransitionEnd);
+    }
+
+    applyAll();
+
+    let observer: MutationObserver | null = null;
+    if (bookRoot && typeof MutationObserver !== "undefined") {
+      observer = new MutationObserver(() => {
+        applyAll();
+      });
+      observer.observe(bookRoot, {
+        attributes: true,
+        attributeFilter: ["data-book-turning"],
+      });
+    }
+
+    return () => {
+      observer?.disconnect();
+      for (const el of targets) {
+        el.removeEventListener("transitionend", handleTransitionEnd);
+      }
+      for (const timer of timerMap.values()) {
+        window.clearTimeout(timer);
+      }
+      timerMap.clear();
+    };
+  }, [placement, isTurning, isClosed, isSingle]);
 
   if (placement === "under") {
     return (
       <div
+        ref={rootRef}
         className="pointer-events-none relative"
         style={{ width: widthExpr, height: heightExpr }}
       >
         {/* Top-tucked "Greetings from Pune" postcard behind book top edge */}
         <div
+          ref={postcardRef}
           aria-hidden="true"
-          className={`pointer-events-none absolute hidden transition-opacity duration-300 md:block ${
-            ornamentsVisible ? "opacity-100" : "opacity-0"
-          }`}
+          className="pointer-events-none absolute hidden md:block"
           style={{
             left: isClosed ? c(0.65) : isBackCover ? c(3.6) : c(7.85),
             top: c(-0.56),
             width: c(2.2),
+            transitionProperty: "opacity",
+            transitionDuration: "300ms",
+            transitionTimingFunction: "ease-out",
+            opacity: isTurning ? 0 : 1,
+            visibility: isTurning ? "hidden" : "visible",
           }}
         >
           <Postcard city="Pune" greeting="Greetings from" className="w-full" />
@@ -78,10 +191,16 @@ export function OrnamentLayer({
         {/* Closed cover right-edge peeking stickers behind cover edge */}
         {isClosed ? (
           <div
+            ref={peekRef}
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-200 md:block ${
-              ornamentsVisible ? "opacity-100" : "opacity-0"
-            }`}
+            className="pointer-events-none absolute inset-0 hidden md:block"
+            style={{
+              transitionProperty: "opacity",
+              transitionDuration: "200ms",
+              transitionTimingFunction: "ease-out",
+              opacity: isTurning ? 0 : 1,
+              visibility: isTurning ? "hidden" : "visible",
+            }}
           >
             <div
               style={{
@@ -128,12 +247,16 @@ export function OrnamentLayer({
 
   return (
     <div
-      className={`pointer-events-none relative transition-opacity duration-200 ${
-        ornamentsVisible ? "opacity-100" : "opacity-0"
-      }`}
+      ref={overRef}
+      className="pointer-events-none relative"
       style={{
         width: widthExpr,
         height: heightExpr,
+        transitionProperty: "opacity",
+        transitionDuration: "200ms",
+        transitionTimingFunction: "ease-out",
+        opacity: isTurning ? 0 : 1,
+        visibility: isTurning ? "hidden" : "visible",
       }}
     >
       <EdgeTabs mode="desktop" />
@@ -141,47 +264,6 @@ export function OrnamentLayer({
       <PunchHoles visible={!isYoutube} />
       <SpineStitches variant={isYoutube ? "ink" : "light"} />
       <DotText tone="dark" />
-
-      {/* About spread bottom-right corner HELLO name tag (clear of full-width bio) */}
-      {activeSpreadId === "about" ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute hidden md:block"
-          style={{
-            right: c(-1.18),
-            bottom: c(-0.36),
-            width: c(2.05),
-            transform: "rotate(-8deg)",
-            filter: "drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22))",
-          }}
-        >
-          <NameTag
-            id="about-hello-tag"
-            name="MOHIT"
-            color="#EA5242"
-            inkColor="#14110F"
-            rotate={0}
-            className="w-full"
-          />
-        </div>
-      ) : null}
-
-      {/* LinkedIn spread top-right edge postcard sticker */}
-      {activeSpreadId === "linkedin" ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute hidden md:block"
-          style={{
-            right: c(-0.55),
-            top: c(-0.22),
-            width: c(1.65),
-            transform: "rotate(7deg)",
-            filter: "drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18))",
-          }}
-        >
-          <Postcard id="linkedin-edge-postcard" city="Pune" className="w-full" />
-        </div>
-      ) : null}
 
       {/* Roadmap spread rotated yellow GOAL 2027 sticker */}
       {activeSpreadId === "roadmap" ? (
@@ -224,17 +306,16 @@ export function OrnamentLayer({
         inert={!isYoutube || undefined}
         aria-hidden={!isYoutube || undefined}
         data-no-flip="true"
-        className="pointer-events-auto absolute top-1/2 hidden -translate-y-1/2 transition-all duration-300 md:block"
+        className="pointer-events-auto absolute top-1/2 hidden -translate-y-1/2 transition-[opacity,transform] duration-300 md:block"
         style={{
           left: `calc(100% + ${c(0.14)})`,
           width: c(4.15),
           height: c(8.6),
-          opacity: isYoutube && ornamentsVisible ? 1 : 0,
-          transform:
-            isYoutube && ornamentsVisible
-              ? "translate3d(0, 0, 0)"
-              : `translate3d(${c(-0.8)}, 0, 0)`,
-          pointerEvents: isYoutube && ornamentsVisible ? "auto" : "none",
+          opacity: isYoutube ? 1 : 0,
+          transform: isYoutube
+            ? "translate3d(0, 0, 0)"
+            : `translate3d(${c(-0.8)}, 0, 0)`,
+          pointerEvents: isYoutube ? "auto" : "none",
         }}
       >
         <SideCard uploadDays={youtubeUploadDays} year={2026} />
@@ -242,5 +323,7 @@ export function OrnamentLayer({
     </div>
   );
 }
+
+export const OrnamentLayer = memo(OrnamentLayerInner);
 
 export default OrnamentLayer;

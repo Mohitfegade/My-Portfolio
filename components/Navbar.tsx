@@ -1,6 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState, type MouseEvent } from "react";
+import {
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent,
+} from "react";
 import {
   LayoutGroup,
   motion,
@@ -14,7 +20,12 @@ import { siteData, type NavLink } from "@/data/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { HERO_SEQUENCE_DELAYS, MOTION_EASE } from "@/lib/motion";
 import { play } from "@/lib/sound";
+import { Magnetic } from "@/components/ui/Magnetic";
 import MobileMenu from "./MobileMenu";
+
+const subscribeNoop = () => () => {};
+const getTrue = () => true;
+const getFalse = () => false;
 
 export interface NavbarProps {
   links?: NavLink[];
@@ -33,7 +44,9 @@ export function Navbar({
   links = DEFAULT_NAV_LINKS,
   activeHref,
 }: NavbarProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const rawReducedMotion = useReducedMotion();
+  const isClient = useSyncExternalStore(subscribeNoop, getTrue, getFalse);
+  const prefersReducedMotion = isClient ? Boolean(rawReducedMotion) : false;
   const { scrollY } = useScroll();
 
   const resolvedLinks = useMemo(() => links, [links]);
@@ -184,23 +197,33 @@ export function Navbar({
         </LayoutGroup>
 
         <div className="flex items-center">
-          <a
-            href={siteData.resume.path}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => play("velvetindex", { volume: 0.5 })}
-            aria-label={`Open ${siteData.fullName}'s resume PDF`}
-            className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-ink transition-opacity hover:opacity-90 md:inline-flex"
+          <Magnetic
+            zonePadding={{ top: 20, right: 20, bottom: 20, left: 10 }}
+            className="hidden md:inline-flex"
           >
-            <span
-              className={
-                isCompactResume ? "hidden min-[1100px]:inline" : undefined
-              }
-            >
-              Resume
-            </span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            {({ buttonRef, innerRef }) => (
+              <a
+                ref={buttonRef}
+                href={siteData.resume.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => play("velvetindex", { volume: 0.5 })}
+                aria-label={`Open ${siteData.fullName}'s resume PDF`}
+                className="inline-flex items-center rounded-full bg-accent px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-ink transition-opacity hover:opacity-90"
+              >
+                <span ref={innerRef} className="inline-flex items-center gap-1.5">
+                  <span
+                    className={
+                      isCompactResume ? "hidden min-[1100px]:inline" : undefined
+                    }
+                  >
+                    Resume
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            )}
+          </Magnetic>
 
           <div className="md:hidden">
             <MobileMenu

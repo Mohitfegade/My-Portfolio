@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import CursorSpotlight from "./CursorSpotlight";
+import { useRef, type ReactNode } from "react";
+import HeroShader from "./hero/HeroShader";
 import HeroDecor from "./HeroDecor";
 import HeroHeadline from "./HeroHeadline";
 import HeroPortrait from "./HeroPortrait";
@@ -15,14 +15,16 @@ export interface HeroProps {
 }
 
 const PORTRAIT_STAGE_CLASS =
-  "absolute bottom-0 left-[calc(50%+var(--portrait-x,0px))] -translate-x-1/2 aspect-[4/5] h-[calc(62svh*var(--portrait-scale,1))] lg:h-[calc(86svh*var(--portrait-scale,1))] lg:max-h-[calc(100svh-96px)]";
+  "absolute bottom-0 left-[calc(50%+var(--portrait-x,0px))] -translate-x-1/2 aspect-[4/5] h-[calc(90svh*var(--portrait-scale,8))] lg:h-[calc(150svh*var(--portrait-scale,1))] lg:max-h-[calc(200svh-96px)]";
 
 export function Hero({ portraitSrc, children }: HeroProps) {
+  const heroRef = useRef<HTMLElement | null>(null);
   const resolvedDissolveSrc = portraitSrc ?? siteData.portrait.dissolvedSrc;
 
   return (
     <section
       id="home"
+      ref={heroRef}
       aria-label="Introduction"
       className="relative min-h-[100svh] w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)] [--portrait-scale:1.1] [--portrait-x:0px] [--headline-scale:0.86] lg:[--portrait-scale:0.98] lg:[--headline-scale:0.92]"
     >
@@ -31,12 +33,7 @@ export function Hero({ portraitSrc, children }: HeroProps) {
         aria-hidden="true"
       />
 
-      <div
-        className="pointer-events-none absolute inset-0 z-spotlight"
-        aria-hidden="true"
-      >
-        <CursorSpotlight />
-      </div>
+      <HeroShader heroRef={heroRef} />
 
       <div
         className="pointer-events-none absolute inset-0 z-decor"

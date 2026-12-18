@@ -42,6 +42,34 @@ function isInsideMF(col: number, row: number): boolean {
   return inStem || inTopBar || inMidBar;
 }
 
+const CELL_SIZE = 10;
+const SVG_W = GRID_COLS * CELL_SIZE;
+const SVG_H = GRID_ROWS * CELL_SIZE;
+
+function buildMFCellsPath(): string {
+  const parts: string[] = [];
+  for (let row = 0; row < GRID_ROWS; row++) {
+    let col = 0;
+    while (col < GRID_COLS) {
+      if (!isInsideMF(col, row)) {
+        col += 1;
+        continue;
+      }
+      const startCol = col;
+      while (col < GRID_COLS && isInsideMF(col, row)) {
+        col += 1;
+      }
+      const x = startCol * CELL_SIZE;
+      const y = row * CELL_SIZE;
+      const w = (col - startCol) * CELL_SIZE;
+      parts.push(`M${x} ${y}h${w}v${CELL_SIZE}h-${w}Z`);
+    }
+  }
+  return parts.join("");
+}
+
+const MF_CELLS_PATH = buildMFCellsPath();
+
 export function MonogramHalftone({
   variant = "cover",
   widthC = CLOSED_BOOK_C.monogramWidth,
@@ -49,31 +77,14 @@ export function MonogramHalftone({
 }: MonogramHalftoneProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const gradId = `mf-dots-grad-${uid}`;
+  const patId = `mf-dots-pat-${uid}`;
+  const maskId = `mf-dots-mask-${uid}`;
 
-  const cell = 10;
-  const svgW = GRID_COLS * cell;
-  const svgH = GRID_ROWS * cell;
-
-  const dots: Array<{ cx: number; cy: number; r: number; op: number }> = [];
-  for (let row = 0; row < GRID_ROWS; row++) {
-    for (let col = 0; col < GRID_COLS; col++) {
-      if (!isInsideMF(col, row)) continue;
-      // Diagonal falloff from top-left (brightest, largest dots) to bottom-right (dimmest)
-      const diag = (col / (GRID_COLS - 1) + row / (GRID_ROWS - 1)) / 2;
-      const radius = variant === "debossed" ? 3.55 - diag * 0.9 : 3.9 - diag * 1.15;
-      const opacity = variant === "debossed" ? 0.48 - diag * 0.22 : 0.95 - diag * 0.48;
-      dots.push({
-        cx: col * cell + cell / 2,
-        cy: row * cell + cell / 2,
-        r: Math.max(2.1, radius),
-        op: Math.max(0.22, opacity),
-      });
-    }
-  }
+  const dotRadius = variant === "debossed" ? 3.15 : 3.45;
 
   return (
     <svg
-      viewBox={`0 0 ${svgW} ${svgH}`}
+      viewBox={`0 0 ${SVG_W} ${SVG_H}`}
       aria-hidden="true"
       className={className}
       style={{
@@ -86,28 +97,47 @@ export function MonogramHalftone({
           <stop
             offset="0%"
             stopColor={variant === "debossed" ? "#DCE2F2" : "#F4F1E8"}
+            stopOpacity={variant === "debossed" ? 0.48 : 0.95}
           />
           <stop
             offset="55%"
             stopColor={variant === "debossed" ? "#A6B2D4" : "#B8C3DE"}
+            stopOpacity={variant === "debossed" ? 0.36 : 0.69}
           />
           <stop
             offset="100%"
             stopColor={variant === "debossed" ? "#68769E" : "#7E8CB8"}
+            stopOpacity={variant === "debossed" ? 0.26 : 0.47}
           />
         </linearGradient>
+
+        <pattern
+          id={patId}
+          width={CELL_SIZE}
+          height={CELL_SIZE}
+          patternUnits="userSpaceOnUse"
+        >
+          <circle
+            cx={CELL_SIZE / 2}
+            cy={CELL_SIZE / 2}
+            r={dotRadius}
+            fill="#FFFFFF"
+          />
+        </pattern>
+
+        <mask id={maskId}>
+          <path d={MF_CELLS_PATH} fill={`url(#${patId})`} />
+        </mask>
       </defs>
 
-      {dots.map((d, i) => (
-        <circle
-          key={i}
-          cx={d.cx}
-          cy={d.cy}
-          r={d.r}
-          fill={`url(#${gradId})`}
-          fillOpacity={d.op}
-        />
-      ))}
+      <rect
+        x={0}
+        y={0}
+        width={SVG_W}
+        height={SVG_H}
+        fill={`url(#${gradId})`}
+        mask={`url(#${maskId})`}
+      />
     </svg>
   );
 }

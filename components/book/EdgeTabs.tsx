@@ -44,6 +44,12 @@ const TAB_TINTS: Record<SpreadId, TabTint> = {
     border: "border-[#94B4D4]",
     notch: "bg-[#275CB5]",
   },
+  consumption: {
+    bg: "bg-[#E6ECF2] text-[#14110F]",
+    activeBg: "bg-[#D1DEEB] text-[#14110F]",
+    border: "border-[#9BB0C7]",
+    notch: "bg-[#18294A]",
+  },
   roadmap: {
     bg: "bg-[#FAF0CD] text-[#14110F]",
     activeBg: "bg-[#F6E299] text-[#14110F]",
@@ -55,6 +61,12 @@ const TAB_TINTS: Record<SpreadId, TabTint> = {
     activeBg: "bg-[#FFD2B3] text-[#14110F]",
     border: "border-[#EAA06B]",
     notch: "bg-[#14110F]",
+  },
+  thankyou: {
+    bg: "bg-[#E4ECFA] text-[#14110F]",
+    activeBg: "bg-[#CDDCF5] text-[#14110F]",
+    border: "border-[#96B0DE]",
+    notch: "bg-[#154194]",
   },
 };
 
@@ -69,8 +81,10 @@ const RIGHT_EDGE_ORDER: readonly SpreadId[] = [
   "youtube",
   "instagram",
   "linkedin",
+  "consumption",
   "roadmap",
   "hello",
+  "thankyou",
 ];
 
 function getTint(id: SpreadId): TabTint {

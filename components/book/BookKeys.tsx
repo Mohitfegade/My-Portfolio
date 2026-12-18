@@ -15,8 +15,12 @@ const STORY_HASHES = new Set<string>([
   "#story-youtube",
   "#story-instagram",
   "#story-linkedin",
+  "#consumption",
+  "#my-consumption",
   "#roadmap",
   "#hello",
+  "#thank-you",
+  "#thankyou",
 ]);
 
 const SOCIAL_SPREAD_ORDER: readonly SpreadId[] = [
@@ -54,12 +58,21 @@ function resolveSpreadIdForHash(
     return availableIds.has("linkedin") ? "linkedin" : null;
   }
 
+  if (hash === "#consumption" || hash === "#my-consumption") {
+    return availableIds.has("consumption") ? "consumption" : null;
+  }
+
   if (hash === "#roadmap") {
     return availableIds.has("roadmap") ? "roadmap" : null;
   }
 
   if (hash === "#hello") {
-    return availableIds.has("hello") ? "hello" : null;
+    if (availableIds.has("hello")) return "hello";
+    return availableIds.has("thankyou") ? "thankyou" : null;
+  }
+
+  if (hash === "#thank-you" || hash === "#thankyou") {
+    return availableIds.has("thankyou") ? "thankyou" : null;
   }
 
   return null;

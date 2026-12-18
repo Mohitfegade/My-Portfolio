@@ -6,6 +6,7 @@ import journeyChapters from "@/data/journey";
 import { useJourneyMode } from "@/hooks/useJourneyMode";
 import { JourneyContext, useJourneyProgress } from "@/hooks/useJourneyProgress";
 import {
+  getJourneyScrollSvh,
   getVisibleJourneyChapters,
   shouldRenderJourneySection,
 } from "@/lib/journeyConfig";
@@ -23,6 +24,7 @@ export function JourneySection({
   chapters = journeyChapters,
 }: JourneySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const trackContainerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = Boolean(useReducedMotion());
   const mode = useJourneyMode();
@@ -36,7 +38,7 @@ export function JourneySection({
 
   const isScrollMode = shouldRender && mode === "scroll" && !reducedMotion;
   const journeyContextValue = useJourneyProgress(
-    sectionRef,
+    trackContainerRef,
     stageRef,
     visibleChapters,
     isScrollMode,
@@ -47,12 +49,26 @@ export function JourneySection({
   }
 
   const count = visibleChapters.length;
+  const scrollSvh = getJourneyScrollSvh(count);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (!isScrollMode) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      journeyContextValue.scrollToChapter(journeyContextValue.activeIndex + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      journeyContextValue.scrollToChapter(journeyContextValue.activeIndex - 1);
+    }
+  };
 
   return (
     <section
       ref={sectionRef}
       id="journey"
+      data-journey-scroll={isScrollMode ? "true" : "false"}
       aria-labelledby="journey-heading"
+      onKeyDown={handleKeyDown}
       className={`relative w-full bg-[var(--bg)] text-[var(--ink)] ${
         isScrollMode ? "scroll-mt-0" : "scroll-mt-24 pt-2 pb-0"
       }`.trim()}
@@ -63,8 +79,9 @@ export function JourneySection({
 
       {isScrollMode ? (
         <div
+          ref={trackContainerRef}
           className="relative w-full"
-          style={{ height: `${Math.max(2, count) * 100}svh` }}
+          style={{ height: `${scrollSvh}svh` }}
         >
           <JourneyContext.Provider value={journeyContextValue}>
             <JourneyStage

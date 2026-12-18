@@ -16,9 +16,12 @@ let unlocked = false;
 let enabled = true;
 let initializedPref = false;
 let audioCtx: AudioContext | null = null;
+let rawAudioBytes: ArrayBuffer | null = null;
 let decodedBuffer: AudioBuffer | null = null;
-let loadingPromise: Promise<void> | null = null;
+let fetchPromise: Promise<ArrayBuffer | null> | null = null;
+let decodePromise: Promise<AudioBuffer | null> | null = null;
 let fileMissing = false;
+let warmupListenersAttached = false;
 
 const activeGainNodes = new Set<GainNode>();
 const fallbackPool: HTMLAudioElement[] = [];
@@ -92,37 +95,151 @@ function ensureAudioContext(): AudioContext | null {
   return audioCtx;
 }
 
-/**
- * Unlocks & preloads /sounds/PageTurnSound.mp3 ONLY on the first explicit user gesture.
- */
-export function preloadPageSoundOnGesture(): void {
-  if (typeof window === "undefined" || fileMissing) return;
-  unlocked = true;
-  const ctx = ensureAudioContext();
-  if (loadingPromise || decodedBuffer) return;
+function warmAudioOutputGraph(ctx: AudioContext): void {
+  try {
+    const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+    const src = ctx.createBufferSource();
+    src.buffer = silent;
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    src.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(0);
+  } catch {
+    // Ignore warm-up errors on restricted contexts
+  }
+}
 
-  loadingPromise = (async () => {
+function fetchSoundBytes(): Promise<ArrayBuffer | null> {
+  if (typeof window === "undefined" || fileMissing) {
+    return Promise.resolve(null);
+  }
+  if (rawAudioBytes) {
+    return Promise.resolve(rawAudioBytes);
+  }
+  if (fetchPromise) {
+    return fetchPromise;
+  }
+
+  fetchPromise = (async () => {
     try {
       const res = await fetch(SOUND_SRC);
       if (!res.ok) {
         fileMissing = true;
-        return;
+        return null;
       }
       const arr = await res.arrayBuffer();
-      if (ctx) {
-        decodedBuffer = await ctx.decodeAudioData(arr.slice(0));
-      } else {
-        for (let i = 0; i < POOL_SIZE; i++) {
+      rawAudioBytes = arr;
+      return arr;
+    } catch {
+      fileMissing = true;
+      return null;
+    }
+  })();
+
+  return fetchPromise;
+}
+
+function ensureDecodedBuffer(ctx: AudioContext | null): Promise<AudioBuffer | null> {
+  if (fileMissing) return Promise.resolve(null);
+  if (decodedBuffer) return Promise.resolve(decodedBuffer);
+  if (decodePromise) return decodePromise;
+
+  if (!ctx) {
+    void fetchSoundBytes().then((arr) => {
+      if (!arr || fileMissing || fallbackPool.length > 0) return;
+      for (let i = 0; i < POOL_SIZE; i++) {
+        try {
           const el = new Audio(SOUND_SRC);
           el.preload = "auto";
           el.volume = 0.6;
           fallbackPool.push(el);
+        } catch {
+          break;
         }
       }
+    });
+    return Promise.resolve(null);
+  }
+
+  decodePromise = (async () => {
+    try {
+      const arr = await fetchSoundBytes();
+      if (!arr) return null;
+      const decoded = await ctx.decodeAudioData(arr.slice(0));
+      decodedBuffer = decoded;
+      return decoded;
     } catch {
-      fileMissing = true;
+      decodePromise = null;
+      return null;
     }
   })();
+
+  return decodePromise;
+}
+
+function removeWarmupListeners(): void {
+  if (!warmupListenersAttached || typeof window === "undefined") return;
+  warmupListenersAttached = false;
+  window.removeEventListener("pointerdown", handleFirstGestureWarmup, true);
+  window.removeEventListener("keydown", handleFirstGestureWarmup, true);
+  window.removeEventListener("focus", handleFirstFocusWarmup, true);
+}
+
+function handleFirstGestureWarmup(): void {
+  preloadPageSoundOnGesture();
+}
+
+function handleFirstFocusWarmup(): void {
+  if (typeof window === "undefined" || fileMissing) return;
+  void fetchSoundBytes();
+  const nav = typeof navigator !== "undefined"
+    ? (navigator as Navigator & { userActivation?: { hasBeenActive?: boolean } })
+    : undefined;
+  if (nav?.userActivation?.hasBeenActive || unlocked) {
+    const ctx = ensureAudioContext();
+    if (ctx) {
+      void ensureDecodedBuffer(ctx);
+    }
+  }
+}
+
+function attachWarmupListeners(): void {
+  if (warmupListenersAttached || typeof window === "undefined") return;
+  warmupListenersAttached = true;
+  window.addEventListener("pointerdown", handleFirstGestureWarmup, {
+    capture: true,
+    passive: true,
+  });
+  window.addEventListener("keydown", handleFirstGestureWarmup, {
+    capture: true,
+    passive: true,
+  });
+  window.addEventListener("focus", handleFirstFocusWarmup, {
+    capture: true,
+    passive: true,
+  });
+}
+
+if (typeof window !== "undefined") {
+  attachWarmupListeners();
+}
+
+/**
+ * Unlocks, warms, & decodes /sounds/PageTurnSound.mp3 on the first explicit interaction
+ * (`pointerdown` / `keydown` / active `focus`) so the very first click plays without an audio hitch.
+ */
+export function preloadPageSoundOnGesture(): void {
+  if (typeof window === "undefined" || fileMissing) return;
+  const wasUnlocked = unlocked;
+  unlocked = true;
+  removeWarmupListeners();
+
+  const ctx = ensureAudioContext();
+  if (ctx && !wasUnlocked) {
+    warmAudioOutputGraph(ctx);
+  }
+  void ensureDecodedBuffer(ctx);
 }
 
 export function silenceAllPageSounds(): void {
@@ -194,18 +311,21 @@ export function playPageTurnSound({
   const playbackRate = baseRate * jitter;
 
   const ctx = ensureAudioContext();
-  if (ctx && decodedBuffer) {
+  const playFromBuffer = (
+    targetCtx: AudioContext,
+    buf: AudioBuffer,
+  ): { cancel: () => void } => {
     try {
-      const src = ctx.createBufferSource();
-      src.buffer = decodedBuffer;
+      const src = targetCtx.createBufferSource();
+      src.buffer = buf;
       src.playbackRate.value = playbackRate;
 
-      const gain = ctx.createGain();
+      const gain = targetCtx.createGain();
       gain.gain.value = 0.6;
       activeGainNodes.add(gain);
 
       src.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(targetCtx.destination);
       src.onended = () => {
         activeGainNodes.delete(gain);
       };
@@ -214,7 +334,7 @@ export function playPageTurnSound({
       return {
         cancel: () => {
           try {
-            const now = ctx.currentTime;
+            const now = targetCtx.currentTime;
             gain.gain.cancelScheduledValues(now);
             gain.gain.setValueAtTime(gain.gain.value, now);
             gain.gain.linearRampToValueAtTime(0, now + 0.12);
@@ -227,6 +347,25 @@ export function playPageTurnSound({
     } catch {
       return noop;
     }
+  };
+
+  if (ctx && decodedBuffer) {
+    return playFromBuffer(ctx, decodedBuffer);
+  }
+
+  if (ctx) {
+    let cancelled = false;
+    let activeHandle: { cancel: () => void } | null = null;
+    void ensureDecodedBuffer(ctx).then((buf) => {
+      if (cancelled || !buf || document.hidden || !readStoredEnabled()) return;
+      activeHandle = playFromBuffer(ctx, buf);
+    });
+    return {
+      cancel: () => {
+        cancelled = true;
+        activeHandle?.cancel();
+      },
+    };
   }
 
   // Fallback HTMLAudio pool of 3 elements

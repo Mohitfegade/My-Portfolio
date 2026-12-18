@@ -94,7 +94,7 @@ export function StampButton({
       onClick={handleClick}
       aria-pressed={mine}
       aria-label={`Stamp this ${labelTitle}. ${count} stamps`}
-      className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium tracking-tight transition-colors select-none ${
+      className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium tracking-tight transition-colors select-none ${
         mine
           ? "border-[#C23B22]/55 bg-[#C23B22]/10 text-[#9B2613] hover:bg-[#C23B22]/15"
           : "border-[#14110F]/20 bg-[#FAF7F2]/85 text-[#14110F]/80 hover:border-[#C23B22]/45 hover:text-[#9B2613]"

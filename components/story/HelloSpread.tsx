@@ -115,7 +115,7 @@ export function buildHelloSpread(
               className="font-mono font-semibold uppercase text-[#14110F]/60"
               style={{ fontSize: c(0.145), letterSpacing: "0.18em" }}
             >
-              No 06 · CONNECTIONS
+              No 05 · CONNECTIONS
             </p>
             <h2
               className="font-serif italic text-[#14110F]"

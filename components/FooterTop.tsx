@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
+import ContactModal from "@/components/ContactModal";
 import { siteData, socials, type SocialLink } from "@/data/site";
 import {
   FOOTER_TOAST_DURATION_MS,
@@ -38,7 +39,9 @@ function copyTextFallback(text: string): boolean {
 export function FooterTop() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [copied, setCopied] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     return () => {
@@ -137,11 +140,17 @@ export function FooterTop() {
           </a>
 
           <div className="flex items-center gap-3">
-            <a
-              href={emailHref}
-              onClick={() => play("velvetindex", { volume: 0.5 })}
-              aria-label="Email Mohit"
-              className="group/btn inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FF6A13] text-[#14110F] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6A13]"
+            <button
+              ref={triggerBtnRef}
+              type="button"
+              onClick={() => {
+                play("velvetindex", { volume: 0.5 });
+                setModalOpen(true);
+              }}
+              aria-label="Open contact email form"
+              aria-haspopup="dialog"
+              aria-expanded={modalOpen}
+              className="group/btn inline-flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#FF6A13] text-[#14110F] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6A13]"
             >
               <ArrowUpRight
                 aria-hidden="true"
@@ -149,7 +158,7 @@ export function FooterTop() {
                   prefersReducedMotion ? "" : "group-hover/btn:rotate-45"
                 }`}
               />
-            </a>
+            </button>
 
             <div className="relative inline-flex items-center">
               <button
@@ -210,6 +219,15 @@ export function FooterTop() {
           Based in {siteData.location}
         </span>
       </div>
+
+      {!emailIsTodo ? (
+        <ContactModal
+          open={modalOpen}
+          toEmail={displayEmail}
+          onClose={() => setModalOpen(false)}
+          returnFocusRef={triggerBtnRef}
+        />
+      ) : null}
     </div>
   );
 }

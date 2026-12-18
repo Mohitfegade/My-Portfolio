@@ -59,9 +59,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${anton.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${caveat.variable} ${dotGothic.variable}`}
     >
-      <body className="bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
+      <body
+        suppressHydrationWarning
+        className="bg-[var(--bg)] text-[var(--ink)] font-sans antialiased"
+      >
         {children}
         <Analytics />
         <SpeedInsights />

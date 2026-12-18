@@ -3,9 +3,16 @@ export interface LeetcodeRowProps {
   color: string;
   solved: number;
   total: number;
+  categorySlug?: string;
 }
 
-export function LeetcodeRow({ label, color, solved, total }: LeetcodeRowProps) {
+export function LeetcodeRow({
+  label,
+  color,
+  solved,
+  total,
+  categorySlug,
+}: LeetcodeRowProps) {
   const safeSolved = Number.isFinite(solved) ? Math.max(0, solved) : 0;
   const safeTotal = Number.isFinite(total) ? Math.max(0, total) : 0;
   const pct =
@@ -14,7 +21,10 @@ export function LeetcodeRow({ label, color, solved, total }: LeetcodeRowProps) {
       : 0;
 
   return (
-    <div className="flex h-[56px] flex-col justify-center gap-1.5 px-1">
+    <div
+      data-cat-hover={categorySlug}
+      className="flex h-[42px] flex-col justify-center gap-1 rounded-lg px-1.5 transition-colors hover:bg-[#14110F]/[0.04]"
+    >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span

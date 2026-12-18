@@ -23,6 +23,15 @@ interface RawThumbnails {
 
 interface RawChannelItem {
   id?: string;
+  snippet?: {
+    title?: string;
+  };
+  statistics?: {
+    viewCount?: string;
+    subscriberCount?: string;
+    hiddenSubscriberCount?: boolean;
+    videoCount?: string;
+  };
   contentDetails?: {
     relatedPlaylists?: {
       uploads?: string;
@@ -87,12 +96,12 @@ function pickThumbnailUrl(
   videoId: string,
 ): string {
   return (
-    thumbnails?.maxres?.url ??
-    thumbnails?.medium?.url ??
     thumbnails?.high?.url ??
+    thumbnails?.medium?.url ??
+    thumbnails?.maxres?.url ??
     thumbnails?.standard?.url ??
     thumbnails?.default?.url ??
-    `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
+    `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
   );
 }
 
@@ -183,15 +192,24 @@ function summarizeUploadDays(dates: readonly (string | undefined)[]): UploadDayP
     .map(([date, count]) => ({ date, count }));
 }
 
+export interface StoryYoutubeChannelStats {
+  title: string | null;
+  subscribers: number | null;
+  views: number | null;
+  videos: number | null;
+  uploadsIn12Months: number;
+}
+
 export interface StoryYoutubeData {
   items: StoryItem[];
   uploadDays: UploadDayPoint[];
+  channel: StoryYoutubeChannelStats;
 }
 
 /**
- * Fetches pinned + latest YouTube uploads plus real upload day counts
+ * Fetches pinned + latest YouTube uploads plus real upload day counts and channel metrics
  * for the Passport Book YouTube spread and heat-strip side card.
- * Never invents counts and falls back to manualItems on error or missing key.
+ * Never invents counts and falls back cleanly on error or missing key.
  */
 export async function getStoryYoutubeData(
   channelId: string = storyData.youtube.channelId,
@@ -200,11 +218,23 @@ export async function getStoryYoutubeData(
 ): Promise<StoryYoutubeData> {
   const fallbackItems = [...manualItems];
   const fallbackDays = summarizeUploadDays(fallbackItems.map((i) => i.dateISO));
+  const fallbackChannel: StoryYoutubeChannelStats = {
+    title: null,
+    subscribers: null,
+    views: null,
+    videos: fallbackItems.length > 0 ? fallbackItems.length : null,
+    uploadsIn12Months: fallbackDays.reduce((sum, d) => sum + d.count, 0),
+  };
+
   const apiKey = resolveApiKey();
   const trimmedChannelId = typeof channelId === "string" ? channelId.trim() : "";
 
   if (!apiKey || !trimmedChannelId || isTodo(trimmedChannelId)) {
-    return { items: fallbackItems, uploadDays: fallbackDays };
+    return {
+      items: fallbackItems,
+      uploadDays: fallbackDays,
+      channel: fallbackChannel,
+    };
   }
 
   const normalizedPinned = Array.from(
@@ -218,7 +248,7 @@ export async function getStoryYoutubeData(
 
   try {
     const channelParams = new URLSearchParams({
-      part: "contentDetails",
+      part: "snippet,statistics,contentDetails",
       id: trimmedChannelId,
       key: apiKey,
     });
@@ -226,11 +256,28 @@ export async function getStoryYoutubeData(
       "channels",
       channelParams,
     );
+    const channelItem = channelPayload?.items?.[0];
     const uploadsPlaylistId =
-      channelPayload?.items?.[0]?.contentDetails?.relatedPlaylists?.uploads?.trim();
+      channelItem?.contentDetails?.relatedPlaylists?.uploads?.trim();
+
+    const channelStatsBase: StoryYoutubeChannelStats = {
+      title: channelItem?.snippet?.title?.trim() || null,
+      subscribers: channelItem?.statistics?.hiddenSubscriberCount
+        ? null
+        : (parseViewCount(channelItem?.statistics?.subscriberCount) ?? null),
+      views: parseViewCount(channelItem?.statistics?.viewCount) ?? null,
+      videos:
+        parseViewCount(channelItem?.statistics?.videoCount) ??
+        fallbackChannel.videos,
+      uploadsIn12Months: fallbackChannel.uploadsIn12Months,
+    };
 
     if (!uploadsPlaylistId) {
-      return { items: fallbackItems, uploadDays: fallbackDays };
+      return {
+        items: fallbackItems,
+        uploadDays: fallbackDays,
+        channel: channelStatsBase,
+      };
     }
 
     const playlistParams = new URLSearchParams({
@@ -244,17 +291,29 @@ export async function getStoryYoutubeData(
     }>("playlistItems", playlistParams);
 
     if (!playlistPayload || !Array.isArray(playlistPayload.items)) {
-      return { items: fallbackItems, uploadDays: fallbackDays };
+      return {
+        items: fallbackItems,
+        uploadDays: fallbackDays,
+        channel: channelStatsBase,
+      };
     }
 
     const allUploadDates: Array<string | undefined> = [];
     const playlistById = new Map<string, RawPlaylistItem>();
     const uploadIds: string[] = [];
+    const yearAgoMs = Date.now() - 365 * 86_400_000;
+    let uploads12m = 0;
 
     for (const item of playlistPayload.items) {
       const published =
         item.contentDetails?.videoPublishedAt ?? item.snippet?.publishedAt;
-      if (published) allUploadDates.push(published);
+      if (published) {
+        allUploadDates.push(published);
+        const pubMs = Date.parse(published);
+        if (Number.isFinite(pubMs) && pubMs >= yearAgoMs) {
+          uploads12m += 1;
+        }
+      }
 
       const videoId = (
         item.contentDetails?.videoId ||
@@ -269,12 +328,16 @@ export async function getStoryYoutubeData(
     }
 
     const uploadDays = summarizeUploadDays(allUploadDates);
+    const channelStats: StoryYoutubeChannelStats = {
+      ...channelStatsBase,
+      uploadsIn12Months: uploads12m > 0 ? uploads12m : uploadDays.reduce((s, d) => s + d.count, 0),
+    };
 
     const combinedIds = Array.from(
       new Set([...normalizedPinned, ...uploadIds]),
     );
     if (combinedIds.length === 0) {
-      return { items: fallbackItems, uploadDays };
+      return { items: fallbackItems, uploadDays, channel: channelStats };
     }
 
     const videosParams = new URLSearchParams({
@@ -288,7 +351,7 @@ export async function getStoryYoutubeData(
     );
 
     if (!videosPayload || !Array.isArray(videosPayload.items)) {
-      return { items: fallbackItems, uploadDays };
+      return { items: fallbackItems, uploadDays, channel: channelStats };
     }
 
     const videoById = new Map<string, RawVideoItem>();
@@ -328,9 +391,14 @@ export async function getStoryYoutubeData(
     return {
       items: merged.length > 0 ? merged : fallbackItems,
       uploadDays,
+      channel: channelStats,
     };
   } catch {
-    return { items: fallbackItems, uploadDays: fallbackDays };
+    return {
+      items: fallbackItems,
+      uploadDays: fallbackDays,
+      channel: fallbackChannel,
+    };
   }
 }
 

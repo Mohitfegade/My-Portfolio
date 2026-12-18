@@ -5,8 +5,10 @@ export type SpreadId =
   | "youtube"
   | "instagram"
   | "linkedin"
+  | "consumption"
   | "roadmap"
-  | "hello";
+  | "hello"
+  | "thankyou";
 
 export type PageTheme =
   | "paper"

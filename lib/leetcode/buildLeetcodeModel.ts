@@ -1,8 +1,12 @@
 import { createElement } from "react";
-import type { PanelModel, StatCell } from "@/lib/activity/types";
+import type { PanelModel, RingSegment, StatCell } from "@/lib/activity/types";
 import { buildRing } from "@/lib/activity/ring";
 import type { LeetcodeData } from "@/lib/leetcode/types";
-import { LeetcodeBadges, LeetcodeRow } from "@/components/leetcode";
+import {
+  LeetcodeBadges,
+  LeetcodeRow,
+  LeetcodeTopics,
+} from "@/components/leetcode";
 import { WeekdayBars } from "@/components/WeekdayBars";
 
 const MONTH_SHORT = [
@@ -166,6 +170,78 @@ export function buildLeetcodeModel(data: LeetcodeData): PanelModel {
     },
   );
 
+  const subCounts = data.submissionsByDifficulty;
+  const useSubmissionTotals = Boolean(
+    subCounts && subCounts.easy + subCounts.medium + subCounts.hard > 0,
+  );
+  const rawSegmentValues = DIFFICULTIES.map((diff) => ({
+    ...diff,
+    value: useSubmissionTotals
+      ? subCounts?.[diff.key] ?? 0
+      : data.solved[diff.key],
+    solvedCount: data.solved[diff.key],
+  }));
+  const segmentTotal = rawSegmentValues.reduce((sum, s) => sum + s.value, 0);
+
+  const difficultySegments: RingSegment[] =
+    segmentTotal > 0
+      ? rawSegmentValues
+          .filter((item) => item.value > 0)
+          .map((item) => {
+            const pct = Math.round((item.value / segmentTotal) * 1000) / 10;
+            return {
+              id: `leetcode-seg-${item.key}`,
+              label: item.label,
+              color: item.color,
+              value: item.value,
+              percentText: `${pct}%`,
+              subLabel: useSubmissionTotals
+                ? `${item.value.toLocaleString("en-US")} submissions · ${item.solvedCount.toLocaleString("en-US")} solved`
+                : `${item.solvedCount.toLocaleString("en-US")} solved`,
+              categorySlug: item.key,
+            };
+          })
+      : [];
+
+  const ring = buildRing(data.days, () => "#FF6A13", true, {
+    centerValue: data.activeDays,
+    centerLabel: "days of work",
+    unitLabel: "submissions",
+    referenceIso: data.fetchedAt,
+  });
+
+  if (difficultySegments.length > 0) {
+    ring.segments = difficultySegments;
+  }
+
+  const difficultyHoverCss = DIFFICULTIES.map(
+    (d) => `
+      #activity-card:has([data-cat-hover="${d.key}"]:hover) .ring-segment:not([data-category="${d.key}"]) { opacity: 0.2 !important; }
+      #activity-card:has([data-cat-hover="${d.key}"]:hover) .ring-segment[data-category="${d.key}"] { opacity: 1 !important; stroke-width: 9.5; }
+    `,
+  ).join("\n");
+
+  const rows: PanelModel["rows"] = DIFFICULTIES.map((diff) => ({
+    id: `leetcode-${diff.key}`,
+    node: createElement(LeetcodeRow, {
+      label: diff.label,
+      color: diff.color,
+      solved: data.solved[diff.key],
+      total: getDifficultyTotal(data, diff.key),
+      categorySlug: diff.key,
+    }),
+  }));
+
+  if (data.topicCounts && data.topicCounts.length > 0) {
+    rows.push({
+      id: "leetcode-topics",
+      node: createElement(LeetcodeTopics, {
+        topics: data.topicCounts,
+        maxItems: 5,
+      }),
+    });
+  }
+
   return {
     id: "leetcode",
     label: "LeetCode",
@@ -190,26 +266,14 @@ export function buildLeetcodeModel(data: LeetcodeData): PanelModel {
       data.badges.length > 0
         ? createElement(LeetcodeBadges, { badges: data.badges })
         : undefined,
-    ring: buildRing(data.days, () => "#FF6A13", true, {
-      centerValue: data.activeDays,
-      centerLabel: "days of work",
-      unitLabel: "submissions",
-      referenceIso: data.fetchedAt,
-    }),
-    rows: DIFFICULTIES.map((diff) => ({
-      id: `leetcode-${diff.key}`,
-      node: createElement(LeetcodeRow, {
-        label: diff.label,
-        color: diff.color,
-        solved: data.solved[diff.key],
-        total: getDifficultyTotal(data, diff.key),
-      }),
-    })),
+    ring,
+    rows,
     rightExtra: createElement(WeekdayBars, {
       weekdayTotals: data.weekdayTotals,
     }),
     stats,
     footnote: `From LeetCode's public profile data (unofficial source). ${formattedDate}.`,
+    hoverCss: difficultyHoverCss,
   };
 }
 

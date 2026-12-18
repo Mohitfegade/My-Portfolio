@@ -22,12 +22,18 @@ export interface LeetcodeDifficultyCounts {
   hard: number;
 }
 
+export interface LeetcodeTopicCount {
+  name: string;
+  count: number;
+}
+
 export interface LeetcodeData {
   username: string;
   profileUrl: string;
   avatarUrl: string;
   ranking: number;
   solved: LeetcodeDifficultyCounts;
+  submissionsByDifficulty?: LeetcodeDifficultyCounts;
   totals: LeetcodeDifficultyCounts;
   acceptanceRate: number;
   totalSubmissions: number;
@@ -37,6 +43,7 @@ export interface LeetcodeData {
   longestStreak: number;
   weekdayTotals: number[]; // length 7, Mon..Sun
   badges: LeetcodeBadge[];
+  topicCounts?: LeetcodeTopicCount[];
   contest?: LeetcodeContest;
   fetchedAt: string;
   isSnapshot: boolean;

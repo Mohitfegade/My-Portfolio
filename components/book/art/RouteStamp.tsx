@@ -1,11 +1,5 @@
-import { useId } from "react";
 import { isTodo, shouldRenderTodoValue } from "@/lib/todo";
-import {
-  deriveStampCode,
-  getInkTurbulenceProps,
-  makeFilterId,
-  resolveRotation,
-} from "./shared";
+import { deriveStampCode, resolveRotation } from "./shared";
 
 export interface RouteStampProps {
   id?: string;
@@ -55,7 +49,7 @@ export function RouteStamp({
   ariaLabel,
   className = "",
 }: RouteStampProps) {
-  const reactId = useId();
+  void inkTexture;
   const rawCity = (text ?? city ?? "PUNE").trim() || "PUNE";
   const cityLabel = isTodo(rawCity) ? "TODO" : rawCity.toUpperCase();
   const stationCode = isTodo(rawCity) ? "TBD" : resolveCityCode(rawCity, code);
@@ -65,8 +59,6 @@ export function RouteStamp({
     : "ENTRY";
 
   const deg = resolveRotation(id, 6, rotate);
-  const filterId = makeFilterId("route-ink", id, reactId);
-  const turb = getInkTurbulenceProps(`${id}-${cityLabel}`, "subtle");
   const cityFontSize = cityLabel.length > 9 ? 17 : 21;
 
   return (
@@ -79,28 +71,7 @@ export function RouteStamp({
       style={{ transform: `rotate(${deg}deg)` }}
       className={`select-none overflow-visible ${className}`.trim()}
     >
-      {inkTexture && (
-        <defs>
-          <filter id={filterId} x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={turb.baseFrequency}
-              numOctaves={turb.numOctaves}
-              seed={turb.seed}
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale={turb.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      )}
-
-      <g filter={inkTexture ? `url(#${filterId})` : undefined} opacity="0.92">
+      <g opacity="0.92">
         {/* Outer & inner stamp border by variant */}
         {variant === "oval" ? (
           <>

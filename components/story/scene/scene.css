@@ -5,6 +5,8 @@
   width: 100vw;
   max-width: 100%;
   height: max(100vh, 640px);
+  content-visibility: auto;
+  contain-intrinsic-size: 100vw max(100vh, 640px);
   /* Color stops sampled directly via scripts/sample-colors.mjs from reference mat */
   background: radial-gradient(
     ellipse 74% 72% at 49.3% 49%,
@@ -21,6 +23,7 @@
   width: 100%;
   height: 100%;
   container-type: size;
+  contain: layout paint;
   --c: calc(100cqh / 13.9);
 }
 
@@ -30,11 +33,19 @@
   }
 }
 
-/* ~6% overlay film grain */
+.passport-book-isolation,
+[data-book-wrapper],
+.passport-book-shell {
+  isolation: isolate;
+  contain: layout style;
+}
+
+/* Pre-baked 256x256 monochrome film grain tile (normal compositing, zero live SVG filters) */
 .desk-mat-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: overlay;
+  background-image: url("/story/textures/grain.webp");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.08;
 }
 
 /* Foliage shadow drift (<= 6px over 30s, GPU transform only) */
@@ -49,6 +60,20 @@
 
 .leaf-shadows-drift {
   animation: leaf-shadows-drift 30s ease-in-out infinite alternate;
+}
+
+/* Pause all CSS animations inside the stage while off-screen or turning a leaf */
+[data-out-of-view="true"],
+[data-out-of-view="true"] *,
+[data-out-of-view="true"] *::before,
+[data-out-of-view="true"] *::after,
+[data-book-turning="true"],
+[data-book-turning="true"] *,
+[data-book-turning="true"] *::before,
+[data-book-turning="true"] *::after,
+[data-out-of-view="true"] .consumption-marquee-track,
+[data-book-turning="true"] .consumption-marquee-track {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

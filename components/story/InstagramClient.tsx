@@ -49,7 +49,7 @@ export function InstagramRightTicket({
     <StampChapterProvider itemIds={visibleReels.map((i) => i.id)}>
       <div className="relative flex h-full flex-col justify-between text-[#14110F]">
         <div
-          className="relative overflow-hidden rounded-[14px] border-[1.5px] border-[#14110F] bg-[#FFFDF8] shadow-[0_10px_22px_rgba(20,17,15,0.14)]"
+          className="relative overflow-hidden rounded-[14px] border-[1.5px] border-[#14110F] bg-[#FFFDF8] shadow-[0_2px_6px_rgba(20,17,15,0.12)]"
           style={{ transform: "rotate(-1.6deg)" }}
         >
           <div
@@ -140,7 +140,7 @@ export function InstagramRightTicket({
         {visibleReels.length > 0 ? (
           <div
             data-no-flip="true"
-            className={`absolute inset-0 z-20 flex flex-col justify-between overflow-y-auto rounded-[16px] border-[1.5px] border-[#14110F] bg-[#F4EFE4] p-3 shadow-xl transition-all duration-300 ${
+            className={`absolute inset-0 z-20 flex flex-col justify-between overflow-y-auto rounded-[16px] border-[1.5px] border-[#14110F] bg-[#F4EFE4] p-3 shadow-[0_2px_6px_rgba(20,17,15,0.16)] transition-[transform,opacity] duration-300 ${
               drawerOpen
                 ? "pointer-events-auto translate-y-0 opacity-100"
                 : "pointer-events-none translate-y-2 opacity-0"

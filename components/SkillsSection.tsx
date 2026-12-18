@@ -500,7 +500,7 @@ export function SkillsSection({
         <SkillsCanvasFrame
           canvasRef={canvasRef}
           hasDraggedOnce={hasDraggedOnce}
-          showDivider={!reducedMotion}
+          showDivider={false}
           controls={
             <SkillsControls
               activeTab={activeTab}
@@ -510,7 +510,7 @@ export function SkillsSection({
               reducedMotion={reducedMotion}
             />
           }
-          className="mt-6 md:mt-8 min-h-[clamp(520px,72svh,640px)] md:min-h-[clamp(460px,62svh,560px)]"
+          className="mt-5 md:mt-6 min-h-[clamp(520px,72svh,640px)] md:min-h-[clamp(460px,62svh,560px)]"
         >
           <div
             aria-hidden="true"

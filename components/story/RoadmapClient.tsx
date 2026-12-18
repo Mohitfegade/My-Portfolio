@@ -57,7 +57,7 @@ export function ShippedRoadmapButton({
       data-cursor="view"
       onClick={handleClick}
       aria-label={`Watch ${item.title} (${item.dateLabel})`}
-      className="group relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#2F855A]/35 bg-[#FFFDF8] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2F855A] hover:shadow-[0_6px_16px_-8px_rgba(20,17,15,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13]"
+      className="group relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#2F855A]/35 bg-[#FFFDF8] p-3 text-left transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#2F855A] hover:shadow-[0_6px_16px_-8px_rgba(20,17,15,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13]"
     >
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">

@@ -1,16 +1,22 @@
-import { ArrowUpRight } from "lucide-react";
 import {
+  LinkedinLeftBlueprint,
   LinkedinRightList,
-  LinkedinStampDial,
 } from "@/components/story/LinkedinClient";
 import type { StoryData } from "@/data/story";
-import { c } from "@/lib/story/stageUnits";
 import type { Spread } from "@/lib/story/types";
 import { isTodo } from "@/lib/todo";
 
+function extractLinkedinSlug(url: string): string {
+  const match = /linkedin\.com\/in\/([^/?#]+)/i.exec(url);
+  return match?.[1] || "mohitfegade777";
+}
+
 /**
- * Chapter 04 LinkedIn spread matching Reference 6 (cobalt blue left + cream most-stamped list).
- * Overlapping postcard sticker is rendered cleanly in OrnamentLayer.
+ * Chapter 04 LinkedIn spread matching the uploaded cream editorial blueprint:
+ * - Left page cream: `03 / LINKEDIN`, two large serif metric highlights from real data,
+ *   editorial bio note, and rounded author card with portrait & focus chips.
+ * - Right page cream: `FEATURED POSTS` + `• LINKEDIN` pill, 2 spacious interactive post cards
+ *   (with page switcher for all 4 real dispatches), and `Connect on LinkedIn` bottom card.
  */
 export function buildLinkedinSpread(data: StoryData): Spread | null {
   const { linkedin } = data.chapters;
@@ -31,6 +37,8 @@ export function buildLinkedinSpread(data: StoryData): Spread | null {
     return null;
   }
 
+  const handleSlug = extractLinkedinSlug(linkedin.profileUrl);
+
   return {
     id: "linkedin",
     hash: "#story-linkedin",
@@ -38,89 +46,28 @@ export function buildLinkedinSpread(data: StoryData): Spread | null {
     tabColor: "#275CB5",
     left: {
       id: "linkedin-left",
-      theme: "blue",
+      theme: "paper",
       node: (
-        <div
-          className="flex h-full flex-col justify-between text-[#FFFDF8]"
-          style={{ gap: c(0.18) }}
-        >
-          <div className="flex items-center justify-between border-b border-[#FFFDF8]/25 pb-[4%]">
-            <p
-              className="font-mono font-semibold uppercase text-[#FFFDF8]/85"
-              style={{ fontSize: c(0.145), letterSpacing: "0.18em" }}
-            >
-              No 04 · LINKEDIN
-            </p>
-            <span
-              className="font-mono uppercase text-[#FFFDF8]/80"
-              style={{ fontSize: c(0.145), letterSpacing: "0.12em" }}
-            >
-              {usable.length} DISPATCHES
-            </span>
-          </div>
-
-          <div>
-            <h2
-              className="font-serif text-[#FFFDF8]"
-              style={{ fontSize: c(0.7), lineHeight: 0.94 }}
-            >
-              Posts
-              <span className="block italic text-[#F4CA3A]">worth a stamp.</span>
-            </h2>
-            <p
-              className="font-sans text-[#FFFDF8]/85"
-              style={{ marginTop: c(0.12), fontSize: c(0.17), lineHeight: 1.4 }}
-            >
-              {linkedin.note}
-            </p>
-          </div>
-
-          <LinkedinStampDial items={usable} />
-
-          <div className="border-t border-[#FFFDF8]/25 pt-[5%]">
-            <a
-              href={linkedin.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF8] font-mono font-bold uppercase text-[#14110F] transition-colors hover:bg-[#F4CA3A]"
-              style={{
-                padding: `${c(0.1)} ${c(0.2)}`,
-                fontSize: c(0.145),
-                letterSpacing: "0.14em",
-              }}
-            >
-              <span>View LinkedIn</span>
-              <ArrowUpRight style={{ width: c(0.18), height: c(0.18) }} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+        <LinkedinLeftBlueprint
+          fullName={data.about.fullName}
+          handleSlug={handleSlug}
+          portraitSrc={data.about.portraitSrc}
+          portraitFallbackSrc={data.about.portraitFallbackSrc}
+          note={linkedin.note}
+          roles={data.about.roles}
+          items={usable}
+        />
       ),
     },
     right: {
       id: "linkedin-right",
       theme: "paper",
       node: (
-        <div
-          className="relative flex h-full flex-col justify-between text-[#14110F]"
-          style={{ gap: c(0.15) }}
-        >
-          <div className="border-b border-[#D8D0C4] pb-[4%]">
-            <h3
-              className="font-display uppercase text-[#14110F]"
-              style={{ fontSize: c(0.45), lineHeight: 0.95 }}
-            >
-              Most stamped
-            </h3>
-            <p
-              className="font-mono uppercase text-[#14110F]/60"
-              style={{ fontSize: c(0.135), letterSpacing: "0.14em", marginTop: c(0.04) }}
-            >
-              PITCHES · HACKATHONS · AWARDS
-            </p>
-          </div>
-
-          <LinkedinRightList items={usable} />
-        </div>
+        <LinkedinRightList
+          items={usable}
+          profileUrl={linkedin.profileUrl}
+          handleSlug={handleSlug}
+        />
       ),
     },
   };

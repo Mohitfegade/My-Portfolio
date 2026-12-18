@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { preloadPageSoundOnGesture } from "@/lib/book/pageSound";
 import { TURN, cornerTilt, progressFromPointer, type Dir } from "@/lib/book/turnMath";
 
 const INTERACTIVE_SELECTOR = [
@@ -40,6 +41,7 @@ export interface ActiveDragSession {
 
 export interface UseLeafGesturesOptions {
   bookShellRef: React.RefObject<HTMLDivElement | null>;
+  onAffordanceChange?: (hover: CornerHoverState | null, dragging: boolean) => void;
   openIndex: number;
   totalSpreads: number;
   enabled: boolean;
@@ -60,15 +62,24 @@ export interface UseLeafGesturesOptions {
   canGrabRunningTurn: () => { leafIndex: number; dir: Dir; currentP: number } | null;
 }
 
+interface PendingPointerSample {
+  clientX: number;
+  clientY: number;
+  pointerId: number;
+  target: EventTarget | null;
+}
+
 /**
- * Unified pointer capture interaction hook for the sliced 3D book (Workstream E4):
+ * Unified pointer capture interaction hook for the sliced 3D book (Workstream E4 / F7):
  * - Click-vs-drag threshold (`TURN.DRAG_START_PX = 6px`)
  * - Interactive child pass-through (`buttons, links, StampButton, cards, [data-no-flip]`)
  * - Geometric `progressFromPointer` (`acos`) + `cornerTilt` curl
- * - Outer 14% top/bottom corner hover peel cue (`TURN.PEEL_ZONE`)
+ * - Outer 14% top/bottom corner hover peel cue (`TURN.PEEL_ZONE`) via direct DOM refs (zero React re-renders)
+ * - Coalesced `pointermove` via `getCoalescedEvents()` + rAF frame coalescing
  */
 export function useLeafGestures({
   bookShellRef,
+  onAffordanceChange,
   openIndex,
   totalSpreads,
   enabled,
@@ -79,14 +90,35 @@ export function useLeafGestures({
   onClickSide,
   canGrabRunningTurn,
 }: UseLeafGesturesOptions) {
-  const [hoverCorner, setHoverCorner] = useState<CornerHoverState | null>(null);
-  const [isDraggingUI, setIsDraggingUI] = useState(false);
-
+  const hoverCornerRef = useRef<CornerHoverState | null>(null);
+  const isDraggingRef = useRef(false);
   const sessionRef = useRef<ActiveDragSession | null>(null);
+  const pendingMoveRef = useRef<PendingPointerSample | null>(null);
+  const moveRafRef = useRef<number | null>(null);
+
   const openIndexRef = useRef(openIndex);
   useEffect(() => {
     openIndexRef.current = openIndex;
   }, [openIndex]);
+
+  const syncDomAffordances = useCallback(
+    (hover: CornerHoverState | null, dragging: boolean) => {
+      hoverCornerRef.current = hover;
+      isDraggingRef.current = dragging;
+      onAffordanceChange?.(hover, dragging);
+    },
+    [onAffordanceChange],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (moveRafRef.current !== null && typeof window !== "undefined") {
+        window.cancelAnimationFrame(moveRafRef.current);
+        moveRafRef.current = null;
+      }
+      pendingMoveRef.current = null;
+    };
+  }, []);
 
   const computeSideFromClientX = useCallback(
     (clientX: number): { side: "left" | "right"; spineX: number; pageW: number; pageH: number; localY: number; rxPage: number; ryPage: number } | null => {
@@ -110,9 +142,127 @@ export function useLeafGestures({
     [bookShellRef],
   );
 
+  const processMoveSample = useCallback(
+    (sample: PendingPointerSample) => {
+      if (!enabled) return;
+      const el = bookShellRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const spineX = rect.left + rect.width / 2;
+      const pageW = rect.width / 2;
+      const localY = sample.clientY - rect.top;
+      const session = sessionRef.current;
+
+      if (!session || session.pointerId !== sample.pointerId) {
+        if (canGrabRunningTurn() || isBookInteractiveTarget(sample.target)) {
+          if (hoverCornerRef.current) syncDomAffordances(null, false);
+          return;
+        }
+        const curOpen = openIndexRef.current;
+        const side: "left" | "right" = sample.clientX >= spineX ? "right" : "left";
+        const canTurn =
+          (side === "right" && curOpen <= totalSpreads) ||
+          (side === "left" && curOpen > 0);
+        if (!canTurn) {
+          if (hoverCornerRef.current) syncDomAffordances(null, false);
+          return;
+        }
+
+        const rxFromOuter =
+          side === "right"
+            ? (rect.right - sample.clientX) / pageW
+            : (sample.clientX - rect.left) / pageW;
+        const ryNorm = localY / rect.height;
+
+        const inX = rxFromOuter >= 0 && rxFromOuter <= TURN.PEEL_ZONE;
+        const inTop = ryNorm >= 0 && ryNorm <= TURN.PEEL_ZONE;
+        const inBot = ryNorm >= 1 - TURN.PEEL_ZONE && ryNorm <= 1;
+
+        if (inX && (inTop || inBot)) {
+          const edge = inTop ? "top" : "bottom";
+          const curHover = hoverCornerRef.current;
+          if (!curHover || curHover.side !== side || curHover.edge !== edge) {
+            syncDomAffordances({ side, edge }, false);
+          }
+        } else if (hoverCornerRef.current) {
+          syncDomAffordances(null, false);
+        }
+        return;
+      }
+
+      const dx = sample.clientX - session.startX;
+      const dy = sample.clientY - session.startY;
+      const dist = Math.hypot(dx, dy);
+
+      if (!session.dragging) {
+        if (dist < TURN.DRAG_START_PX) return;
+        session.dragging = true;
+        syncDomAffordances(null, true);
+
+        const initialP = progressFromPointer(
+          sample.clientX,
+          spineX,
+          pageW,
+          session.dir,
+        );
+        session.lastP = initialP;
+        session.lastT = performance.now();
+        const tilt = cornerTilt(localY, rect.height);
+        void onBeginDrag(session.leafIndex, session.dir, initialP, {
+          ...tilt,
+          sagSign: localY < rect.height / 2 ? 1 : -1,
+        });
+        return;
+      }
+
+      const nextP = progressFromPointer(
+        sample.clientX,
+        spineX,
+        pageW,
+        session.dir,
+      );
+      const now = performance.now();
+      const dtSec = Math.max(0.008, (now - session.lastT) / 1000);
+      const instV = (nextP - session.lastP) / dtSec;
+      session.velocityP = session.velocityP * 0.55 + instV * 0.45;
+      session.lastP = nextP;
+      session.lastT = now;
+
+      const tilt = cornerTilt(localY, rect.height);
+      onDragProgress(nextP, session.velocityP, {
+        ...tilt,
+        sagSign: localY < rect.height / 2 ? 1 : -1,
+      });
+    },
+    [
+      bookShellRef,
+      canGrabRunningTurn,
+      enabled,
+      onBeginDrag,
+      onDragProgress,
+      syncDomAffordances,
+      totalSpreads,
+    ],
+  );
+
+  const flushPendingMove = useCallback(() => {
+    if (moveRafRef.current !== null && typeof window !== "undefined") {
+      window.cancelAnimationFrame(moveRafRef.current);
+      moveRafRef.current = null;
+    }
+    const pending = pendingMoveRef.current;
+    pendingMoveRef.current = null;
+    if (pending) {
+      processMoveSample(pending);
+    }
+  }, [processMoveSample]);
+
   const handlePointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
       if (!enabled || event.button !== 0) return;
+      preloadPageSoundOnGesture();
       if (isBookInteractiveTarget(event.target)) return;
 
       onUserGestureStart();
@@ -166,8 +316,7 @@ export function useLeafGestures({
       }
 
       if (running) {
-        setIsDraggingUI(true);
-        setHoverCorner(null);
+        syncDomAffordances(null, true);
         const tilt = cornerTilt(event.clientY - rect.top, rect.height);
         void onBeginDrag(leafIndex, dir, initialP, {
           ...tilt,
@@ -181,6 +330,7 @@ export function useLeafGestures({
       enabled,
       onBeginDrag,
       onUserGestureStart,
+      syncDomAffordances,
       totalSpreads,
     ],
   );
@@ -188,118 +338,53 @@ export function useLeafGestures({
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
       if (!enabled) return;
-      const el = bookShellRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
 
-      const spineX = rect.left + rect.width / 2;
-      const pageW = rect.width / 2;
-      const localY = event.clientY - rect.top;
-      const session = sessionRef.current;
+      const native = event.nativeEvent;
+      const coalesced =
+        typeof native.getCoalescedEvents === "function"
+          ? native.getCoalescedEvents()
+          : null;
+      const latest =
+        coalesced && coalesced.length > 0
+          ? coalesced[coalesced.length - 1]
+          : native;
 
-      if (!session || session.pointerId !== event.pointerId) {
-        // Check hover peel zone (within PEEL_ZONE of outer top/bottom corner)
-        if (isBookInteractiveTarget(event.target)) {
-          if (hoverCorner) setHoverCorner(null);
-          return;
-        }
-        const curOpen = openIndexRef.current;
-        const side: "left" | "right" = event.clientX >= spineX ? "right" : "left";
-        const canTurn =
-          (side === "right" && curOpen <= totalSpreads) ||
-          (side === "left" && curOpen > 0);
-        if (!canTurn) {
-          if (hoverCorner) setHoverCorner(null);
-          return;
-        }
+      pendingMoveRef.current = {
+        clientX: latest.clientX,
+        clientY: latest.clientY,
+        pointerId: event.pointerId,
+        target: event.target,
+      };
 
-        const rxFromOuter =
-          side === "right"
-            ? (rect.right - event.clientX) / pageW
-            : (event.clientX - rect.left) / pageW;
-        const ryNorm = localY / rect.height;
-
-        const inX = rxFromOuter >= 0 && rxFromOuter <= TURN.PEEL_ZONE;
-        const inTop = ryNorm >= 0 && ryNorm <= TURN.PEEL_ZONE;
-        const inBot = ryNorm >= 1 - TURN.PEEL_ZONE && ryNorm <= 1;
-
-        if (inX && (inTop || inBot)) {
-          const edge = inTop ? "top" : "bottom";
-          if (
-            !hoverCorner ||
-            hoverCorner.side !== side ||
-            hoverCorner.edge !== edge
-          ) {
-            setHoverCorner({ side, edge });
+      if (moveRafRef.current === null && typeof window !== "undefined") {
+        moveRafRef.current = window.requestAnimationFrame(() => {
+          moveRafRef.current = null;
+          const nextSample = pendingMoveRef.current;
+          pendingMoveRef.current = null;
+          if (nextSample) {
+            processMoveSample(nextSample);
           }
-        } else if (hoverCorner) {
-          setHoverCorner(null);
-        }
-        return;
-      }
-
-      const dx = event.clientX - session.startX;
-      const dy = event.clientY - session.startY;
-      const dist = Math.hypot(dx, dy);
-
-      if (!session.dragging) {
-        if (dist < TURN.DRAG_START_PX) return;
-        session.dragging = true;
-        setIsDraggingUI(true);
-        setHoverCorner(null);
-
-        const initialP = progressFromPointer(
-          event.clientX,
-          spineX,
-          pageW,
-          session.dir,
-        );
-        session.lastP = initialP;
-        session.lastT = performance.now();
-        const tilt = cornerTilt(localY, rect.height);
-        void onBeginDrag(session.leafIndex, session.dir, initialP, {
-          ...tilt,
-          sagSign: localY < rect.height / 2 ? 1 : -1,
         });
-        return;
       }
-
-      const nextP = progressFromPointer(
-        event.clientX,
-        spineX,
-        pageW,
-        session.dir,
-      );
-      const now = performance.now();
-      const dtSec = Math.max(0.008, (now - session.lastT) / 1000);
-      const instV = (nextP - session.lastP) / dtSec;
-      session.velocityP = session.velocityP * 0.55 + instV * 0.45;
-      session.lastP = nextP;
-      session.lastT = now;
-
-      const tilt = cornerTilt(localY, rect.height);
-      onDragProgress(nextP, session.velocityP, {
-        ...tilt,
-        sagSign: localY < rect.height / 2 ? 1 : -1,
-      });
     },
-    [
-      bookShellRef,
-      enabled,
-      hoverCorner,
-      onBeginDrag,
-      onDragProgress,
-      totalSpreads,
-    ],
+    [enabled, processMoveSample],
   );
 
   const finishPointer = useCallback(
     (event: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
       const session = sessionRef.current;
       if (!session || session.pointerId !== event.pointerId) return;
+
+      if (!cancelled && session.dragging) {
+        flushPendingMove();
+      } else if (moveRafRef.current !== null && typeof window !== "undefined") {
+        window.cancelAnimationFrame(moveRafRef.current);
+        moveRafRef.current = null;
+        pendingMoveRef.current = null;
+      }
+
       sessionRef.current = null;
-      setIsDraggingUI(false);
+      syncDomAffordances(null, false);
 
       try {
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -321,23 +406,58 @@ export function useLeafGestures({
 
       onEndDrag(session.lastP, cancelled ? 0 : session.velocityP, session.dir);
     },
-    [computeSideFromClientX, onClickSide, onEndDrag],
+    [
+      computeSideFromClientX,
+      flushPendingMove,
+      onClickSide,
+      onEndDrag,
+      syncDomAffordances,
+    ],
   );
 
   const handlePointerLeave = useCallback(() => {
-    setHoverCorner(null);
-  }, []);
+    if (!sessionRef.current) {
+      if (moveRafRef.current !== null && typeof window !== "undefined") {
+        window.cancelAnimationFrame(moveRafRef.current);
+        moveRafRef.current = null;
+      }
+      pendingMoveRef.current = null;
+      if (hoverCornerRef.current) {
+        syncDomAffordances(null, false);
+      }
+    }
+  }, [syncDomAffordances]);
 
-  return {
-    hoverCorner,
-    isDraggingUI,
-    handlers: {
+  const handlePointerCancel = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => finishPointer(e, true),
+    [finishPointer],
+  );
+
+  const handlePointerUp = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => finishPointer(e, false),
+    [finishPointer],
+  );
+
+  const handlers = useMemo(
+    () => ({
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,
-      onPointerUp: (e: React.PointerEvent<HTMLDivElement>) => finishPointer(e, false),
-      onPointerCancel: (e: React.PointerEvent<HTMLDivElement>) =>
-        finishPointer(e, true),
+      onPointerUp: handlePointerUp,
+      onPointerCancel: handlePointerCancel,
       onPointerLeave: handlePointerLeave,
-    },
+    }),
+    [
+      handlePointerDown,
+      handlePointerMove,
+      handlePointerUp,
+      handlePointerCancel,
+      handlePointerLeave,
+    ],
+  );
+
+  return {
+    hoverCorner: null as CornerHoverState | null,
+    isDraggingUI: false,
+    handlers,
   };
 }

@@ -11,10 +11,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import {
+  isBookTurningActive,
+  subscribeBookTurnLifecycle,
+} from "@/components/book/useFlipController";
 import type { StampInfo, StampsApi } from "@/lib/story/types";
 import { recordVisitorStamp } from "@/lib/story/visitorPassport";
 
 const STAMP_DEBOUNCE_MS = 300;
+const STAMP_FETCH_DEFER_MS = 250;
 const EMPTY_IDS: readonly string[] = [];
 
 export interface StampsTransport {
@@ -86,6 +91,22 @@ const defaultTransport: StampsTransport = {
 const StampsTransportContext =
   createContext<StampsTransport>(defaultTransport);
 
+const StampsStagingDisabledContext = createContext<boolean>(false);
+
+export function StampsStagingProvider({
+  disabled = true,
+  children,
+}: {
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  return createElement(
+    StampsStagingDisabledContext.Provider,
+    { value: disabled },
+    children,
+  );
+}
+
 const noopToggle = () => {};
 
 const fallbackChapterStamps: UseStampsResult = {
@@ -115,6 +136,7 @@ export function StampsTransportProvider({
 
 export function useStamps(ids: readonly string[]): UseStampsResult {
   const transport = useContext(StampsTransportContext);
+  const stagingDisabled = useContext(StampsStagingDisabledContext);
 
   const rawKey = ids.join("\u0000");
   const normalizedIds = useMemo(() => {
@@ -130,7 +152,9 @@ export function useStamps(ids: readonly string[]): UseStampsResult {
   }, [rawKey]);
 
   const [enabled, setEnabled] = useState(false);
-  const [loading, setLoading] = useState(() => normalizedIds.length > 0);
+  const [loading, setLoading] = useState(
+    () => !stagingDisabled && normalizedIds.length > 0,
+  );
   const [stamps, setStamps] = useState<Record<string, StampInfo>>({});
 
   const mountedRef = useRef(true);
@@ -142,6 +166,8 @@ export function useStamps(ids: readonly string[]): UseStampsResult {
     new Map(),
   );
   const genRef = useRef<Record<string, number>>({});
+  const fetchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fetchGenRef = useRef<number>(0);
 
   useEffect(() => {
     enabledRef.current = enabled;
@@ -156,6 +182,10 @@ export function useStamps(ids: readonly string[]): UseStampsResult {
     const timers = timersRef.current;
     return () => {
       mountedRef.current = false;
+      if (fetchTimerRef.current !== null) {
+        clearTimeout(fetchTimerRef.current);
+        fetchTimerRef.current = null;
+      }
       for (const timer of timers.values()) {
         clearTimeout(timer);
       }
@@ -164,7 +194,12 @@ export function useStamps(ids: readonly string[]): UseStampsResult {
   }, []);
 
   useEffect(() => {
-    if (normalizedIds.length === 0) {
+    if (stagingDisabled || normalizedIds.length === 0) {
+      if (fetchTimerRef.current !== null) {
+        clearTimeout(fetchTimerRef.current);
+        fetchTimerRef.current = null;
+      }
+      fetchGenRef.current += 1;
       let cancelled = false;
       queueMicrotask(() => {
         if (cancelled || !mountedRef.current) return;
@@ -181,39 +216,96 @@ export function useStamps(ids: readonly string[]): UseStampsResult {
     }
 
     let active = true;
+    let completed = false;
+
+    const clearDeferredTimer = () => {
+      if (fetchTimerRef.current !== null) {
+        clearTimeout(fetchTimerRef.current);
+        fetchTimerRef.current = null;
+      }
+    };
+
+    const scheduleDeferredFetch = () => {
+      clearDeferredTimer();
+      if (!active || completed || isBookTurningActive()) return;
+
+      const myGen = ++fetchGenRef.current;
+      fetchTimerRef.current = setTimeout(() => {
+        fetchTimerRef.current = null;
+        if (
+          !active ||
+          !mountedRef.current ||
+          fetchGenRef.current !== myGen ||
+          isBookTurningActive()
+        ) {
+          return;
+        }
+
+        transport
+          .getStamps(normalizedIds)
+          .then((data) => {
+            if (
+              !active ||
+              !mountedRef.current ||
+              fetchGenRef.current !== myGen
+            ) {
+              return;
+            }
+            completed = true;
+            const nextEnabled = Boolean(data?.enabled);
+            const nextStamps = data?.stamps ?? {};
+            enabledRef.current = nextEnabled;
+            stampsRef.current = nextStamps;
+            baselinesRef.current = { ...nextStamps };
+            setEnabled(nextEnabled);
+            setStamps(nextStamps);
+            setLoading(false);
+          })
+          .catch(() => {
+            if (
+              !active ||
+              !mountedRef.current ||
+              fetchGenRef.current !== myGen
+            ) {
+              return;
+            }
+            completed = true;
+            enabledRef.current = false;
+            stampsRef.current = {};
+            baselinesRef.current = {};
+            setEnabled(false);
+            setStamps({});
+            setLoading(false);
+          });
+      }, STAMP_FETCH_DEFER_MS);
+    };
+
     queueMicrotask(() => {
       if (active && mountedRef.current) {
         setLoading(true);
       }
     });
 
-    transport
-      .getStamps(normalizedIds)
-      .then((data) => {
-        if (!active || !mountedRef.current) return;
-        const nextEnabled = Boolean(data?.enabled);
-        const nextStamps = data?.stamps ?? {};
-        enabledRef.current = nextEnabled;
-        stampsRef.current = nextStamps;
-        baselinesRef.current = { ...nextStamps };
-        setEnabled(nextEnabled);
-        setStamps(nextStamps);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (!active || !mountedRef.current) return;
-        enabledRef.current = false;
-        stampsRef.current = {};
-        baselinesRef.current = {};
-        setEnabled(false);
-        setStamps({});
-        setLoading(false);
-      });
+    const unsubscribe = subscribeBookTurnLifecycle((turning) => {
+      if (turning) {
+        clearDeferredTimer();
+        fetchGenRef.current += 1;
+      } else if (!completed) {
+        scheduleDeferredFetch();
+      }
+    });
+
+    if (!isBookTurningActive()) {
+      scheduleDeferredFetch();
+    }
 
     return () => {
       active = false;
+      unsubscribe();
+      clearDeferredTimer();
+      fetchGenRef.current += 1;
     };
-  }, [normalizedIds, transport]);
+  }, [normalizedIds, stagingDisabled, transport]);
 
   const commitStamp = useCallback(
     async (id: string, desiredOn: boolean, commitGen: number) => {

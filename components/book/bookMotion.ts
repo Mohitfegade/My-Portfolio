@@ -3,6 +3,7 @@ export { TURN } from "@/lib/book/turnMath";
 
 export const AUTO_OPEN_DELAY_MS = 1500;
 export const AUTO_OPEN_THRESHOLD = 0.6;
+export const BACK_COVER_RESET_DELAY_MS = 2500;
 export const REDUCED_MOTION_FADE_MS = 200;
 export const TAB_CHAIN_MAX_LEAVES = 3;
 export const TAB_CHAIN_STAGGER_MS = 120;

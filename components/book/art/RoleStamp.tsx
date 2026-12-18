@@ -1,11 +1,5 @@
-import { useId } from "react";
 import { isTodo, shouldRenderTodoValue } from "@/lib/todo";
-import {
-  deriveStampCode,
-  getInkTurbulenceProps,
-  makeFilterId,
-  resolveRotation,
-} from "./shared";
+import { deriveStampCode, resolveRotation } from "./shared";
 
 export interface RoleStampProps {
   id?: string;
@@ -63,7 +57,7 @@ export function RoleStamp({
   ariaLabel,
   className = "",
 }: RoleStampProps) {
-  const reactId = useId();
+  void inkTexture;
   const displayRole = (text ?? role ?? "BUILDER").trim() || "BUILDER";
   const isRoleTodo = isTodo(displayRole);
   const [lineOne, lineTwo] = splitRoleLines(isRoleTodo ? "TODO" : displayRole);
@@ -80,8 +74,6 @@ export function RoleStamp({
     : "PASS";
 
   const deg = resolveRotation(id, 4.5, rotate);
-  const filterId = makeFilterId("role-ink", id, reactId);
-  const turb = getInkTurbulenceProps(`${id}-${displayRole}`, "subtle");
   const titleFontSize =
     Math.max(lineOne.length, lineTwo?.length ?? 0) > 15 ? 13.5 : 16;
 
@@ -95,32 +87,7 @@ export function RoleStamp({
       style={{ transform: `rotate(${deg}deg)` }}
       className={`select-none overflow-visible ${className}`.trim()}
     >
-      {inkTexture && (
-        <defs>
-          <filter id={filterId} x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={turb.baseFrequency}
-              numOctaves={turb.numOctaves}
-              seed={turb.seed}
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale={turb.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      )}
-
-      <g
-        filter={inkTexture ? `url(#${filterId})` : undefined}
-        opacity="0.92"
-        color={color}
-      >
+      <g opacity="0.92" color={color}>
         {/* Chamfered passport visa outer & inner security frames */}
         <path
           d="M 14 6 H 234 L 242 14 V 118 L 234 126 H 14 L 6 118 V 14 Z"

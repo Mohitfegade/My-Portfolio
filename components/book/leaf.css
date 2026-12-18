@@ -1,0 +1,193 @@
+/* Turning-leaf slice strips, static corner radii, containment & clone isolation */
+
+.turning-leaf-root {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 28;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.turning-leaf-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform-origin: 0% 50%;
+  pointer-events: none;
+}
+
+.turning-leaf-sheet[data-cached="true"],
+.turning-leaf-sheet[data-cached="true"] * {
+  visibility: hidden !important;
+  contain: layout paint style;
+  pointer-events: none !important;
+}
+
+.turning-leaf-slice {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.turning-leaf-root[data-active="true"] .turning-leaf-slice {
+  will-change: transform;
+}
+
+/* Slice strip wrappers: strict containment & static border-radius (never animated per frame) */
+.turning-leaf-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.turning-leaf-face--front {
+  transform: rotateY(0deg) translateZ(0.25px);
+}
+
+.turning-leaf-face--back {
+  transform: rotateY(180deg) translateZ(0.25px);
+}
+
+.turning-leaf-slice--first .turning-leaf-face--front {
+  border-radius: 2px 0 0 2px;
+}
+
+.turning-leaf-slice--first .turning-leaf-face--back {
+  border-radius: 0 2px 2px 0;
+}
+
+.turning-leaf-slice--last .turning-leaf-face--front {
+  border-radius: 0 30px 30px 0;
+}
+
+.turning-leaf-slice--last .turning-leaf-face--back {
+  border-radius: 30px 0 0 30px;
+}
+
+.turning-leaf-slice--first.turning-leaf-slice--last .turning-leaf-face--front {
+  border-radius: 2px 30px 30px 2px;
+}
+
+.turning-leaf-slice--first.turning-leaf-slice--last .turning-leaf-face--back {
+  border-radius: 30px 2px 2px 30px;
+}
+
+.turning-leaf-shift {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+
+.turning-leaf-shade {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.turning-leaf-spec {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Single per-face shade gradient overlay for MED / LOW quality tiers */
+.turning-leaf-shade-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.turning-leaf-face-shade {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.turning-leaf-face-shade--front {
+  border-radius: 2px 30px 30px 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.96) 55%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  transform: rotateY(0deg) translateZ(42px);
+}
+
+.turning-leaf-shade-layer--rigid .turning-leaf-face-shade--front {
+  transform: rotateY(0deg) translateZ(2px);
+}
+
+.turning-leaf-face-shade--back {
+  border-radius: 30px 2px 2px 30px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.96) 45%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+  transform: rotateY(180deg) translateZ(24px);
+}
+
+.turning-leaf-shade-layer--rigid .turning-leaf-face-shade--back {
+  transform: rotateY(180deg) translateZ(2px);
+}
+
+.turning-leaf-rim {
+  position: absolute;
+  top: 2%;
+  bottom: 2%;
+  right: 0;
+  width: 8px;
+  background-color: #162040;
+  transform: rotateY(90deg) translateX(4px);
+  pointer-events: none;
+}
+
+.leaf-media-placeholder {
+  background: rgba(20, 17, 15, 0.08);
+  pointer-events: none;
+  contain: strict;
+}
+
+.leaf-clone,
+.leaf-clone * {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+.leaf-clone .passport-paper-bg::before {
+  background-image: none !important;
+}

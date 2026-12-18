@@ -37,7 +37,7 @@ export function ReelCard({ item, isPeoplesPick = false }: ReelCardProps) {
       onClick={(e) => openReel(e.currentTarget)}
       onKeyDown={handleKeyDown}
       aria-label={`View Instagram reel: ${item.title}`}
-      className="group relative flex cursor-pointer flex-col justify-between rounded-xl border border-[#D8D0C4] bg-[#FFFDF8] p-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#14110F] hover:shadow-[0_8px_20px_-10px_rgba(20,17,15,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13]"
+      className="group relative flex cursor-pointer flex-col justify-between rounded-xl border border-[#D8D0C4] bg-[#FFFDF8] p-2 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#14110F] hover:shadow-[0_2px_6px_rgba(20,17,15,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A13]"
     >
       {isPeoplesPick ? (
         <div className="pointer-events-none absolute -top-3 -right-3 z-20">
@@ -53,6 +53,7 @@ export function ReelCard({ item, isPeoplesPick = false }: ReelCardProps) {
             fill
             sizes="(min-width: 1024px) 150px, 42vw"
             loading="lazy"
+            decoding="async"
             onError={() => setImgFailed(true)}
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />

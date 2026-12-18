@@ -40,6 +40,20 @@ const LEETCODE_PROFILE_QUERY = `
         streak
         totalActiveDays
       }
+      tagProblemCounts {
+        advanced {
+          tagName
+          problemsSolved
+        }
+        intermediate {
+          tagName
+          problemsSolved
+        }
+        fundamental {
+          tagName
+          problemsSolved
+        }
+      }
     }
     allQuestionsCount {
       difficulty
@@ -129,13 +143,16 @@ function stripCommentsPreservingStrings(source) {
 
 function extractPlatformBlock(source, platformId) {
   const clean = stripCommentsPreservingStrings(source);
+  const panelsIdx = clean.indexOf("panels:");
+  const searchArea = panelsIdx !== -1 ? clean.slice(panelsIdx) : clean;
   const idPattern = new RegExp(`(?:^|[\\s,{])id\\s*:\\s*["']${platformId}["']`);
-  const match = idPattern.exec(clean);
+  const match = idPattern.exec(searchArea);
   if (!match) return null;
+  const matchIndex = (panelsIdx !== -1 ? panelsIdx : 0) + match.index;
 
   let start = -1;
   let depth = 0;
-  for (let i = match.index; i >= 0; i -= 1) {
+  for (let i = matchIndex; i >= 0; i -= 1) {
     const ch = clean[i];
     if (ch === "}") depth += 1;
     else if (ch === "{") {
@@ -397,6 +414,12 @@ function deriveLeetcodeSnapshot(
     medium: acStats.get("medium")?.count ?? 0,
     hard: acStats.get("hard")?.count ?? 0,
   };
+  const submissionsByDifficulty = {
+    all: totalStats.get("all")?.submissions ?? 0,
+    easy: totalStats.get("easy")?.submissions ?? 0,
+    medium: totalStats.get("medium")?.submissions ?? 0,
+    hard: totalStats.get("hard")?.submissions ?? 0,
+  };
   const totals = toDifficultyCounts(allQuestionsCount);
 
   const acAllSubmissions = acStats.get("all")?.submissions ?? 0;
@@ -405,6 +428,24 @@ function deriveLeetcodeSnapshot(
     totalSubmissions > 0
       ? Number(((acAllSubmissions / totalSubmissions) * 100).toFixed(1))
       : 0;
+
+  const topicMap = new Map();
+  const tagGroups = [
+    matchedUser.tagProblemCounts?.fundamental,
+    matchedUser.tagProblemCounts?.intermediate,
+    matchedUser.tagProblemCounts?.advanced,
+  ];
+  for (const group of tagGroups) {
+    for (const item of group ?? []) {
+      const name = item?.tagName?.trim() ?? "";
+      const count = toNonNegativeInt(item?.problemsSolved);
+      if (!name || count <= 0) continue;
+      topicMap.set(name, Math.max(topicMap.get(name) ?? 0, count));
+    }
+  }
+  const topicCounts = Array.from(topicMap.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   const badges = [];
   for (const badge of matchedUser.badges ?? []) {
@@ -423,6 +464,7 @@ function deriveLeetcodeSnapshot(
     avatarUrl: matchedUser.profile?.userAvatar?.trim() ?? "",
     ranking: toNonNegativeInt(matchedUser.profile?.ranking),
     solved,
+    submissionsByDifficulty,
     totals,
     acceptanceRate,
     totalSubmissions,
@@ -432,6 +474,7 @@ function deriveLeetcodeSnapshot(
     longestStreak,
     weekdayTotals,
     badges,
+    ...(topicCounts.length > 0 ? { topicCounts } : {}),
     ...(contest ? { contest } : {}),
     fetchedAt: nowDate.toISOString(),
     isSnapshot: true,

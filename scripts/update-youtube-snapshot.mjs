@@ -90,13 +90,16 @@ function stripCommentsPreservingStrings(source) {
 
 function extractPlatformBlock(source, platformId) {
   const clean = stripCommentsPreservingStrings(source);
+  const panelsIdx = clean.indexOf("panels:");
+  const searchArea = panelsIdx !== -1 ? clean.slice(panelsIdx) : clean;
   const idPattern = new RegExp(`(?:^|[\\s,{])id\\s*:\\s*["']${platformId}["']`);
-  const match = idPattern.exec(clean);
+  const match = idPattern.exec(searchArea);
   if (!match) return null;
+  const matchIndex = (panelsIdx !== -1 ? panelsIdx : 0) + match.index;
 
   let start = -1;
   let depth = 0;
-  for (let i = match.index; i >= 0; i -= 1) {
+  for (let i = matchIndex; i >= 0; i -= 1) {
     const ch = clean[i];
     if (ch === "}") depth += 1;
     else if (ch === "{") {

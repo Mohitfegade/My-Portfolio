@@ -2,7 +2,7 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2561808,
+  "ranking": 2562906,
   "solved": {
     "all": 59,
     "easy": 28,
@@ -16,10 +16,10 @@
     "hard": 5
   },
   "totals": {
-    "all": 4151,
+    "all": 4152,
     "easy": 982,
     "medium": 2166,
-    "hard": 1003
+    "hard": 1004
   },
   "acceptanceRate": 58.9,
   "totalSubmissions": 124,
@@ -260,6 +260,6 @@
       "count": 1
     }
   ],
-  "fetchedAt": "2026-12-21T11:27:55.208Z",
+  "fetchedAt": "2026-12-22T10:57:38.943Z",
   "isSnapshot": true
 }

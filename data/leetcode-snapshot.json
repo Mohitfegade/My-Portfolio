@@ -2,17 +2,17 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2564963,
+  "ranking": 2481101,
   "solved": {
-    "all": 59,
-    "easy": 28,
-    "medium": 30,
+    "all": 62,
+    "easy": 29,
+    "medium": 32,
     "hard": 1
   },
   "submissionsByDifficulty": {
-    "all": 124,
-    "easy": 58,
-    "medium": 61,
+    "all": 129,
+    "easy": 60,
+    "medium": 64,
     "hard": 5
   },
   "totals": {
@@ -21,8 +21,8 @@
     "medium": 2166,
     "hard": 1004
   },
-  "acceptanceRate": 58.9,
-  "totalSubmissions": 124,
+  "acceptanceRate": 59.7,
+  "totalSubmissions": 129,
   "days": [
     {
       "date": "2026-04-04",
@@ -171,17 +171,25 @@
     {
       "date": "2026-12-16",
       "count": 1
+    },
+    {
+      "date": "2026-12-24",
+      "count": 2
+    },
+    {
+      "date": "2026-12-25",
+      "count": 3
     }
   ],
-  "activeDays": 37,
+  "activeDays": 39,
   "currentStreak": 13,
   "longestStreak": 13,
   "weekdayTotals": [
     9,
     16,
     7,
-    42,
-    11,
+    44,
+    14,
     18,
     21
   ],
@@ -197,7 +205,7 @@
     },
     {
       "name": "Math",
-      "count": 16
+      "count": 17
     },
     {
       "name": "Two Pointers",
@@ -224,6 +232,14 @@
       "count": 4
     },
     {
+      "name": "Linked List",
+      "count": 4
+    },
+    {
+      "name": "Recursion",
+      "count": 4
+    },
+    {
       "name": "Divide and Conquer",
       "count": 3
     },
@@ -233,10 +249,6 @@
     },
     {
       "name": "Enumeration",
-      "count": 2
-    },
-    {
-      "name": "Recursion",
       "count": 2
     },
     {
@@ -252,14 +264,10 @@
       "count": 1
     },
     {
-      "name": "Linked List",
-      "count": 1
-    },
-    {
       "name": "Union-Find",
       "count": 1
     }
   ],
-  "fetchedAt": "2026-12-24T11:08:35.412Z",
+  "fetchedAt": "2026-12-25T11:17:47.050Z",
   "isSnapshot": true
 }

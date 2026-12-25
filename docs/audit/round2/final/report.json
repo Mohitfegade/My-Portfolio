@@ -1,0 +1,1566 @@
+{
+  "url": "http://localhost:3005",
+  "outDir": "docs/audit/round2/final",
+  "timestamp": "2026-12-25T04:20:46.022Z",
+  "git": {
+    "head": "dee0679",
+    "dirty": true,
+    "changedCount": 118
+  },
+  "chromiumPath": "C:/Users/Mohit/AppData/Local/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "profiles": {
+    "desktop": {
+      "profile": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "throttling": {
+        "network": "none",
+        "cpu": "1x"
+      },
+      "gotoError": null,
+      "navigation": {
+        "ttfb": 27,
+        "domContentLoaded": 242.5,
+        "loadEventEnd": 505.5,
+        "transferSize": 76160
+      },
+      "fp": 1100,
+      "fcp": 1100,
+      "lcp": {
+        "startTime": 1100,
+        "renderTime": 1100,
+        "loadTime": 0,
+        "size": 330602,
+        "url": "",
+        "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+        "tagName": "span",
+        "text": "BUILD YOUR"
+      },
+      "lcpEntries": [
+        {
+          "startTime": 1100,
+          "renderTime": 1100,
+          "loadTime": 0,
+          "size": 330602,
+          "url": "",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+          "tagName": "span",
+          "text": "BUILD YOUR"
+        }
+      ],
+      "cls": {
+        "total": 0,
+        "shiftCount": 0,
+        "allEntryCount": 0,
+        "shifts": []
+      },
+      "tbt": 468,
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 242.39999997615814,
+          "duration": 62
+        },
+        {
+          "name": "self",
+          "startTime": 318.09999999403954,
+          "duration": 95
+        },
+        {
+          "name": "self",
+          "startTime": 413.5,
+          "duration": 74
+        },
+        {
+          "name": "self",
+          "startTime": 685.1999999880791,
+          "duration": 164
+        },
+        {
+          "name": "self",
+          "startTime": 851.2999999821186,
+          "duration": 128
+        },
+        {
+          "name": "self",
+          "startTime": 1602.0999999940395,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 1659.2999999821186,
+          "duration": 123
+        },
+        {
+          "name": "self",
+          "startTime": 1784.2999999821186,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 1927.7999999821186,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 5586.199999988079,
+          "duration": 94
+        },
+        {
+          "name": "self",
+          "startTime": 6721.5,
+          "duration": 122
+        }
+      ],
+      "bytesByType": {
+        "script": 516821,
+        "stylesheet": 67679,
+        "image": 282694,
+        "font": 154541,
+        "media": 305058,
+        "other": 126317
+      },
+      "totalBytes": 1453110,
+      "requestCount": 62,
+      "topByBytes": [
+        {
+          "requestId": "1908.329",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 985.0649999862071,
+          "endMs": 1034.0650000143796,
+          "status": 206,
+          "encodedBytes": 305058,
+          "mimeType": "video/webm",
+          "failed": false
+        },
+        {
+          "requestId": "1908.151",
+          "url": "http://localhost:3005/story/shadows/foliage-over.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 978.8040000130422,
+          "endMs": 1029.9229999945965,
+          "status": 200,
+          "encodedBytes": 85504,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "1908.101",
+          "url": "http://localhost:3005/story/shadows/foliage-under.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 978.6500000045635,
+          "endMs": 1025.1050000078976,
+          "status": 200,
+          "encodedBytes": 78010,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "F4871FBB6162949C06C65F4985D81BE6",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 40.13099998701364,
+          "status": 200,
+          "encodedBytes": 77383,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "1908.172",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 934.1410000051837,
+          "endMs": 1012.680999992881,
+          "status": 200,
+          "encodedBytes": 75864,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "1908.15",
+          "url": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 139.82899999246,
+          "endMs": 275.3720000036992,
+          "status": 200,
+          "encodedBytes": 75193,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.34",
+          "url": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 142.57600001292303,
+          "endMs": 338.40899998904206,
+          "status": 200,
+          "encodedBytes": 55502,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.341",
+          "url": "http://localhost:3005/sounds/PageTurnSound.mp3",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Fetch",
+          "startMs": 6752.249000011943,
+          "endMs": 6755.327999999281,
+          "status": 200,
+          "encodedBytes": 48934,
+          "mimeType": "audio/mpeg",
+          "failed": false
+        },
+        {
+          "requestId": "1908.14",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 139.7419999993872,
+          "endMs": 255.1099999982398,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 138.12799999141134,
+          "endMs": 164.90100001101382,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "1908.6",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 138.96000001113862,
+          "endMs": 186.27999999444,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.38",
+          "url": "http://localhost:3005/_next/static/chunks/1eufv9l7mqp0a.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 142.90899998741224,
+          "endMs": 351.5999999945052,
+          "status": 200,
+          "encodedBytes": 34624,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.318",
+          "url": "http://localhost:3005/story/textures/leather-navy-baked.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 930.2789999928791,
+          "endMs": 935.762999986764,
+          "status": 200,
+          "encodedBytes": 31655,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "1908.39",
+          "url": "http://localhost:3005/_next/static/chunks/0xvzzc4yru6vx.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 142.99900000332855,
+          "endMs": 346.0740000009537,
+          "status": 200,
+          "encodedBytes": 29154,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.316",
+          "url": "http://localhost:3005/preloader/preloader-last.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 848.7859999877401,
+          "endMs": 852.8970000043046,
+          "status": 200,
+          "encodedBytes": 27855,
+          "mimeType": "image/webp",
+          "failed": false
+        }
+      ],
+      "topByStart": [
+        {
+          "requestId": "F4871FBB6162949C06C65F4985D81BE6",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 40.13099998701364,
+          "status": 200,
+          "encodedBytes": 77383,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "1908.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 137.60899999761023,
+          "endMs": 157.21400000620633,
+          "status": 200,
+          "encodedBytes": 23611,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "1908.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 138.12799999141134,
+          "endMs": 164.90100001101382,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "1908.4",
+          "url": "http://localhost:3005/_next/static/media/6e7755c9813efd51-s.p.0pan85mumqyf3.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 138.27299998956732,
+          "endMs": 181.05000001378357,
+          "status": 200,
+          "encodedBytes": 13295,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "1908.5",
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 138.7809999869205,
+          "endMs": 186.76499999128282,
+          "status": 200,
+          "encodedBytes": 10326,
+          "mimeType": "image/avif",
+          "failed": false
+        },
+        {
+          "requestId": "1908.6",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 138.96000001113862,
+          "endMs": 186.27999999444,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.7",
+          "url": "http://localhost:3005/_next/static/chunks/1_tge9i2dxfm1.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 139.0700000047218,
+          "endMs": 179.25099999411032,
+          "status": 200,
+          "encodedBytes": 21776,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.8",
+          "url": "http://localhost:3005/_next/static/chunks/1l4vje2i-i6r9.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 139.1740000108257,
+          "endMs": 165.53500000736676,
+          "status": 200,
+          "encodedBytes": 1909,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.9",
+          "url": "http://localhost:3005/_next/static/chunks/3rclu8sny0d0y.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 139.29299998562783,
+          "endMs": 166.65599998668768,
+          "status": 200,
+          "encodedBytes": 2116,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.10",
+          "url": "http://localhost:3005/_next/static/chunks/32twa8u_y80t4.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 139.38300000154413,
+          "endMs": 169.9300000036601,
+          "status": 200,
+          "encodedBytes": 3038,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.11",
+          "url": "http://localhost:3005/_next/static/chunks/00hdwsrzbw84_.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 139.44900000933558,
+          "endMs": 185.06700001307763,
+          "status": 200,
+          "encodedBytes": 2009,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "1908.12",
+          "url": "http://localhost:3005/_next/static/chunks/3zruvx_ffrsp_.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 139.55600000917912,
+          "endMs": 192.8720000141766,
+          "status": 200,
+          "encodedBytes": 1677,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.13",
+          "url": "http://localhost:3005/_next/static/chunks/1_nedjwgk2y0n.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 139.65600001392886,
+          "endMs": 200.24100001319312,
+          "status": 200,
+          "encodedBytes": 11316,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.14",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 139.7419999993872,
+          "endMs": 255.1099999982398,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "1908.15",
+          "url": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 139.82899999246,
+          "endMs": 275.3720000036992,
+          "status": 200,
+          "encodedBytes": 75193,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [
+        {
+          "text": "[.WebGL-0x22dc019f6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x22dc019f6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x22dc019f6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x22dc019f6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "filmstrip": {
+        "frameCount": 30,
+        "requestedFrames": 30,
+        "intervalMs": 200,
+        "contactSheet": "filmstrip/desktop/contact-sheet.jpg"
+      }
+    },
+    "mobile": {
+      "profile": "mobile",
+      "viewport": {
+        "width": 412,
+        "height": 823
+      },
+      "throttling": {
+        "network": "Slow 4G (1.6 Mbps down / 750 Kbps up / 150ms RTT)",
+        "cpu": "4x"
+      },
+      "gotoError": null,
+      "navigation": {
+        "ttfb": 9.900000005960464,
+        "domContentLoaded": 1278.4000000059605,
+        "loadEventEnd": 6349.4000000059605,
+        "transferSize": 76160
+      },
+      "fp": 4452,
+      "fcp": 4452,
+      "lcp": {
+        "startTime": 4452,
+        "renderTime": 4452,
+        "loadTime": 1374.5,
+        "size": 215888,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "tagName": "img",
+        "text": ""
+      },
+      "lcpEntries": [
+        {
+          "startTime": 4452,
+          "renderTime": 4452,
+          "loadTime": 1374.5,
+          "size": 215888,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "tagName": "img",
+          "text": ""
+        }
+      ],
+      "cls": {
+        "total": 0,
+        "shiftCount": 0,
+        "allEntryCount": 0,
+        "shifts": []
+      },
+      "tbt": 7527,
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 1278.199999988079,
+          "duration": 99
+        },
+        {
+          "name": "self",
+          "startTime": 1383.4000000059605,
+          "duration": 2936
+        },
+        {
+          "name": "self",
+          "startTime": 5595.199999988079,
+          "duration": 430
+        },
+        {
+          "name": "self",
+          "startTime": 6494.0999999940395,
+          "duration": 108
+        },
+        {
+          "name": "self",
+          "startTime": 6645.199999988079,
+          "duration": 101
+        },
+        {
+          "name": "self",
+          "startTime": 6903.5999999940395,
+          "duration": 98
+        },
+        {
+          "name": "self",
+          "startTime": 7097.199999988079,
+          "duration": 70
+        },
+        {
+          "name": "self",
+          "startTime": 7810.799999982119,
+          "duration": 145
+        },
+        {
+          "name": "self",
+          "startTime": 7956.9000000059605,
+          "duration": 78
+        },
+        {
+          "name": "self",
+          "startTime": 8042.299999982119,
+          "duration": 860
+        },
+        {
+          "name": "self",
+          "startTime": 8904.5,
+          "duration": 113
+        },
+        {
+          "name": "self",
+          "startTime": 9092.59999999404,
+          "duration": 107
+        },
+        {
+          "name": "self",
+          "startTime": 9236.799999982119,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 9409.5,
+          "duration": 100
+        },
+        {
+          "name": "self",
+          "startTime": 9548.299999982119,
+          "duration": 78
+        },
+        {
+          "name": "self",
+          "startTime": 9706.40000000596,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 9904.199999988079,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 9997,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 10140.299999982119,
+          "duration": 164
+        },
+        {
+          "name": "self",
+          "startTime": 10415.699999988079,
+          "duration": 65
+        },
+        {
+          "name": "self",
+          "startTime": 10554.699999988079,
+          "duration": 150
+        },
+        {
+          "name": "self",
+          "startTime": 10772,
+          "duration": 113
+        },
+        {
+          "name": "self",
+          "startTime": 10904.09999999404,
+          "duration": 72
+        },
+        {
+          "name": "self",
+          "startTime": 11255.40000000596,
+          "duration": 57
+        },
+        {
+          "name": "self",
+          "startTime": 11467,
+          "duration": 52
+        },
+        {
+          "name": "self",
+          "startTime": 11519.799999982119,
+          "duration": 130
+        },
+        {
+          "name": "self",
+          "startTime": 12716.59999999404,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 12813.90000000596,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 12909.5,
+          "duration": 65
+        },
+        {
+          "name": "self",
+          "startTime": 13034.5,
+          "duration": 376
+        },
+        {
+          "name": "self",
+          "startTime": 13628.699999988079,
+          "duration": 95
+        },
+        {
+          "name": "self",
+          "startTime": 13724.09999999404,
+          "duration": 90
+        },
+        {
+          "name": "self",
+          "startTime": 13825.59999999404,
+          "duration": 63
+        },
+        {
+          "name": "self",
+          "startTime": 14008.799999982119,
+          "duration": 57
+        },
+        {
+          "name": "self",
+          "startTime": 14068.199999988079,
+          "duration": 65
+        },
+        {
+          "name": "self",
+          "startTime": 14177.199999988079,
+          "duration": 86
+        },
+        {
+          "name": "self",
+          "startTime": 14304.299999982119,
+          "duration": 676
+        },
+        {
+          "name": "self",
+          "startTime": 14982.199999988079,
+          "duration": 130
+        },
+        {
+          "name": "self",
+          "startTime": 15121.199999988079,
+          "duration": 60
+        },
+        {
+          "name": "self",
+          "startTime": 15252,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 15332.09999999404,
+          "duration": 68
+        },
+        {
+          "name": "self",
+          "startTime": 15564,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 15792.5,
+          "duration": 74
+        },
+        {
+          "name": "self",
+          "startTime": 16012.299999982119,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 16184.40000000596,
+          "duration": 53
+        },
+        {
+          "name": "self",
+          "startTime": 16320.699999988079,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 16397.5,
+          "duration": 150
+        },
+        {
+          "name": "self",
+          "startTime": 16548.90000000596,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 16649.09999999404,
+          "duration": 92
+        },
+        {
+          "name": "self",
+          "startTime": 16744,
+          "duration": 56
+        },
+        {
+          "name": "self",
+          "startTime": 16953.29999998212,
+          "duration": 82
+        },
+        {
+          "name": "self",
+          "startTime": 17036.29999998212,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 17107.5,
+          "duration": 68
+        },
+        {
+          "name": "self",
+          "startTime": 17369.40000000596,
+          "duration": 90
+        },
+        {
+          "name": "self",
+          "startTime": 17660.59999999404,
+          "duration": 90
+        },
+        {
+          "name": "self",
+          "startTime": 17800,
+          "duration": 107
+        },
+        {
+          "name": "self",
+          "startTime": 17908.40000000596,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 17959.69999998808,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 18072.69999998808,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 18125,
+          "duration": 83
+        },
+        {
+          "name": "self",
+          "startTime": 18362.59999999404,
+          "duration": 79
+        },
+        {
+          "name": "self",
+          "startTime": 18492.5,
+          "duration": 89
+        },
+        {
+          "name": "self",
+          "startTime": 18793.90000000596,
+          "duration": 80
+        },
+        {
+          "name": "self",
+          "startTime": 19026.79999998212,
+          "duration": 85
+        },
+        {
+          "name": "self",
+          "startTime": 19162.40000000596,
+          "duration": 91
+        },
+        {
+          "name": "self",
+          "startTime": 19423.19999998808,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 19477.19999998808,
+          "duration": 83
+        },
+        {
+          "name": "self",
+          "startTime": 19715.69999998808,
+          "duration": 79
+        },
+        {
+          "name": "self",
+          "startTime": 19796.09999999404,
+          "duration": 89
+        },
+        {
+          "name": "self",
+          "startTime": 19888.90000000596,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 19940.79999998212,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 20135.09999999404,
+          "duration": 83
+        },
+        {
+          "name": "self",
+          "startTime": 20220.59999999404,
+          "duration": 52
+        },
+        {
+          "name": "self",
+          "startTime": 20422.5,
+          "duration": 86
+        },
+        {
+          "name": "self",
+          "startTime": 20557.40000000596,
+          "duration": 73
+        },
+        {
+          "name": "self",
+          "startTime": 20834.59999999404,
+          "duration": 67
+        },
+        {
+          "name": "self",
+          "startTime": 21044.79999998212,
+          "duration": 67
+        },
+        {
+          "name": "self",
+          "startTime": 21147.69999998808,
+          "duration": 78
+        },
+        {
+          "name": "self",
+          "startTime": 21414.79999998212,
+          "duration": 65
+        },
+        {
+          "name": "self",
+          "startTime": 21617.40000000596,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 21702.69999998808,
+          "duration": 82
+        },
+        {
+          "name": "self",
+          "startTime": 21979.5,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 22125,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 22206.59999999404,
+          "duration": 64
+        },
+        {
+          "name": "self",
+          "startTime": 22482.09999999404,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 22634.09999999404,
+          "duration": 66
+        },
+        {
+          "name": "self",
+          "startTime": 22732.40000000596,
+          "duration": 67
+        },
+        {
+          "name": "self",
+          "startTime": 22969.90000000596,
+          "duration": 62
+        },
+        {
+          "name": "self",
+          "startTime": 23122.09999999404,
+          "duration": 62
+        },
+        {
+          "name": "self",
+          "startTime": 23218,
+          "duration": 76
+        },
+        {
+          "name": "self",
+          "startTime": 23495.09999999404,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 23673.69999998808,
+          "duration": 76
+        },
+        {
+          "name": "self",
+          "startTime": 23788,
+          "duration": 102
+        },
+        {
+          "name": "self",
+          "startTime": 24081.69999998808,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 24271.29999998212,
+          "duration": 65
+        },
+        {
+          "name": "self",
+          "startTime": 24368.69999998808,
+          "duration": 78
+        },
+        {
+          "name": "self",
+          "startTime": 24633,
+          "duration": 64
+        },
+        {
+          "name": "self",
+          "startTime": 24894.69999998808,
+          "duration": 73
+        },
+        {
+          "name": "self",
+          "startTime": 25116,
+          "duration": 65
+        }
+      ],
+      "bytesByType": {
+        "script": 516821,
+        "stylesheet": 67679,
+        "image": 285009,
+        "font": 191087,
+        "media": 305058,
+        "other": 129257
+      },
+      "totalBytes": 1494911,
+      "requestCount": 61,
+      "topByBytes": [
+        {
+          "requestId": "7908.307",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 9049.532000004547,
+          "endMs": 10786.850999982562,
+          "status": 206,
+          "encodedBytes": 305058,
+          "mimeType": "video/webm",
+          "failed": false
+        },
+        {
+          "requestId": "7908.146",
+          "url": "http://localhost:3005/story/shadows/foliage-over.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 4318.566000001738,
+          "endMs": 5869.774999999208,
+          "status": 200,
+          "encodedBytes": 85504,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "7908.95",
+          "url": "http://localhost:3005/story/shadows/foliage-under.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 4313.335999991978,
+          "endMs": 5823.990999982925,
+          "status": 200,
+          "encodedBytes": 78010,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "F2072D4C0829E52062B49F39AE004ECD",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 975.7140000001527,
+          "status": 200,
+          "encodedBytes": 77383,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "7908.167",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 2059.9459999939427,
+          "endMs": 5823.3909999835305,
+          "status": 200,
+          "encodedBytes": 75864,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7908.15",
+          "url": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 254.63300000410527,
+          "endMs": 2720.230000006268,
+          "status": 200,
+          "encodedBytes": 75193,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.34",
+          "url": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 262.0159999933094,
+          "endMs": 3966.798999987077,
+          "status": 200,
+          "encodedBytes": 55502,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.328",
+          "url": "http://localhost:3005/sounds/PageTurnSound.mp3",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Fetch",
+          "startMs": 14962.249999982305,
+          "endMs": 15350.957999995444,
+          "status": 200,
+          "encodedBytes": 48934,
+          "mimeType": "audio/mpeg",
+          "failed": false
+        },
+        {
+          "requestId": "7908.14",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 254.43499998073094,
+          "endMs": 2187.529999995604,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 250.1439999905415,
+          "endMs": 1409.155000001192,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7908.6",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 250.9319999953732,
+          "endMs": 1170.2280000026803,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.38",
+          "url": "http://localhost:3005/_next/static/chunks/1eufv9l7mqp0a.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 263.042000005953,
+          "endMs": 3998.0869999853894,
+          "status": 200,
+          "encodedBytes": 34624,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.293",
+          "url": "http://localhost:3005/story/textures/leather-navy-baked.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 1862.4009999912232,
+          "endMs": 4075.420999986818,
+          "status": 200,
+          "encodedBytes": 31655,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "7908.39",
+          "url": "http://localhost:3005/_next/static/chunks/0xvzzc4yru6vx.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 263.87399999657646,
+          "endMs": 4029.3149999924935,
+          "status": 200,
+          "encodedBytes": 29154,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.305",
+          "url": "http://localhost:3005/preloader/preloader-last.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 8901.270999980625,
+          "endMs": 9195.74900000589,
+          "status": 200,
+          "encodedBytes": 27855,
+          "mimeType": "image/webp",
+          "failed": false
+        }
+      ],
+      "topByStart": [
+        {
+          "requestId": "F2072D4C0829E52062B49F39AE004ECD",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 975.7140000001527,
+          "status": 200,
+          "encodedBytes": 77383,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "7908.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 248.93899998278357,
+          "endMs": 913.2549999922048,
+          "status": 200,
+          "encodedBytes": 23611,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7908.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 250.1439999905415,
+          "endMs": 1409.155000001192,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7908.4",
+          "url": "http://localhost:3005/_next/static/media/6e7755c9813efd51-s.p.0pan85mumqyf3.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 250.52099997992627,
+          "endMs": 1137.0670000032987,
+          "status": 200,
+          "encodedBytes": 13295,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7908.5",
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 250.7190000033006,
+          "endMs": 1275.3239999874495,
+          "status": 200,
+          "encodedBytes": 17619,
+          "mimeType": "image/avif",
+          "failed": false
+        },
+        {
+          "requestId": "7908.6",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 250.9319999953732,
+          "endMs": 1170.2280000026803,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.7",
+          "url": "http://localhost:3005/_next/static/chunks/1_tge9i2dxfm1.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 251.34399998933077,
+          "endMs": 899.7839999792632,
+          "status": 200,
+          "encodedBytes": 21776,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.8",
+          "url": "http://localhost:3005/_next/static/chunks/1l4vje2i-i6r9.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 251.55799998901784,
+          "endMs": 468.67800000472926,
+          "status": 200,
+          "encodedBytes": 1909,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.9",
+          "url": "http://localhost:3005/_next/static/chunks/3rclu8sny0d0y.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 252.1769999875687,
+          "endMs": 482.5719999789726,
+          "status": 200,
+          "encodedBytes": 2116,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.10",
+          "url": "http://localhost:3005/_next/static/chunks/32twa8u_y80t4.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 252.98699998529628,
+          "endMs": 734.9279999907594,
+          "status": 200,
+          "encodedBytes": 3038,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.11",
+          "url": "http://localhost:3005/_next/static/chunks/00hdwsrzbw84_.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 253.38300000294112,
+          "endMs": 711.8159999954514,
+          "status": 200,
+          "encodedBytes": 2009,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7908.12",
+          "url": "http://localhost:3005/_next/static/chunks/3zruvx_ffrsp_.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 253.8209999911487,
+          "endMs": 1378.3349999866914,
+          "status": 200,
+          "encodedBytes": 1677,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.13",
+          "url": "http://localhost:3005/_next/static/chunks/1_nedjwgk2y0n.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 254.22199998865835,
+          "endMs": 1563.6759999906644,
+          "status": 200,
+          "encodedBytes": 11316,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.14",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 254.43499998073094,
+          "endMs": 2187.529999995604,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7908.15",
+          "url": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 254.63300000410527,
+          "endMs": 2720.230000006268,
+          "status": 200,
+          "encodedBytes": 75193,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "filmstrip": {
+        "frameCount": 29,
+        "requestedFrames": 30,
+        "intervalMs": 200,
+        "contactSheet": "filmstrip/mobile/contact-sheet.jpg"
+      }
+    }
+  },
+  "lighthouse": {
+    "mobile": {
+      "ok": true,
+      "scores": {
+        "performance": 71,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1963.3940000000002,
+        "lcp": 2041.7425000000003,
+        "tbt": 1074.3029999999999,
+        "cls": 0,
+        "si": 5078.955716594028
+      }
+    },
+    "desktop": {
+      "ok": true,
+      "scores": {
+        "performance": 44,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1963.587,
+        "lcp": 1963.587,
+        "tbt": 4032.673999999999,
+        "cls": 0.003855613425925926,
+        "si": 5241.98767079246
+      }
+    }
+  }
+}

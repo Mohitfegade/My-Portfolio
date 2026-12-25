@@ -77,6 +77,7 @@ export function HeroHeadline({
             <span className="block overflow-hidden py-[0.02em] -my-[0.02em]">
               <motion.span
                 ref={line1Ref}
+                data-hero-handoff="true"
                 className="block text-[var(--ink)]"
                 initial={prefersReducedMotion ? false : { y: "110%" }}
                 animate={{ y: "0%" }}
@@ -89,6 +90,7 @@ export function HeroHeadline({
             <span className="block overflow-hidden py-[0.02em] -my-[0.02em]">
               <motion.span
                 ref={line2Ref}
+                data-hero-handoff="true"
                 className="block text-[var(--accent)] lg:tracking-[0.055em]"
                 initial={prefersReducedMotion ? false : { y: "110%" }}
                 animate={{ y: "0%" }}

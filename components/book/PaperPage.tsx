@@ -75,10 +75,9 @@ const LEFT_RIM_STYLE: CSSProperties = {
   paddingBottom: "8px",
   paddingLeft: "8px",
   paddingRight: "0px",
-  backgroundColor: "#26366B",
-  backgroundImage: "url('/story/textures/leather-navy.webp')",
+  backgroundColor: "#141c3c",
+  backgroundImage: "url('/story/textures/leather-navy-baked.webp')",
   backgroundSize: "512px 512px",
-  backgroundBlendMode: "multiply",
 };
 
 const RIGHT_RIM_STYLE: CSSProperties = {
@@ -87,10 +86,9 @@ const RIGHT_RIM_STYLE: CSSProperties = {
   paddingBottom: "8px",
   paddingLeft: "0px",
   paddingRight: "8px",
-  backgroundColor: "#26366B",
-  backgroundImage: "url('/story/textures/leather-navy.webp')",
+  backgroundColor: "#141c3c",
+  backgroundImage: "url('/story/textures/leather-navy-baked.webp')",
   backgroundSize: "512px 512px",
-  backgroundBlendMode: "multiply",
 };
 
 function formatPageNumber(num: number): string {

@@ -1,5 +1,6 @@
 import FlipBook from "@/components/book/FlipBook";
 import { LightboxHost } from "@/components/story/Lightbox";
+import { StoryFonts } from "@/components/story/StoryFonts";
 import { StoryViewerHost } from "@/components/story/StoryViewer";
 import { buildStorySceneData } from "@/lib/story/buildSpreads";
 
@@ -22,9 +23,11 @@ export async function StorySection() {
         aria-hidden="true"
         className="pointer-events-none block h-0 scroll-mt-0"
       />
-      <FlipBook spreads={spreads} youtubeUploadDays={youtubeUploadDays} />
-      <LightboxHost />
-      <StoryViewerHost />
+      <StoryFonts>
+        <FlipBook spreads={spreads} youtubeUploadDays={youtubeUploadDays} />
+        <LightboxHost />
+        <StoryViewerHost />
+      </StoryFonts>
     </section>
   );
 }

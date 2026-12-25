@@ -1,0 +1,1363 @@
+{
+  "url": "http://localhost:3005",
+  "outDir": "docs/audit/round3/final",
+  "timestamp": "2026-12-25T04:35:35.728Z",
+  "git": {
+    "head": "dee0679",
+    "dirty": true,
+    "changedCount": 124
+  },
+  "chromiumPath": "C:/Users/Mohit/AppData/Local/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "profiles": {
+    "desktop": {
+      "profile": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "throttling": {
+        "network": "none",
+        "cpu": "1x"
+      },
+      "gotoError": null,
+      "navigation": {
+        "ttfb": 20.899999976158142,
+        "domContentLoaded": 950.5,
+        "loadEventEnd": 1170.5999999940395,
+        "transferSize": 77580
+      },
+      "fp": 856,
+      "fcp": 856,
+      "lcp": {
+        "startTime": 856,
+        "renderTime": 856,
+        "loadTime": 0,
+        "size": 330602,
+        "url": "",
+        "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+        "tagName": "span",
+        "text": "BUILD YOUR"
+      },
+      "lcpEntries": [
+        {
+          "startTime": 856,
+          "renderTime": 856,
+          "loadTime": 0,
+          "size": 330602,
+          "url": "",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+          "tagName": "span",
+          "text": "BUILD YOUR"
+        }
+      ],
+      "cls": {
+        "total": 0,
+        "shiftCount": 0,
+        "allEntryCount": 0,
+        "shifts": []
+      },
+      "tbt": 802,
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 149.09999999403954,
+          "duration": 566
+        },
+        {
+          "name": "self",
+          "startTime": 740.3999999761581,
+          "duration": 66
+        },
+        {
+          "name": "self",
+          "startTime": 873.7999999821186,
+          "duration": 58
+        },
+        {
+          "name": "self",
+          "startTime": 1275.2999999821186,
+          "duration": 68
+        },
+        {
+          "name": "self",
+          "startTime": 1511.2999999821186,
+          "duration": 113
+        },
+        {
+          "name": "self",
+          "startTime": 2161.699999988079,
+          "duration": 100
+        },
+        {
+          "name": "self",
+          "startTime": 6071.399999976158,
+          "duration": 139
+        },
+        {
+          "name": "self",
+          "startTime": 6212.0999999940395,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 6268.299999982119,
+          "duration": 63
+        },
+        {
+          "name": "self",
+          "startTime": 6331.899999976158,
+          "duration": 60
+        },
+        {
+          "name": "self",
+          "startTime": 6392.5,
+          "duration": 59
+        },
+        {
+          "name": "self",
+          "startTime": 6452.299999982119,
+          "duration": 55
+        }
+      ],
+      "bytesByType": {
+        "script": 516705,
+        "stylesheet": 67142,
+        "image": 122434,
+        "font": 154541,
+        "media": 304967,
+        "other": 127737
+      },
+      "totalBytes": 1293526,
+      "requestCount": 62,
+      "topByBytes": [
+        {
+          "requestId": "25592.95",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 714.8359999991953,
+          "endMs": 1114.637999999104,
+          "status": 206,
+          "encodedBytes": 303732,
+          "mimeType": "video/webm",
+          "failed": true,
+          "errorText": "net::ERR_ABORTED"
+        },
+        {
+          "requestId": "2790B5E24F0ACEFF9191C4857A431A12",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 30.295000004116446,
+          "status": 200,
+          "encodedBytes": 78803,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "25592.168",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 1536.9829999981448,
+          "endMs": 1629.7020000056364,
+          "status": 200,
+          "encodedBytes": 75864,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "25592.16",
+          "url": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 100.99300000001676,
+          "endMs": 169.12499998579733,
+          "status": 200,
+          "encodedBytes": 75193,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.37",
+          "url": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 102.6209999981802,
+          "endMs": 191.14899999112822,
+          "status": 200,
+          "encodedBytes": 55502,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.335",
+          "url": "http://localhost:3005/sounds/PageTurnSound.mp3",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Fetch",
+          "startMs": 7243.657999992138,
+          "endMs": 7248.0219999852125,
+          "status": 200,
+          "encodedBytes": 48934,
+          "mimeType": "audio/mpeg",
+          "failed": false
+        },
+        {
+          "requestId": "25592.15",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 100.9069999854546,
+          "endMs": 155.6609999970533,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.38",
+          "url": "http://localhost:3005/_next/static/chunks/06u8b8wnzvm_5.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 102.70200000377372,
+          "endMs": 193.8009999867063,
+          "status": 200,
+          "encodedBytes": 46538,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 99.6269999886863,
+          "endMs": 119.62599999969825,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "25592.7",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.12899999856018,
+          "endMs": 131.57500000670552,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.320",
+          "url": "http://localhost:3005/story/textures/leather-navy-baked.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 1534.1949999856297,
+          "endMs": 1538.7849999824539,
+          "status": 200,
+          "encodedBytes": 31655,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "25592.34",
+          "url": "http://localhost:3005/_next/static/chunks/0xvzzc4yru6vx.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 102.38199998275377,
+          "endMs": 186.41199998091906,
+          "status": 200,
+          "encodedBytes": 29154,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.5",
+          "url": "http://localhost:3005/preloader/preloader-last.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 99.88299998803996,
+          "endMs": 132.4319999839645,
+          "status": 200,
+          "encodedBytes": 27855,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "25592.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 99.04500000993721,
+          "endMs": 114.21599998720922,
+          "status": 200,
+          "encodedBytes": 23611,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "25592.36",
+          "url": "http://localhost:3005/_next/static/chunks/2yj6tbu1m5i-d.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 102.52799998852424,
+          "endMs": 187.73800000781193,
+          "status": 200,
+          "encodedBytes": 22608,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "topByStart": [
+        {
+          "requestId": "2790B5E24F0ACEFF9191C4857A431A12",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 30.295000004116446,
+          "status": 200,
+          "encodedBytes": 78803,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "25592.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 99.04500000993721,
+          "endMs": 114.21599998720922,
+          "status": 200,
+          "encodedBytes": 23611,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "25592.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 99.6269999886863,
+          "endMs": 119.62599999969825,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "25592.4",
+          "url": "http://localhost:3005/_next/static/media/6e7755c9813efd51-s.p.0pan85mumqyf3.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 99.75399999530055,
+          "endMs": 127.81099998392165,
+          "status": 200,
+          "encodedBytes": 13295,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "25592.5",
+          "url": "http://localhost:3005/preloader/preloader-last.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 99.88299998803996,
+          "endMs": 132.4319999839645,
+          "status": 200,
+          "encodedBytes": 27855,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "25592.6",
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 99.98199998517521,
+          "endMs": 132.1909999824129,
+          "status": 200,
+          "encodedBytes": 10326,
+          "mimeType": "image/avif",
+          "failed": false
+        },
+        {
+          "requestId": "25592.7",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.12899999856018,
+          "endMs": 131.57500000670552,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.8",
+          "url": "http://localhost:3005/_next/static/chunks/36gvms46rvhub.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.21899998537265,
+          "endMs": 125.44899998465553,
+          "status": 200,
+          "encodedBytes": 21236,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.9",
+          "url": "http://localhost:3005/_next/static/chunks/1l4vje2i-i6r9.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.3130000026431,
+          "endMs": 119.00400000740774,
+          "status": 200,
+          "encodedBytes": 1909,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.10",
+          "url": "http://localhost:3005/_next/static/chunks/13px5m6883pde.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.41899999487214,
+          "endMs": 120.8209999895189,
+          "status": 200,
+          "encodedBytes": 2117,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.11",
+          "url": "http://localhost:3005/_next/static/chunks/0i9znzy4g_s77.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.49599999911152,
+          "endMs": 121.91300000995398,
+          "status": 200,
+          "encodedBytes": 3040,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.12",
+          "url": "http://localhost:3005/_next/static/chunks/00hdwsrzbw84_.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 100.61699998914264,
+          "endMs": 129.63999999919906,
+          "status": 200,
+          "encodedBytes": 2009,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "25592.13",
+          "url": "http://localhost:3005/_next/static/chunks/3zruvx_ffrsp_.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 100.73999999440275,
+          "endMs": 143.4319999825675,
+          "status": 200,
+          "encodedBytes": 1677,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.14",
+          "url": "http://localhost:3005/_next/static/chunks/1_nedjwgk2y0n.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 100.82900000270456,
+          "endMs": 150.6200000003446,
+          "status": 200,
+          "encodedBytes": 11316,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "25592.15",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 100.9069999854546,
+          "endMs": 155.6609999970533,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [
+        {
+          "text": "[.WebGL-0x56a401486000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x56a401486000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x56a401486000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x56a401486000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "filmstrip": {
+        "frameCount": 30,
+        "requestedFrames": 30,
+        "intervalMs": 200,
+        "contactSheet": "filmstrip/desktop/contact-sheet.jpg"
+      }
+    },
+    "mobile": {
+      "profile": "mobile",
+      "viewport": {
+        "width": 412,
+        "height": 823
+      },
+      "throttling": {
+        "network": "Slow 4G (1.6 Mbps down / 750 Kbps up / 150ms RTT)",
+        "cpu": "4x"
+      },
+      "gotoError": null,
+      "navigation": {
+        "ttfb": 12.900000005960464,
+        "domContentLoaded": 2164.9000000059605,
+        "loadEventEnd": 4880.799999982119,
+        "transferSize": 77580
+      },
+      "fp": 1504,
+      "fcp": 1504,
+      "lcp": {
+        "startTime": 1648,
+        "renderTime": 1648,
+        "loadTime": 1541.5,
+        "size": 215888,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "tagName": "img",
+        "text": ""
+      },
+      "lcpEntries": [
+        {
+          "startTime": 1648,
+          "renderTime": 1648,
+          "loadTime": 1541.5,
+          "size": 215888,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "tagName": "img",
+          "text": ""
+        }
+      ],
+      "cls": {
+        "total": 0,
+        "shiftCount": 0,
+        "allEntryCount": 0,
+        "shifts": []
+      },
+      "tbt": 4620,
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 1505.0999999940395,
+          "duration": 112
+        },
+        {
+          "name": "self",
+          "startTime": 1801.199999988079,
+          "duration": 72
+        },
+        {
+          "name": "self",
+          "startTime": 2957.5,
+          "duration": 416
+        },
+        {
+          "name": "self",
+          "startTime": 4182.199999988079,
+          "duration": 122
+        },
+        {
+          "name": "self",
+          "startTime": 4338.699999988079,
+          "duration": 101
+        },
+        {
+          "name": "self",
+          "startTime": 4442,
+          "duration": 392
+        },
+        {
+          "name": "self",
+          "startTime": 4911.5999999940395,
+          "duration": 87
+        },
+        {
+          "name": "self",
+          "startTime": 5126.699999988079,
+          "duration": 71
+        },
+        {
+          "name": "self",
+          "startTime": 5214.0999999940395,
+          "duration": 419
+        },
+        {
+          "name": "self",
+          "startTime": 5633.5,
+          "duration": 72
+        },
+        {
+          "name": "self",
+          "startTime": 5716.9000000059605,
+          "duration": 330
+        },
+        {
+          "name": "self",
+          "startTime": 6065.5,
+          "duration": 80
+        },
+        {
+          "name": "self",
+          "startTime": 6722.4000000059605,
+          "duration": 118
+        },
+        {
+          "name": "self",
+          "startTime": 7221.199999988079,
+          "duration": 106
+        },
+        {
+          "name": "self",
+          "startTime": 7355.9000000059605,
+          "duration": 77
+        },
+        {
+          "name": "self",
+          "startTime": 7542.9000000059605,
+          "duration": 68
+        },
+        {
+          "name": "self",
+          "startTime": 8168.0999999940395,
+          "duration": 70
+        },
+        {
+          "name": "self",
+          "startTime": 9465.799999982119,
+          "duration": 1935
+        },
+        {
+          "name": "self",
+          "startTime": 11452.5,
+          "duration": 113
+        },
+        {
+          "name": "self",
+          "startTime": 11603.699999988079,
+          "duration": 104
+        },
+        {
+          "name": "self",
+          "startTime": 11744.299999982119,
+          "duration": 92
+        },
+        {
+          "name": "self",
+          "startTime": 11848.59999999404,
+          "duration": 70
+        },
+        {
+          "name": "self",
+          "startTime": 11974.199999988079,
+          "duration": 52
+        },
+        {
+          "name": "self",
+          "startTime": 12246.699999988079,
+          "duration": 134
+        },
+        {
+          "name": "self",
+          "startTime": 12396.699999988079,
+          "duration": 59
+        },
+        {
+          "name": "self",
+          "startTime": 12464.5,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 12536.199999988079,
+          "duration": 127
+        },
+        {
+          "name": "self",
+          "startTime": 12668.40000000596,
+          "duration": 79
+        },
+        {
+          "name": "self",
+          "startTime": 12776.299999982119,
+          "duration": 57
+        },
+        {
+          "name": "self",
+          "startTime": 12872.199999988079,
+          "duration": 59
+        },
+        {
+          "name": "self",
+          "startTime": 12997.699999988079,
+          "duration": 53
+        },
+        {
+          "name": "self",
+          "startTime": 13066.5,
+          "duration": 57
+        },
+        {
+          "name": "self",
+          "startTime": 13126.59999999404,
+          "duration": 76
+        },
+        {
+          "name": "self",
+          "startTime": 13415,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 13524.40000000596,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 13626.5,
+          "duration": 90
+        },
+        {
+          "name": "self",
+          "startTime": 13916.799999982119,
+          "duration": 53
+        },
+        {
+          "name": "self",
+          "startTime": 14077.299999982119,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 14175.699999988079,
+          "duration": 80
+        },
+        {
+          "name": "self",
+          "startTime": 14464.09999999404,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 14575.90000000596,
+          "duration": 52
+        },
+        {
+          "name": "self",
+          "startTime": 14675.299999982119,
+          "duration": 79
+        },
+        {
+          "name": "self",
+          "startTime": 14960.59999999404,
+          "duration": 52
+        },
+        {
+          "name": "self",
+          "startTime": 15159.09999999404,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 15261.40000000596,
+          "duration": 83
+        },
+        {
+          "name": "self",
+          "startTime": 15549.59999999404,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 15660.59999999404,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 15760.5,
+          "duration": 83
+        },
+        {
+          "name": "self",
+          "startTime": 16262.5,
+          "duration": 75
+        },
+        {
+          "name": "self",
+          "startTime": 16720.90000000596,
+          "duration": 88
+        },
+        {
+          "name": "self",
+          "startTime": 17162.59999999404,
+          "duration": 73
+        },
+        {
+          "name": "self",
+          "startTime": 17597.19999998808,
+          "duration": 81
+        },
+        {
+          "name": "self",
+          "startTime": 18046.40000000596,
+          "duration": 76
+        },
+        {
+          "name": "self",
+          "startTime": 18492.29999998212,
+          "duration": 84
+        },
+        {
+          "name": "self",
+          "startTime": 18916.40000000596,
+          "duration": 77
+        },
+        {
+          "name": "self",
+          "startTime": 19358.40000000596,
+          "duration": 79
+        },
+        {
+          "name": "self",
+          "startTime": 19778.40000000596,
+          "duration": 68
+        }
+      ],
+      "bytesByType": {
+        "script": 511650,
+        "stylesheet": 67142,
+        "image": 111169,
+        "font": 191087,
+        "media": 443589,
+        "other": 130677
+      },
+      "totalBytes": 1455314,
+      "requestCount": 59,
+      "topByBytes": [
+        {
+          "requestId": "7640.227",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 1489.3759999831673,
+          "endMs": 4868.650999997044,
+          "status": 206,
+          "encodedBytes": 303732,
+          "mimeType": "video/webm",
+          "failed": true,
+          "errorText": "net::ERR_ABORTED"
+        },
+        {
+          "requestId": "7640.301",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 6163.801999995485,
+          "endMs": 7112.341999978526,
+          "status": 206,
+          "encodedBytes": 129708,
+          "mimeType": "video/webm",
+          "failed": false
+        },
+        {
+          "requestId": "EB562FD759753EB2CE80CE9C5C783CBC",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 878.9399999950547,
+          "status": 200,
+          "encodedBytes": 78803,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "7640.102",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 9812.553999974625,
+          "endMs": 12472.077999991598,
+          "status": 200,
+          "encodedBytes": 75864,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7640.16",
+          "url": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 318.3219999773428,
+          "endMs": 2945.836999977473,
+          "status": 200,
+          "encodedBytes": 75193,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.37",
+          "url": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 333.6509999935515,
+          "endMs": 4161.53199999826,
+          "status": 200,
+          "encodedBytes": 55502,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.321",
+          "url": "http://localhost:3005/sounds/PageTurnSound.mp3",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Fetch",
+          "startMs": 11677.190999995219,
+          "endMs": 12433.523999992758,
+          "status": 200,
+          "encodedBytes": 48934,
+          "mimeType": "audio/mpeg",
+          "failed": false
+        },
+        {
+          "requestId": "7640.15",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 317.45599998976104,
+          "endMs": 2452.164999995148,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.38",
+          "url": "http://localhost:3005/_next/static/chunks/06u8b8wnzvm_5.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 334.05299999867566,
+          "endMs": 4115.572999988217,
+          "status": 200,
+          "encodedBytes": 46538,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 304.3189999880269,
+          "endMs": 1348.3049999922514,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7640.7",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 309.4029999920167,
+          "endMs": 1302.5799999886658,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.314",
+          "url": "http://localhost:3005/story/textures/leather-navy-baked.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 9562.265999993542,
+          "endMs": 9972.091999981785,
+          "status": 200,
+          "encodedBytes": 31655,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "7640.34",
+          "url": "http://localhost:3005/_next/static/chunks/0xvzzc4yru6vx.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 332.19599997391924,
+          "endMs": 3658.532000001287,
+          "status": 200,
+          "encodedBytes": 29154,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.5",
+          "url": "http://localhost:3005/preloader/preloader-last.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 306.24099998385645,
+          "endMs": 1675.29299997841,
+          "status": 200,
+          "encodedBytes": 27855,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "7640.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 301.8339999835007,
+          "endMs": 1020.8920000004582,
+          "status": 200,
+          "encodedBytes": 23611,
+          "mimeType": "font/woff2",
+          "failed": false
+        }
+      ],
+      "topByStart": [
+        {
+          "requestId": "EB562FD759753EB2CE80CE9C5C783CBC",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 878.9399999950547,
+          "status": 200,
+          "encodedBytes": 78803,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "7640.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 301.8339999835007,
+          "endMs": 1020.8920000004582,
+          "status": 200,
+          "encodedBytes": 23611,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7640.3",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 304.3189999880269,
+          "endMs": 1348.3049999922514,
+          "status": 200,
+          "encodedBytes": 41771,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7640.4",
+          "url": "http://localhost:3005/_next/static/media/6e7755c9813efd51-s.p.0pan85mumqyf3.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 305.3910000016913,
+          "endMs": 824.5279999973718,
+          "status": 200,
+          "encodedBytes": 13295,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "7640.5",
+          "url": "http://localhost:3005/preloader/preloader-last.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 306.24099998385645,
+          "endMs": 1675.29299997841,
+          "status": 200,
+          "encodedBytes": 27855,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "7640.6",
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 307.07199999596924,
+          "endMs": 942.9009999730624,
+          "status": 200,
+          "encodedBytes": 17619,
+          "mimeType": "image/avif",
+          "failed": false
+        },
+        {
+          "requestId": "7640.7",
+          "url": "http://localhost:3005/_next/static/chunks/2r3owpmjryo8e.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 309.4029999920167,
+          "endMs": 1302.5799999886658,
+          "status": 200,
+          "encodedBytes": 36831,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.8",
+          "url": "http://localhost:3005/_next/static/chunks/36gvms46rvhub.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 310.28799997875467,
+          "endMs": 1377.0599999988917,
+          "status": 200,
+          "encodedBytes": 21236,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.9",
+          "url": "http://localhost:3005/_next/static/chunks/1l4vje2i-i6r9.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 311.11799998325296,
+          "endMs": 1082.2939999925438,
+          "status": 200,
+          "encodedBytes": 1909,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.10",
+          "url": "http://localhost:3005/_next/static/chunks/13px5m6883pde.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 311.9859999860637,
+          "endMs": 1158.497999975225,
+          "status": 200,
+          "encodedBytes": 2117,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.11",
+          "url": "http://localhost:3005/_next/static/chunks/0i9znzy4g_s77.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 313.012999977218,
+          "endMs": 1276.7059999750927,
+          "status": 200,
+          "encodedBytes": 3040,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.12",
+          "url": "http://localhost:3005/_next/static/chunks/00hdwsrzbw84_.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 313.83099997765385,
+          "endMs": 1302.9549999919254,
+          "status": 200,
+          "encodedBytes": 2009,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "7640.13",
+          "url": "http://localhost:3005/_next/static/chunks/3zruvx_ffrsp_.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 314.92099998285994,
+          "endMs": 1564.0459999849554,
+          "status": 200,
+          "encodedBytes": 1677,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.14",
+          "url": "http://localhost:3005/_next/static/chunks/1_nedjwgk2y0n.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 316.4239999896381,
+          "endMs": 1784.7909999836702,
+          "status": 200,
+          "encodedBytes": 11316,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "7640.15",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 317.45599998976104,
+          "endMs": 2452.164999995148,
+          "status": 200,
+          "encodedBytes": 46584,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "filmstrip": {
+        "frameCount": 30,
+        "requestedFrames": 30,
+        "intervalMs": 200,
+        "contactSheet": "filmstrip/mobile/contact-sheet.jpg"
+      }
+    }
+  },
+  "lighthouse": {
+    "mobile": {
+      "ok": true,
+      "scores": {
+        "performance": 77,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1962.0860000000002,
+        "lcp": 2040.1075000000003,
+        "tbt": 649.5000000000009,
+        "cls": 0,
+        "si": 5603.809699455512
+      }
+    },
+    "desktop": {
+      "ok": true,
+      "scores": {
+        "performance": 44,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1962.3720000000003,
+        "lcp": 1962.3720000000003,
+        "tbt": 4288,
+        "cls": 0.007740805041152263,
+        "si": 5357.885187049938
+      }
+    }
+  }
+}

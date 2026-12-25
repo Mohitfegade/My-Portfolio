@@ -542,6 +542,11 @@ export function SkillTile({
                 <img
                   src={logoSrc}
                   alt=""
+                  aria-hidden="true"
+                  width={logoSize}
+                  height={logoSize}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   onError={() => setFailedLogo(logoSrc)}
                   style={{ width: logoSize, height: logoSize }}

@@ -219,7 +219,11 @@ export function ContactModal({
             </div>
 
             {status === "sent" ? (
-              <div className="rounded-2xl border border-[#3DDC84]/35 bg-[#3DDC84]/10 p-5 text-left">
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-2xl border border-[#3DDC84]/35 bg-[#3DDC84]/10 p-5 text-left"
+              >
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3DDC84] text-[#14110F]">
                     <Check className="h-5 w-5" aria-hidden="true" />

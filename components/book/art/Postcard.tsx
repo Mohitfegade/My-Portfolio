@@ -16,14 +16,14 @@ export interface PostcardProps {
 }
 
 /**
- * Vintage "Greetings from Pune" mini postcard sticker tucked at top edge.
+ * Vintage "Greetings from the web" mini postcard sticker tucked at top edge.
  */
 export function Postcard({
-  id = "postcard-pune",
-  city = "Pune",
+  id = "postcard-web",
+  city = "the web",
   text,
   greeting = "Greetings from",
-  stampCode,
+  stampCode = "WEB",
   color = "#FF6A13",
   inkColor = "#14110F",
   rotate,
@@ -31,11 +31,10 @@ export function Postcard({
   className = "",
 }: PostcardProps) {
   const reactId = useId();
-  const rawCity = (text ?? city ?? "Pune").trim() || "Pune";
+  const rawCity = (text ?? city ?? "the web").trim() || "the web";
   const cityLabel = isTodo(rawCity) ? "TODO" : rawCity.toUpperCase();
   const postmark = (
-    stampCode ??
-    (cityLabel === "PUNE" ? "PNQ" : deriveStampCode(cityLabel, 3))
+    stampCode ?? deriveStampCode(cityLabel, 3)
   ).toUpperCase();
 
   const deg = resolveRotation(id, 4, rotate);

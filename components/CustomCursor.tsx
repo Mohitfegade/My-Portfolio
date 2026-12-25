@@ -48,44 +48,40 @@ function resolveCursorVariant(target: EventTarget | null): CursorVariant {
   return "default";
 }
 
-export function CustomCursor({ enabled = true }: CustomCursorProps) {
-  const { isTouch, prefersReducedMotion } = useMouse();
-  const shouldEnable = enabled && !isTouch && !prefersReducedMotion;
+interface ActiveCursorPoint {
+  x: number;
+  y: number;
+  target: EventTarget | null;
+}
 
-  const [isPointerActive, setIsPointerActive] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [variant, setVariant] = useState<CursorVariant>("default");
+interface ActiveCustomCursorProps {
+  initialPoint: ActiveCursorPoint;
+}
 
-  const hasInitializedRef = useRef(false);
+function ActiveCustomCursor({ initialPoint }: ActiveCustomCursorProps) {
+  const [isVisible, setIsVisible] = useState(true);
+  const [variant, setVariant] = useState<CursorVariant>(() =>
+    resolveCursorVariant(initialPoint.target),
+  );
 
-  const rawX = useMotionValue(-100);
-  const rawY = useMotionValue(-100);
+  const rawX = useMotionValue(initialPoint.x);
+  const rawY = useMotionValue(initialPoint.y);
   const ringX = useSpring(rawX, MOUSE_SPRING_CONFIG);
   const ringY = useSpring(rawY, MOUSE_SPRING_CONFIG);
 
   useEffect(() => {
-    if (!shouldEnable || detectTouchDevice()) {
-      hasInitializedRef.current = false;
-      return;
-    }
+    rawX.jump(initialPoint.x);
+    rawY.jump(initialPoint.y);
+    ringX.jump(initialPoint.x);
+    ringY.jump(initialPoint.y);
 
     const updateFromPosition = (
       clientX: number,
       clientY: number,
       target: EventTarget | null,
     ) => {
-      if (!hasInitializedRef.current) {
-        hasInitializedRef.current = true;
-        rawX.jump(clientX);
-        rawY.jump(clientY);
-        ringX.jump(clientX);
-        ringY.jump(clientY);
-        setIsPointerActive(true);
-      } else {
-        rawX.set(clientX);
-        rawY.set(clientY);
-      }
-
+      rawX.set(clientX);
+      rawY.set(clientY);
       setIsVisible(true);
       const nextVariant = resolveCursorVariant(target);
       setVariant((prev) => (prev === nextVariant ? prev : nextVariant));
@@ -132,10 +128,10 @@ export function CustomCursor({ enabled = true }: CustomCursorProps) {
       document.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("blur", handleMouseLeave);
     };
-  }, [shouldEnable, rawX, rawY, ringX, ringY]);
+  }, [initialPoint, rawX, rawY, ringX, ringY]);
 
   useEffect(() => {
-    if (!shouldEnable || !isPointerActive || detectTouchDevice()) {
+    if (detectTouchDevice()) {
       return;
     }
 
@@ -151,11 +147,7 @@ export function CustomCursor({ enabled = true }: CustomCursorProps) {
       root.classList.remove(CURSOR_ACTIVE_CLASS);
       styleEl.remove();
     };
-  }, [shouldEnable, isPointerActive]);
-
-  if (!shouldEnable || !isPointerActive) {
-    return null;
-  }
+  }, []);
 
   const ringSize = RING_SIZE[variant];
   const isView = variant === "view";
@@ -214,6 +206,68 @@ export function CustomCursor({ enabled = true }: CustomCursorProps) {
       </motion.div>
     </div>
   );
+}
+
+export function CustomCursor({ enabled = true }: CustomCursorProps) {
+  const { isTouch, prefersReducedMotion } = useMouse();
+  const shouldEnable = enabled && !isTouch && !prefersReducedMotion;
+  const [initialPoint, setInitialPoint] = useState<ActiveCursorPoint | null>(
+    null,
+  );
+  const hasActivatedRef = useRef(false);
+
+  useEffect(() => {
+    if (!shouldEnable || initialPoint || detectTouchDevice()) {
+      return;
+    }
+
+    const activate = (
+      clientX: number,
+      clientY: number,
+      target: EventTarget | null,
+    ) => {
+      if (hasActivatedRef.current) return;
+      hasActivatedRef.current = true;
+      setInitialPoint({ x: clientX, y: clientY, target });
+    };
+
+    const handleFirstPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      activate(event.clientX, event.clientY, event.target);
+    };
+
+    const handleFirstMouseMove = (event: MouseEvent) => {
+      activate(event.clientX, event.clientY, event.target);
+    };
+
+    const supportsPointerEvents = "PointerEvent" in window;
+
+    if (supportsPointerEvents) {
+      window.addEventListener("pointermove", handleFirstPointerMove, {
+        passive: true,
+        once: true,
+      });
+    } else {
+      window.addEventListener("mousemove", handleFirstMouseMove, {
+        passive: true,
+        once: true,
+      });
+    }
+
+    return () => {
+      if (supportsPointerEvents) {
+        window.removeEventListener("pointermove", handleFirstPointerMove);
+      } else {
+        window.removeEventListener("mousemove", handleFirstMouseMove);
+      }
+    };
+  }, [shouldEnable, initialPoint]);
+
+  if (!shouldEnable || !initialPoint) {
+    return null;
+  }
+
+  return <ActiveCustomCursor initialPoint={initialPoint} />;
 }
 
 export default CustomCursor;

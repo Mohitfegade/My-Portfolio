@@ -21,7 +21,7 @@ export const FIXTURE_STORY_DATA: StoryData = {
     fields: [
       { label: "HOME", value: "Origin City" },
       { label: "BASE", value: "Campus City" },
-      { label: "PROGRAM", value: "B.Tech CSE, 2nd year" },
+      { label: "PROGRAM", value: "B.Tech CSE" },
       { label: "FOCUS", value: "Full-stack development" },
     ],
     roles: [
@@ -163,7 +163,7 @@ export const FIXTURE_YOUTUBE_ITEMS: StoryItem[] = [
     id: "fix-yt-2",
     platform: "youtube",
     kind: "video",
-    title: "[DEV FIXTURE] Second-Year CS Routine",
+    title: "[DEV FIXTURE] CS Builder Routine",
     coverSrc: makeSvgCover("YouTube 02", "#14110F", "#FFFDF8"),
     url: "https://example.invalid/watch?v=fixture2",
     videoId: "dQw4w9WgXcQ",

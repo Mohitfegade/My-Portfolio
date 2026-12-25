@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useTransform } from "framer-motion";
 import { useMouse } from "@/hooks/useMouse";
 import { MOTION_EASE } from "@/lib/motion";
+import { markReady } from "@/lib/readiness";
 
 export interface HeroPortraitProps {
   src?: string;
@@ -15,6 +16,14 @@ export interface HeroPortraitProps {
 const DEFAULT_PORTRAIT_SRC = "/portrait-dissolved.png";
 const DEFAULT_FALLBACK_SRC = "/portrait.png";
 const SVG_FALLBACK_SRC = "/portrait-fallback.svg";
+
+/**
+ * Inline 20×16 WebP LQIP generated from public/portrait.png via sharp
+ * (316 raw bytes, 447 data-URI chars, alpha preserved) so the portrait slot
+ * is never blank on Slow 4G while the full asset streams in.
+ */
+const PORTRAIT_BLUR_DATA_URL =
+  "data:image/webp;base64,UklGRjQBAABXRUJQVlA4WAoAAAAQAAAAEwAADwAAQUxQSK0AAAABgJpt27Llfp7/x90tUt2ZgBWo7tAYgE6k0RmABpkFqE5yd32f58belxUiYgIQF1X8VwSAapoIigZbskgWNK0dmW/0QWKC4k26G/dLIJEshvluHridn7TAQAauQBFVtL3T6ZxNgWCdgYFDyCQoej9ofGyGJmRQtkPeTUAQlYxilR/cb0BOTFG59EJ3XnQiE8nOHNNIGrcGIL8Uy7TgJGnGRSggqL5g4N+fvGyCAABWUDggYAAAAHADAJ0BKhQAEAA/EXKwUCwmpKKwCAGAIgliAABcBpH0Wtcu6AD+6/VKgBVhlfzXJtePMPgNwQTGXDUu1U01zNyAds6wQyLRT7HpTj58e+Z077kziiC17cFn9rGHuKQAAA==";
 
 /**
  * 1.5px cream (#FAF7F2) top/left/right rim light separates dark hair and
@@ -31,6 +40,7 @@ export function HeroPortrait({
 }: HeroPortraitProps) {
   const { x, y, isTouch, prefersReducedMotion } = useMouse();
   const [failedUrls, setFailedUrls] = useState<Record<string, true>>({});
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   const parallaxX = useTransform(x, [-1, 1], [-14, 14]);
   const parallaxY = useTransform(y, [-1, 1], [-10, 10]);
@@ -49,6 +59,13 @@ export function HeroPortrait({
   );
   const currentSrc =
     portraitCandidates.find((candidate) => !failedUrls[candidate]) ?? null;
+  const isSvg = currentSrc?.endsWith(".svg") ?? false;
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      markReady("hero-image");
+    }
+  }, [currentSrc]);
 
   const handleImageError = () => {
     if (!currentSrc) return;
@@ -64,20 +81,23 @@ export function HeroPortrait({
       style={{ perspective: "1000px" }}
     >
       <motion.div
+        data-hero-handoff="true"
+        data-intentional-motion="true"
         className="relative flex h-full w-full items-end justify-center"
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+        initial={prefersReducedMotion ? false : { opacity: 1, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={
           prefersReducedMotion
             ? { duration: 0 }
             : {
-                duration: 0.7,
-                delay: 0.3,
+                duration: 0.65,
+                delay: 0,
                 ease: MOTION_EASE,
               }
         }
       >
         <motion.div
+          data-intentional-motion="true"
           className="relative flex h-full w-full items-end justify-center"
           animate={enableIdleFloat ? { y: [0, -6, 0] } : { y: 0 }}
           transition={
@@ -87,6 +107,7 @@ export function HeroPortrait({
           }
         >
           <motion.div
+            data-intentional-motion="true"
             className={`relative h-full w-full ${
               enableInteractiveMotion ? "will-change-transform" : ""
             }`}
@@ -108,20 +129,23 @@ export function HeroPortrait({
             {currentSrc ? (
               <div className="relative h-full w-full">
                 <Image
+                  ref={imgRef}
                   key={currentSrc}
                   src={currentSrc}
                   alt={alt}
                   fill
                   preload
                   fetchPriority="high"
+                  placeholder={isSvg ? "empty" : "blur"}
+                  blurDataURL={isSvg ? undefined : PORTRAIT_BLUR_DATA_URL}
                   unoptimized={
-                    currentSrc.endsWith(".svg") ||
-                    currentSrc.includes("portrait-dissolved")
+                    isSvg || currentSrc.includes("portrait-dissolved")
                   }
                   sizes="(min-width: 1024px) 42vw, 80vw"
                   className="object-contain object-bottom"
                   style={{ filter: CREAM_RIM_LIGHT_FILTER }}
                   draggable={false}
+                  onLoad={() => markReady("hero-image")}
                   onError={handleImageError}
                 />
               </div>
@@ -136,6 +160,10 @@ export function HeroPortrait({
 }
 
 function PortraitInlineFallback({ alt }: { alt: string }) {
+  useEffect(() => {
+    markReady("hero-image");
+  }, []);
+
   return (
     <div
       role="img"

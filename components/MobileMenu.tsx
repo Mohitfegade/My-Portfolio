@@ -303,7 +303,7 @@ export function MobileMenu({
                 handleClose();
               }}
               aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--ink)]/15 bg-[var(--surface)] text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--ink)]/15 bg-[var(--surface)] text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -326,7 +326,7 @@ export function MobileMenu({
                     href={link.href}
                     onClick={(event) => handleLinkClick(event, link.href)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`group flex items-baseline justify-between border-b border-[var(--ink)]/10 py-3 transition-colors ${
+                    className={`group flex items-baseline justify-between border-b border-[var(--ink)]/10 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       isActive
                         ? "text-accent"
                         : "text-ink hover:text-accent"
@@ -369,7 +369,7 @@ export function MobileMenu({
                 play("velvetindex", { volume: 0.5 });
                 handleClose();
               }}
-              className="inline-flex w-full items-center justify-between rounded-md bg-[var(--ink)] px-5 py-3.5 font-mono text-xs uppercase tracking-widest text-[var(--bg)] transition-colors hover:bg-accent"
+              className="inline-flex w-full items-center justify-between rounded-md bg-[var(--ink)] px-5 py-3.5 font-mono text-xs uppercase tracking-widest text-[var(--bg)] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>{siteData.resume.buttonLabel}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -389,7 +389,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label="Open navigation menu"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--ink)]/15 bg-[var(--surface)]/80 text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--ink)]/15 bg-[var(--surface)]/80 text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </button>

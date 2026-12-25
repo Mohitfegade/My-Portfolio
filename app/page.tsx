@@ -8,13 +8,12 @@ import JourneyDivider from "@/components/JourneyDivider";
 import ActivitySection from "@/components/ActivitySection";
 import ActivitySkeleton from "@/components/ActivitySkeleton";
 import CustomCursor from "@/components/CustomCursor";
+import ProjectsSection from "@/components/projects/ProjectsSection";
 import { siteData } from "@/data/site";
-import defaultProjects from "@/data/projects";
-import type { Project } from "@/types/work";
+import { SECTION_MIN_HEIGHTS } from "@/lib/layout/sectionSizes";
 
 import StorySection from "@/components/story/StorySection";
 const SkillsSection = dynamic(() => import("@/components/SkillsSection"));
-const WorkSection = dynamic(() => import("@/components/WorkSection"));
 const JourneySection = dynamic(() => import("@/components/JourneySection"));
 const Footer = dynamic(() => import("@/components/Footer"));
 
@@ -39,17 +38,14 @@ function resolvePublicAsset(candidates: Array<string | undefined>, fallback: str
   return fallback;
 }
 
-function resolveProjects(): Project[] {
-  return defaultProjects.map((project) => ({
-    ...project,
-    character: {
-      ...project.character,
-      sprite: resolvePublicAsset(
-        [project.character.sprite, project.character.placeholderSprite],
-        project.character.placeholderSprite,
-      ),
-    },
-  }));
+function SectionFallback({ minHeight }: { minHeight: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="w-full"
+      style={{ minHeight }}
+    />
+  );
 }
 
 export default function HomePage() {
@@ -61,7 +57,6 @@ export default function HomePage() {
     ],
     siteData.portrait.fallbackSrc,
   );
-  const resolvedProjects = resolveProjects();
   const customVacuumImageSrc = resolvePublicAsset(
     ["/vacuum.webp", "/vacuum.png"],
     "",
@@ -71,22 +66,83 @@ export default function HomePage() {
     <>
       <CustomCursor />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero portraitSrc={portraitSrc} />
-        <Suspense fallback={null}>
-          <StorySection />
-        </Suspense>
-        <SkillsSection
-          customVacuumImageSrc={customVacuumImageSrc || undefined}
-        />
-        <WorkSection projects={resolvedProjects} />
+        <div
+          style={{
+            contentVisibility: "auto",
+            containIntrinsicBlockSize: SECTION_MIN_HEIGHTS.story,
+          }}
+        >
+          <Suspense
+            fallback={<SectionFallback minHeight={SECTION_MIN_HEIGHTS.story} />}
+          >
+            <StorySection />
+          </Suspense>
+        </div>
+        <div
+          style={{
+            contentVisibility: "auto",
+            containIntrinsicBlockSize: SECTION_MIN_HEIGHTS.skills,
+          }}
+        >
+          <Suspense
+            fallback={<SectionFallback minHeight={SECTION_MIN_HEIGHTS.skills} />}
+          >
+            <SkillsSection
+              customVacuumImageSrc={customVacuumImageSrc || undefined}
+            />
+          </Suspense>
+        </div>
+        <div
+          style={{
+            contentVisibility: "auto",
+            containIntrinsicBlockSize: SECTION_MIN_HEIGHTS.projects,
+          }}
+        >
+          <Suspense
+            fallback={
+              <SectionFallback minHeight={SECTION_MIN_HEIGHTS.projects} />
+            }
+          >
+            <ProjectsSection />
+          </Suspense>
+        </div>
         <JourneyDivider />
-        <JourneySection />
-        <Suspense fallback={<ActivitySkeleton />}>
-          <ActivitySection />
+        <Suspense
+          fallback={<SectionFallback minHeight={SECTION_MIN_HEIGHTS.journey} />}
+        >
+          <JourneySection />
         </Suspense>
+        <div
+          style={{
+            contentVisibility: "auto",
+            containIntrinsicBlockSize: SECTION_MIN_HEIGHTS.activity,
+          }}
+        >
+          <Suspense
+            fallback={
+              <div style={{ minHeight: SECTION_MIN_HEIGHTS.activity }}>
+                <ActivitySkeleton />
+              </div>
+            }
+          >
+            <ActivitySection />
+          </Suspense>
+        </div>
       </main>
-      <Footer />
+      <div
+        style={{
+          contentVisibility: "auto",
+          containIntrinsicBlockSize: SECTION_MIN_HEIGHTS.footer,
+        }}
+      >
+        <Suspense
+          fallback={<SectionFallback minHeight={SECTION_MIN_HEIGHTS.footer} />}
+        >
+          <Footer />
+        </Suspense>
+      </div>
     </>
   );
 }

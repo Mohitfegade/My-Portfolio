@@ -114,10 +114,9 @@ export function buildAboutSpread(
       };
     });
 
-  const homeField = about.fields.find((f) => f.label === "HOME");
-  const baseField = about.fields.find((f) => f.label === "BASE");
   const programField = about.fields.find((f) => f.label === "PROGRAM");
   const focusField = about.fields.find((f) => f.label === "FOCUS");
+  const statusField = about.fields.find((f) => f.label === "STATUS");
 
   const firstName = about.fullName.split(" ")[0] || "Mohit";
   const roleSummary =
@@ -125,12 +124,7 @@ export function buildAboutSpread(
       ? `${programField.value} · Full-stack Builder`
       : "Student & Full-stack Builder";
 
-  const originSummary =
-    baseField && !isTodo(baseField.value)
-      ? homeField && !isTodo(homeField.value)
-        ? `${baseField.value}, India (from Bhusawal)`
-        : `${baseField.value}, India`
-      : "India";
+  const originSummary = "IND";
 
   const missionSummary =
     focusField && !isTodo(focusField.value)
@@ -138,8 +132,8 @@ export function buildAboutSpread(
       : "Full-stack development, hackathons & building in public.";
 
   const availabilitySummary =
-    baseField && !isTodo(baseField.value)
-      ? `${siteData.availability} · ${baseField.value}`
+    statusField && !isTodo(statusField.value)
+      ? statusField.value
       : siteData.availability;
 
   const communitiesSummary = about.roles
@@ -193,7 +187,7 @@ export function buildAboutSpread(
               src={about.portraitSrc}
               fallbackSrc={about.portraitFallbackSrc}
               alt={`Portrait of ${about.fullName}`}
-              caption="MOHIT · PUNE, IN"
+              caption="MOHIT · IND"
               widthC={2.36}
               centered={false}
             />
@@ -231,7 +225,7 @@ export function buildAboutSpread(
                 letterSpacing: "0.1em",
               }}
             >
-              B.TECH CSE • FULL-STACK BUILDER • PUNE
+              B.TECH CSE • FULL-STACK BUILDER • IND
             </div>
           </div>
 

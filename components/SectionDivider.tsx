@@ -1,4 +1,24 @@
-import { TOWN_PALETTE } from "@/data/projects";
+const TOWN_PALETTE = {
+  bg: "#FAF7F2",
+  cream: "#FFFDF8",
+  ink: "#14110F",
+  accent: "#FF6A13",
+  grayLight: "#E9E3DA",
+  grayMid: "#D8D0C4",
+  grayDark: "#BDB3A5",
+  terracotta: "#C9795A",
+  terracottaShadow: "#B06346",
+  sage: "#A9B8A0",
+  sageShadow: "#91A387",
+  deepSage: "#7E9275",
+  deepSageShadow: "#687B60",
+  dustyBlue: "#9DB1C3",
+  dustyBlueShadow: "#8399AE",
+  mustard: "#E0B25A",
+  mustardShadow: "#C69A44",
+  blush: "#E8C4B0",
+  blushShadow: "#D1AA94",
+} as const;
 
 export type SectionDividerVariant =
   | "hero-to-about"

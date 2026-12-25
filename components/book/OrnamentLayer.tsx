@@ -169,7 +169,7 @@ function OrnamentLayerInner({
         className="pointer-events-none relative"
         style={{ width: widthExpr, height: heightExpr }}
       >
-        {/* Top-tucked "Greetings from Pune" postcard behind book top edge */}
+        {/* Top-tucked "Greetings from the web" postcard behind book top edge */}
         <div
           ref={postcardRef}
           aria-hidden="true"
@@ -185,7 +185,7 @@ function OrnamentLayerInner({
             visibility: isTurning ? "hidden" : "visible",
           }}
         >
-          <Postcard city="Pune" greeting="Greetings from" className="w-full" />
+          <Postcard id="postcard-web" city="the web" greeting="Greetings from" stampCode="WEB" className="w-full" />
         </div>
 
         {/* Closed cover right-edge peeking stickers behind cover edge */}

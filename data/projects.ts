@@ -1,199 +1,159 @@
-import type { Project } from "@/types/work";
+import type { Project, ProjectWithCompat } from "@/lib/projects/types";
 
-export const SCENE_VIEWBOX = {
-  width: 1600,
-  height: 700,
-  laneMinY: 520,
-  laneMaxY: 640,
-} as const;
-
-export const TOWN_PALETTE = {
-  bg: "#FAF7F2",
-  cream: "#FFFDF8",
-  ink: "#14110F",
-  accent: "#FF6A13",
-  grayLight: "#E9E3DA",
-  grayMid: "#D8D0C4",
-  grayDark: "#BDB3A5",
-  terracotta: "#C9795A",
-  terracottaShadow: "#B06346",
-  sage: "#A9B8A0",
-  sageShadow: "#91A387",
-  deepSage: "#7E9275",
-  deepSageShadow: "#687B60",
-  dustyBlue: "#9DB1C3",
-  dustyBlueShadow: "#8399AE",
-  mustard: "#E0B25A",
-  mustardShadow: "#C69A44",
-  blush: "#E8C4B0",
-  blushShadow: "#D1AA94",
-} as const;
-
-export const projects: Project[] = [
+/**
+ * Seeded portfolio projects — ONLY verified facts from the user prompt.
+ * Unknown fields stay "TODO" and their UI is hidden in production.
+ */
+export const projectEntries: Project[] = [
   {
-    id: "grabit",
-    name: "GrabIt",
-    oneLiner: "Peer-to-peer rental marketplace",
-    description:
-      "TODO: Add full GrabIt project description covering borrower/lender flows, trust & listing mechanics, and key engineering outcomes.",
-    role: "TODO: Role (e.g. Full-stack Developer)",
+    slug: "precious",
+    title: "Precious",
+    tagline: "Share moments, not things.",
+    blurb:
+      "Interactive digital gift pages with photos, messages, music and scratch-to-reveal cards.",
+    dateLabel: "TODO",
+    status: "live",
+    coverSrc: "/projects/precious/cover.webp",
+    role: "TODO",
+    team: "TODO",
+    duration: "TODO",
     stack: [
-      "TODO: Frontend stack",
-      "TODO: Backend stack",
-      "TODO: Database / Auth",
+      "Next.js 14",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "GSAP",
+      "Supabase",
+      "Razorpay",
+      "Google Gemini",
+      "Claude",
     ],
-    // TODO: Uncomment and populate live / github URLs when ready (empty links hide action buttons in ProjectDrawer).
     links: {
-      // live: "https://grabit.example.com",
-      // github: "https://github.com/mohit/grabit",
+      live: "https://precious.preciousofficial-co.workers.dev/",
+      github: "https://github.com/Mohitfegade/Precious",
+      caseStudy: "TODO",
     },
-    status: "TODO: Status (e.g. Live / In Progress)",
-    color: "#FF6A13",
-    building: {
-      type: "shop",
-      x: 230,
-      doorX: 230,
+    overview: {
+      problem: "A traditional greeting card gets tucked into a drawer.",
+      solution:
+        "Precious lets anyone design an interactive, animated surprise page with personalized messages, photo galleries, background music and scratch-to-reveal cards.",
     },
-    character: {
-      sprite: "/characters/student-1.png",
-      placeholderSprite: "/characters/placeholder-1.svg",
-      laptopAnchor: { x: 64, y: 58 },
-      size: { width: 110, height: 165 },
-    },
-    screenshots: [
+    features: [
+      "Scratch-to-reveal foil cards that uncover photos and personal notes",
+      "Background music paired with the story",
+      "Photo gallery layouts for mobile and desktop (masonry, staggered, carousel)",
+      "Occasion themes for birthdays, anniversaries, Rakhi, farewells and graduations",
+      "AI message suggestions based on relationship, occasion and tone",
+      "Razorpay checkout with server-side signature verification for premium themes",
+    ],
+    gallery: [
       {
-        src: "/projects/grabit-1.svg",
-        alt: "GrabIt rental marketplace discovery screen",
-        caption: "TODO: Add caption for GrabIt discovery screen",
+        src: "/projects/precious/gallery/shot-1.webp",
+        alt: "Precious landing page, Gift Pages People Love occasion cards carousel",
       },
       {
-        src: "/projects/grabit-2.svg",
-        alt: "GrabIt item detail and rental booking view",
-        caption: "TODO: Add caption for GrabIt booking screen",
+        src: "/projects/precious/gallery/shot-2.webp",
+        alt: "Precious landing page, What People Are Saying testimonials carousel",
+      },
+      {
+        src: "/projects/precious/gallery/shot-3.webp",
+        alt: "Precious landing page, pricing section preview",
       },
     ],
+    architectureSrc: "TODO",
+    challenges: "TODO",
   },
   {
-    id: "gst-platform",
-    name: "GST platform",
-    oneLiner: "AI-assisted GST compliance for micro enterprises and accountants",
-    description:
-      "TODO: Add full GST platform description covering AI-assisted filing workflows, invoice reconciliation, and micro-enterprise usability.",
-    role: "TODO: Role (e.g. Full-stack / AI Engineer)",
-    stack: [
-      "TODO: Frontend stack",
-      "TODO: Backend / API",
-      "TODO: AI / LLM layer",
-    ],
-    // TODO: Uncomment and populate live / github URLs when ready.
+    slug: "gst-saathi",
+    title: "GST Saathi",
+    tagline: "GST paperwork, sorted before the deadline.",
+    blurb:
+      "GST platform that reads purchase bills and matches them to GSTR-2B for accountants.",
+    dateLabel: "TODO",
+    status: "live",
+    coverSrc: "/projects/gst-saathi/cover.webp",
+    role: "TODO",
+    team: "TODO",
+    duration: "TODO",
+    stack: ["Next.js 16", "TypeScript", "Supabase", "Vitest"],
     links: {
-      // live: "https://gst-platform.example.com",
-      // github: "https://github.com/mohit/gst-platform",
+      live: "https://cagent-dusky.vercel.app/",
+      github: "https://github.com/Mohitfegade/CAgent",
+      caseStudy: "TODO",
     },
-    status: "TODO: Status (e.g. Beta / In Development)",
-    color: "#2B6CB0",
-    building: {
-      type: "office",
-      x: 600,
-      doorX: 600,
+    overview: {
+      problem:
+        "Small shops keep their purchase bills on paper and WhatsApp, and a supplier's missed or wrong invoice can silently block the buyer's input tax credit.",
+      solution:
+        "Clients upload purchase bills; the app extracts the details, checks GSTIN and tax math, and matches them against GSTR-2B so accountants see which credits are at risk. A person approves every decision and files on the GST portal.",
     },
-    character: {
-      sprite: "/characters/student-2.png",
-      placeholderSprite: "/characters/placeholder-2.svg",
-      laptopAnchor: { x: 62, y: 57 },
-      size: { width: 110, height: 165 },
-    },
-    screenshots: [
+    features: [
+      "A simple upload link per client for bill photos and PDFs",
+      "Bill details extracted and tax math checked, with unclear items flagged for review",
+      "Matching against imported GSTR-2B JSON or CSV, showing rupees of input tax credit at risk",
+      "Near-match detection for rounding differences, invoice-number typos and adjacent-period reporting",
+      "Rule citations and tracking of the 14th GSTR-2B cut-off",
+      "Human approval on every decision; nothing is filed automatically",
+    ],
+    gallery: [
       {
-        src: "/projects/gst-platform-1.svg",
-        alt: "GST platform compliance dashboard preview",
-        caption: "TODO: Add caption for GST platform dashboard",
+        src: "/projects/gst-saathi/gallery/shot-1.webp",
+        alt: "GST Saathi landing page, late fee highlights and how-it-works section",
       },
       {
-        src: "/projects/gst-platform-2.svg",
-        alt: "GST platform AI invoice assistant preview",
-        caption: "TODO: Add caption for GST platform AI assistant",
+        src: "/projects/gst-saathi/gallery/shot-2.webp",
+        alt: "GST Saathi landing page, four-step workflow and bill check cards",
+      },
+      {
+        src: "/projects/gst-saathi/gallery/shot-3.webp",
+        alt: "GST Saathi landing page, near-matches, rule citations, and accountant/shop-owner comparison",
       },
     ],
+    architectureSrc: "TODO",
+    challenges: "TODO",
   },
   {
-    id: "uplog",
-    name: "Uplog",
-    oneLiner: "Community platform to publicly document real-life journeys",
-    description:
-      "TODO: Add full Uplog description covering public progress logs, community engagement, and MERN architecture highlights.",
-    role: "TODO: Role (e.g. Full-stack Developer)",
-    stack: ["MongoDB", "Express", "React", "Node.js"],
-    // TODO: Uncomment and populate live / github URLs when ready.
+    slug: "snake-game",
+    title: "Snake Game",
+    tagline: "The classic Snake game, in the browser.",
+    blurb:
+      "Classic Snake in the browser with live score, timer and high-score tracking.",
+    dateLabel: "TODO",
+    status: "live",
+    coverSrc: "/projects/snake-game/cover.webp",
+    role: "TODO",
+    team: "TODO",
+    duration: "TODO",
+    stack: ["TODO"],
     links: {
-      // live: "https://uplog.example.com",
-      // github: "https://github.com/mohit/uplog",
+      live: "https://snake-game-five-phi-19.vercel.app/",
+      github: "TODO",
+      caseStudy: "TODO",
     },
-    status: "TODO: Status (e.g. Live / Shipped)",
-    color: "#D97706",
-    building: {
-      type: "cafe",
-      x: 980,
-      doorX: 980,
+    overview: {
+      problem: "TODO",
+      solution:
+        "A browser version of Snake with start and restart controls, a live score and timer, and high-score tracking.",
     },
-    character: {
-      sprite: "/characters/student-3.png",
-      placeholderSprite: "/characters/placeholder-3.svg",
-      laptopAnchor: { x: 63, y: 58 },
-      size: { width: 110, height: 165 },
-    },
-    screenshots: [
-      {
-        src: "/projects/uplog-1.svg",
-        alt: "Uplog public journey feed preview",
-        caption: "TODO: Add caption for Uplog journey feed",
-      },
-      {
-        src: "/projects/uplog-2.svg",
-        alt: "Uplog milestone timeline preview",
-        caption: "TODO: Add caption for Uplog milestone timeline",
-      },
-    ],
-  },
-  {
-    id: "omnistore",
-    name: "OmniStore",
-    oneLiner: "Windows desktop storage manager built for a hackathon",
-    description:
-      "TODO: Add full OmniStore description covering storage analysis, desktop UX with PySide6, and hackathon goals.",
-    role: "TODO: Role (e.g. Desktop Engineer)",
-    stack: ["Python", "PySide6", "TODO: Additional libs"],
-    // TODO: Uncomment and populate live / github URLs when ready.
-    links: {
-      // live: "https://omnistore.example.com",
-      // github: "https://github.com/mohit/omnistore",
-    },
-    status: "Hackathon",
-    color: "#0F766E",
-    building: {
-      type: "warehouse",
-      x: 1350,
-      doorX: 1350,
-    },
-    character: {
-      sprite: "/characters/student-4.png",
-      placeholderSprite: "/characters/placeholder-4.svg",
-      laptopAnchor: { x: 64, y: 57 },
-      size: { width: 110, height: 165 },
-    },
-    screenshots: [
-      {
-        src: "/projects/omnistore-1.svg",
-        alt: "OmniStore Windows desktop storage overview",
-        caption: "TODO: Add caption for OmniStore storage overview",
-      },
-      {
-        src: "/projects/omnistore-2.svg",
-        alt: "OmniStore disk cleanup and breakdown view",
-        caption: "TODO: Add caption for OmniStore breakdown view",
-      },
-    ],
+    features: ["Live score, timer and high score", "Start and restart controls"],
+    gallery: [],
+    architectureSrc: "TODO",
+    challenges: "TODO",
   },
 ];
+
+const ACCENT_COLORS = ["#FF6A13", "#2B6CB0", "#3DDC84"] as const;
+
+/**
+ * Compatibility export keeping read-only Story (`AboutSpread.tsx`) and
+ * Skills (`lib/skillProjects.ts`) consumers working untouched.
+ */
+export const projects: ProjectWithCompat[] = projectEntries.map((p, idx) => ({
+  ...p,
+  id: p.slug,
+  name: p.title,
+  oneLiner: p.tagline,
+  color: ACCENT_COLORS[idx % ACCENT_COLORS.length],
+}));
 
 export default projects;

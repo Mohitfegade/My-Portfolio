@@ -634,7 +634,7 @@ function CreatorAvatarTile({
           <img
             src={creator.avatarUrl}
             alt={creator.name}
-            loading="eager"
+            loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
@@ -844,7 +844,7 @@ export function ConsumptionRightBlueprint({
                   <img
                     src={vid.thumbnailUrl}
                     alt={vid.title}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"

@@ -200,6 +200,8 @@ export function Vacuum({
                     src={imageSrc}
                     alt=""
                     aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     onLoad={() => setLoadedImageSrc(imageSrc)}
                     onError={() => setFailedImageSrc(imageSrc)}

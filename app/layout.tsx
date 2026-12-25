@@ -1,74 +1,64 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import {
-  Anton,
-  Caveat,
-  DotGothic16,
-  Instrument_Serif,
-  JetBrains_Mono,
-  Space_Grotesk,
-} from "next/font/google";
+import AnalyticsGate from "@/components/analytics/AnalyticsGate";
+import WebVitalsDev from "@/components/analytics/WebVitalsDev";
+import { fontVariables } from "@/lib/fonts";
 import { siteMetadata } from "@/lib/seo";
+import {
+  buildPersonJsonLd,
+  buildWebSiteJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo/jsonLd";
+import { buildPreloaderGateScript } from "@/lib/preloader/handoff";
+import preloaderMeta from "@/public/preloader/meta.json";
+import Preloader from "@/components/preloader/Preloader";
 import "./globals.css";
-
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-anton",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-});
-
-const dotGothic = DotGothic16({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-dotgothic16",
-  display: "swap",
-});
 
 export const metadata: Metadata = siteMetadata;
 
+export const viewport: Viewport = {
+  themeColor: "#FAF7F2",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const personJsonLd = serializeJsonLd(buildPersonJsonLd());
+const websiteJsonLd = serializeJsonLd(buildWebSiteJsonLd());
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${anton.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${caveat.variable} ${dotGothic.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={fontVariables}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js")`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: buildPreloaderGateScript(preloaderMeta.bg),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: personJsonLd }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: websiteJsonLd }}
+        />
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body
         suppressHydrationWarning
         className="bg-[var(--bg)] text-[var(--ink)] font-sans antialiased"
       >
+        <Preloader />
         {children}
-        <Analytics />
-        <SpeedInsights />
+        <AnalyticsGate />
+        <WebVitalsDev />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import HeroShader from "./hero/HeroShader";
+import HeroTagsMount from "./hero/HeroTagsMount";
 import HeroDecor from "./HeroDecor";
 import HeroHeadline from "./HeroHeadline";
 import HeroPortrait from "./HeroPortrait";
@@ -15,7 +16,7 @@ export interface HeroProps {
 }
 
 const PORTRAIT_STAGE_CLASS =
-  "absolute bottom-0 left-[calc(50%+var(--portrait-x,0px))] -translate-x-1/2 aspect-[4/5] h-[calc(90svh*var(--portrait-scale,8))] lg:h-[calc(150svh*var(--portrait-scale,1))] lg:max-h-[calc(200svh-96px)]";
+  "absolute bottom-0 left-[calc(50%+var(--portrait-x,0px))] -translate-x-1/2 aspect-[4/5] h-[calc(90svh*var(--portrait-scale,1))] lg:h-[calc(150svh*var(--portrait-scale,1))] lg:max-h-[calc(200svh-96px)]";
 
 export function Hero({ portraitSrc, children }: HeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -33,13 +34,28 @@ export function Hero({ portraitSrc, children }: HeroProps) {
         aria-hidden="true"
       />
 
-      <HeroShader heroRef={heroRef} />
+      <div
+        data-intentional-motion="true"
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      >
+        <HeroShader heroRef={heroRef} />
+      </div>
 
       <div
+        data-intentional-motion="true"
         className="pointer-events-none absolute inset-0 z-decor"
         aria-hidden="true"
       >
         <HeroDecor />
+      </div>
+
+      <div
+        data-intentional-motion="true"
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      >
+        <HeroTagsMount heroRef={heroRef} />
       </div>
 
       <div className="relative z-[10] flex w-full justify-center pt-24 lg:px-4 lg:absolute lg:inset-x-0 lg:top-[58%] lg:-translate-y-1/2 lg:pt-0">
@@ -54,7 +70,10 @@ export function Hero({ portraitSrc, children }: HeroProps) {
         />
       </div>
 
-      <div className={`${PORTRAIT_STAGE_CLASS} z-[25] pointer-events-none`}>
+      <div
+        data-hero-free="true"
+        className={`${PORTRAIT_STAGE_CLASS} z-[25] pointer-events-none`}
+      >
         <PortraitParticles
           imageSrc={siteData.portrait.src}
           dissolveSrc={resolvedDissolveSrc}

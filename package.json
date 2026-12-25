@@ -9,7 +9,18 @@
     "lint": "eslint .",
     "portrait:dissolve": "node scripts/dissolve-portrait.mjs",
     "logos:fetch": "node scripts/fetch-skill-logos.mjs",
-    "perf:turn": "node scripts/perf-turn.mjs"
+    "perf:turn": "node scripts/perf-turn.mjs",
+    "capture:projects": "node scripts/capture-project-screenshots.mjs",
+    "prepare:covers": "node scripts/prepare-project-covers.mjs",
+    "measure:ring": "node scripts/measure-projects-ring.mjs",
+    "audit:site": "node scripts/audit-site.mjs",
+    "bake:posters": "node scripts/bake-posters.mjs",
+    "test:e2e": "playwright test",
+    "check:content": "node scripts/check-content.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "audit:visual": "node scripts/visual-stability.mjs",
+    "check:env": "node scripts/check-env.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -24,6 +35,10 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "@next/bundle-analyzer": "^16.5.3",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/nodemailer": "^8.0.2",
@@ -31,6 +46,8 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
+    "knip": "^6.58.0",
+    "lighthouse": "^13.9.1",
     "playwright": "^1.66.0",
     "postcss": "^8.5.34",
     "sharp": "^0.35.6",

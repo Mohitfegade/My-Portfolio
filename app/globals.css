@@ -5,6 +5,7 @@
   --surface: #fefdfd;
   --ink: #14110F;
   --accent: #FF6A13;
+  --accent-text: #C2410C;
   --nav-height: 62px;
   --section-pad-y: clamp(48px, 7vw, 96px);
   --divider-h: 48px;
@@ -70,8 +71,14 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height, 72px) + 24px);
   background-color: var(--bg);
   color: var(--ink);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -86,8 +93,30 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #FF6A13;
   outline-offset: 2px;
+}
+
+/* Progressive reveal contract */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 16px));
+}
+
+[data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--reveal-dur, 520ms) var(--reveal-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--reveal-dur, 520ms) var(--reveal-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Anchor scroll offset for floating navbar (Story stage already pads top by --nav-height; scroll-mode Journey pins at top=0) */
@@ -114,4 +143,30 @@ html {
   #activity-card:has([data-cat-hover]:hover) .ring-tick {
     transition-duration: 0ms !important;
   }
+}
+
+/* Preloader gate styling */
+html[data-preloader="on"] body {
+  overflow: hidden;
+}
+
+html[data-preloader="off"] [data-preloader-overlay="true"] {
+  display: none !important;
+}
+
+/* Hide hero shader / custom cursor during active preloader so they fade in smoothly after preloader:done */
+html[data-handoff="on"] [data-hero-shader="true"],
+html[data-handoff="on"] [data-custom-cursor="true"] {
+  opacity: 0 !important;
+}
+
+[data-hero-shader="true"],
+[data-custom-cursor="true"] {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep hero in its final painted state on frame 0 during seamless preloader handoff */
+html[data-handoff="on"] #home [data-hero-handoff="true"] {
+  opacity: 1 !important;
+  transform: none !important;
 }

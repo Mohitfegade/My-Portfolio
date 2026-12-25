@@ -33,8 +33,8 @@ export const journeyChapters: readonly Chapter[] = [
     title: "Learning in public",
     accentWord: "public",
     story:
-      "I am a Google Student Ambassador, a member of GDG Pune and a Postman Student Expert.",
-    chips: ["Google Student Ambassador", "GDG Pune", "Postman Student Expert"],
+      "I am a Google Student Ambassador, a member of GDG and a Postman Student Expert.",
+    chips: ["Google Student Ambassador", "GDG", "Postman Student Expert"],
     photos: [],
     stickers: ["mic", "badge"],
   },
@@ -81,8 +81,8 @@ export const journeyChapters: readonly Chapter[] = [
     title: "Still building",
     accentWord: "building",
     story:
-      "I am a second-year B.Tech Computer Science student in Pune, looking for an internship where I can ship real work.",
-    chips: ["Pune", "Open to internships"],
+      "I am a B.Tech Computer Science student, looking for an internship where I can ship real work.",
+    chips: ["Open to internships"],
     photos: [],
     stickers: ["pin", "rocket"],
   },

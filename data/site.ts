@@ -1,3 +1,4 @@
+import { cleanSocialUrl } from "../lib/url/cleanSocial";
 import { getEnabledNavLinks } from "./navLinks";
 
 export interface NavLink {
@@ -13,11 +14,11 @@ export type SocialPlatform =
   | "email";
 
 export const socials: Record<SocialPlatform, string> = {
-  github: "https://github.com/Mohitfegade",
-  linkedin: "https://linkedin.com/in/mohit",
-  youtube: "https://www.youtube.com/@mohitfegadeofficial",
-  instagram: "https://www.instagram.com/mohitfegadeofficial?igsh=NjFxYnl0eWdmMXpr",
-  email: "mailto:mohitfegadeofficial@gmail.com",
+  github: cleanSocialUrl("https://github.com/Mohitfegade"),
+  linkedin: cleanSocialUrl("https://www.linkedin.com/in/mohitfegade777/"),
+  youtube: cleanSocialUrl("https://www.youtube.com/@mohitfegadeofficial"),
+  instagram: cleanSocialUrl("https://www.instagram.com/mohitfegadeofficial/"),
+  email: cleanSocialUrl("mailto:mohitfegadeofficial@gmail.com"),
 };
 
 export interface SocialLink {
@@ -49,6 +50,7 @@ export interface SiteData {
   fullName: string;
   role: string;
   location: string;
+  showLocationInMeta: boolean;
   tagline: Tagline;
   availability: string;
   socials: readonly SocialLink[];
@@ -62,7 +64,8 @@ export const siteData: SiteData = {
   name: "MOHIT",
   fullName: "Mohit",
   role: "Full-stack developer",
-  location: "Pune, India",
+  location: "IND",
+  showLocationInMeta: false,
   tagline: {
     prefix: "Build Your ",
     accent: "Legacy",
@@ -97,7 +100,7 @@ export const siteData: SiteData = {
   ],
   badges: [
     "Google Student Ambassador",
-    "GDG Pune",
+    "GDG",
     "Postman Student Expert",
   ],
   resume: {

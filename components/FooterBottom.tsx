@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { play } from "@/lib/sound";
@@ -32,9 +33,16 @@ export function FooterBottom({
 
   return (
     <div className="flex w-full flex-col items-start justify-between gap-4 pt-6 sm:flex-row sm:items-center">
-      <p className="font-mono text-xs tracking-wide text-[#8C867E]">
-        {copyrightText}
-      </p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-wide text-[#8C867E]">
+        <p>{copyrightText}</p>
+        <span aria-hidden="true">·</span>
+        <Link
+          href="/privacy"
+          className="rounded-sm transition-colors duration-200 hover:text-[#FFFDF8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6A13]"
+        >
+          Privacy
+        </Link>
+      </div>
 
       <button
         type="button"

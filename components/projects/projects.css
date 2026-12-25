@@ -1,0 +1,121 @@
+/* Projects true curved 3D panorama drum carousel & card styles.
+   Zero backdrop-filter, zero live blur, zero box-shadow animation, zero mix-blend-mode. */
+
+.projects-card {
+  container-type: inline-size;
+  aspect-ratio: 2.3 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+  width: 100%;
+  background-color: #1c1917;
+  transform: translate3d(0, 0, 0);
+  text-decoration: none;
+  color: #fffdf8;
+}
+
+.projects-card-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projects-card:hover .projects-card-cover,
+.projects-card:focus-visible .projects-card-cover {
+  transform: scale(1.03);
+}
+
+.projects-card-blur {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    #000 14%,
+    transparent 38%
+  );
+  mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 38%);
+}
+
+.projects-card-pill {
+  background-color: rgba(20, 17, 15, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fffdf8;
+  transition: opacity 220ms ease, background-color 220ms ease;
+}
+
+.projects-card:hover .projects-card-pill,
+.projects-card:focus-visible .projects-card-pill {
+  background-color: rgba(20, 17, 15, 0.85);
+}
+
+.projects-ring-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+  user-select: none;
+}
+
+.projects-ring-3d {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.projects-curved-slice {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: #14110f;
+}
+
+.projects-floor-track {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: min(94%, 1260px);
+  height: 92px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.projects-snap-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 24px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.projects-snap-row::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-snap-item {
+  flex: 0 0 88%;
+  scroll-snap-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-card-cover,
+  .projects-card-pill {
+    transition: none;
+  }
+}

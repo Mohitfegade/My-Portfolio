@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { siteData } from "@/data/site";
+import { getSiteUrl } from "@/lib/siteUrl";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohit.dev";
-const tagline = `${siteData.tagline.prefix}${siteData.tagline.accent}`;
-const siteTitle = `${siteData.fullName} | Full-stack Developer`;
-const siteDescription = `${tagline}. ${siteTitle} based in ${siteData.location}.`;
+const siteUrl = getSiteUrl();
+const showLocationInMeta =
+  (siteData as { showLocationInMeta?: boolean }).showLocationInMeta === true;
+const siteTitle = showLocationInMeta
+  ? "Mohit Fegade - Full-Stack Developer, Pune"
+  : "Mohit Fegade - Full-Stack Developer";
+const siteDescription = showLocationInMeta
+  ? "Second-year B.Tech CSE student and full-stack developer in Pune building web apps."
+  : "Full-stack developer pursuing B.Tech CSE and open to internships. Projects, activity and ways to get in touch.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -13,10 +19,13 @@ export const siteMetadata: Metadata = {
     template: `%s | ${siteData.fullName}`,
   },
   description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     siteData.fullName,
     siteData.role,
-    siteData.location,
+    ...(showLocationInMeta ? [siteData.location] : []),
     "Next.js",
     "TypeScript",
     "System Architecture",
@@ -32,38 +41,22 @@ export const siteMetadata: Metadata = {
   ],
   creator: siteData.fullName,
   publisher: siteData.fullName,
-  icons: {
-    icon: [
-      {
-        url: "/favicon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
-  },
   openGraph: {
     title: siteTitle,
-    description: `${tagline} — ${siteTitle} in ${siteData.location}.`,
+    description: siteDescription,
     url: "/",
-    siteName: `${siteData.fullName} Portfolio`,
+    siteName: siteData.fullName,
     locale: "en_IN",
     type: "website",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: `${siteTitle} — ${tagline}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: `${tagline} — ${siteTitle} in ${siteData.location}.`,
-    images: ["/og-image.svg"],
+    description: siteDescription,
   },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,

@@ -464,6 +464,8 @@ export function FlipStage({
     return null;
   }
 
+  const hasTabs = showSwitcher && panels.length > 1;
+
   const cardStyle =
     mobileHeight !== null
       ? {
@@ -488,7 +490,7 @@ export function FlipStage({
         </div>
       ) : null}
 
-      {showSwitcher && panels.length > 1 ? (
+      {hasTabs ? (
         <TabSwitcher
           panels={panels}
           activeId={selectedId}
@@ -500,9 +502,9 @@ export function FlipStage({
 
       <div
         ref={cardRef}
-        role="tabpanel"
-        id={getPanelId(selectedId)}
-        aria-labelledby={getTabId(selectedId)}
+        role={hasTabs ? "tabpanel" : undefined}
+        id={hasTabs ? getPanelId(selectedId) : undefined}
+        aria-labelledby={hasTabs ? getTabId(selectedId) : undefined}
         style={cardStyle}
         className={`relative w-full md:h-[760px] lg:h-[540px] ${
           mobileHeight !== null ? "overflow-hidden" : ""

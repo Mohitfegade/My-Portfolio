@@ -1,0 +1,1544 @@
+{
+  "url": "http://localhost:3005",
+  "outDir": "docs/audit/baseline",
+  "timestamp": "2026-12-25T03:51:22.989Z",
+  "git": {
+    "head": "dee0679",
+    "dirty": true,
+    "changedCount": 62
+  },
+  "chromiumPath": "C:/Users/Mohit/AppData/Local/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "profiles": {
+    "desktop": {
+      "profile": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "throttling": {
+        "network": "none",
+        "cpu": "1x"
+      },
+      "gotoError": null,
+      "navigation": {
+        "ttfb": 23,
+        "domContentLoaded": 195.59999999403954,
+        "loadEventEnd": 3836,
+        "transferSize": 76868
+      },
+      "fp": 2960,
+      "fcp": 2960,
+      "lcp": {
+        "startTime": 2960,
+        "renderTime": 2960,
+        "loadTime": 0,
+        "size": 330602,
+        "url": "",
+        "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+        "tagName": "span",
+        "text": "BUILD YOUR"
+      },
+      "lcpEntries": [
+        {
+          "startTime": 2960,
+          "renderTime": 2960,
+          "loadTime": 0,
+          "size": 330602,
+          "url": "",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+          "tagName": "span",
+          "text": "BUILD YOUR"
+        }
+      ],
+      "cls": {
+        "total": 0,
+        "shiftCount": 0,
+        "allEntryCount": 0,
+        "shifts": []
+      },
+      "tbt": 2521,
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 249.89999997615814,
+          "duration": 62
+        },
+        {
+          "name": "self",
+          "startTime": 314.09999999403954,
+          "duration": 77
+        },
+        {
+          "name": "self",
+          "startTime": 545.1999999880791,
+          "duration": 2213
+        },
+        {
+          "name": "self",
+          "startTime": 2761,
+          "duration": 111
+        },
+        {
+          "name": "self",
+          "startTime": 3439.7999999821186,
+          "duration": 87
+        },
+        {
+          "name": "self",
+          "startTime": 3583.7999999821186,
+          "duration": 64
+        },
+        {
+          "name": "self",
+          "startTime": 3657.7999999821186,
+          "duration": 119
+        },
+        {
+          "name": "self",
+          "startTime": 7632.5999999940395,
+          "duration": 122
+        },
+        {
+          "name": "self",
+          "startTime": 7777.199999988079,
+          "duration": 57
+        },
+        {
+          "name": "self",
+          "startTime": 7834.399999976158,
+          "duration": 75
+        },
+        {
+          "name": "self",
+          "startTime": 7909.899999976158,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 7971.299999982119,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 8027.0999999940395,
+          "duration": 58
+        },
+        {
+          "name": "self",
+          "startTime": 8085.299999982119,
+          "duration": 53
+        },
+        {
+          "name": "self",
+          "startTime": 8138.5999999940395,
+          "duration": 51
+        },
+        {
+          "name": "self",
+          "startTime": 8190.699999988079,
+          "duration": 56
+        }
+      ],
+      "bytesByType": {
+        "script": 464375,
+        "stylesheet": 61061,
+        "image": 732160,
+        "font": 192709,
+        "media": 304067,
+        "other": 125065
+      },
+      "totalBytes": 1879437,
+      "requestCount": 97,
+      "topByBytes": [
+        {
+          "requestId": "14100.492",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 2877.651999995578,
+          "endMs": 3308.883000019705,
+          "status": 206,
+          "encodedBytes": 304067,
+          "mimeType": "video/webm",
+          "failed": false
+        },
+        {
+          "requestId": "14100.49",
+          "url": "http://localhost:3005/story/shadows/foliage-over.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 40.456000017002225,
+          "endMs": 239.09300001105294,
+          "status": 200,
+          "encodedBytes": 84513,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "1485B2F15F703EA988683A3EEAD23476",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 44.29000001982786,
+          "status": 200,
+          "encodedBytes": 77122,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "14100.18",
+          "url": "http://localhost:3005/story/shadows/foliage-under.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.582999997539446,
+          "endMs": 172.22700000274926,
+          "status": 200,
+          "encodedBytes": 77019,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "14100.3",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.p.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 36.84000001521781,
+          "endMs": 75.0160000170581,
+          "status": 200,
+          "encodedBytes": 74873,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.28",
+          "url": "http://localhost:3005/_next/static/chunks/376xacxxp_isp.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 39.08899999805726,
+          "endMs": 205.53600002313033,
+          "status": 200,
+          "encodedBytes": 72635,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "14100.40",
+          "url": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 40.0800000061281,
+          "endMs": 227.85600001225248,
+          "status": 200,
+          "encodedBytes": 54511,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "14100.505",
+          "url": "http://localhost:3005/sounds/PageTurnSound.mp3",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Fetch",
+          "startMs": 8794.491000007838,
+          "endMs": 8798.424000007799,
+          "status": 200,
+          "encodedBytes": 47943,
+          "mimeType": "audio/mpeg",
+          "failed": false
+        },
+        {
+          "requestId": "14100.27",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 38.99400000227615,
+          "endMs": 192.38700001733378,
+          "status": 200,
+          "encodedBytes": 45593,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "14100.5",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 36.95900001912378,
+          "endMs": 73.94100000965409,
+          "status": 200,
+          "encodedBytes": 40780,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.19",
+          "url": "http://localhost:3005/_next/static/chunks/1w-ftbyd1b5ee.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 37.63400000752881,
+          "endMs": 96.1490000190679,
+          "status": 200,
+          "encodedBytes": 35848,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "14100.46",
+          "url": "http://localhost:3005/_next/static/chunks/0_64d2atlha51.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 40.32800000277348,
+          "endMs": 249.24299999838695,
+          "status": 200,
+          "encodedBytes": 35280,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "14100.485",
+          "url": "http://localhost:3005/projects/gst-saathi/cover.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 2729.535999998916,
+          "endMs": 3290.1720000081696,
+          "status": 200,
+          "encodedBytes": 31606,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "14100.491",
+          "url": "http://localhost:3005/story/textures/leather-navy-baked.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 2830.5899999977555,
+          "endMs": 3301.7220000037923,
+          "status": 200,
+          "encodedBytes": 30664,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "14100.41",
+          "url": "http://localhost:3005/_next/static/chunks/0xvzzc4yru6vx.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 40.14399999869056,
+          "endMs": 226.26300001866184,
+          "status": 200,
+          "encodedBytes": 28163,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "topByStart": [
+        {
+          "requestId": "1485B2F15F703EA988683A3EEAD23476",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 44.29000001982786,
+          "status": 200,
+          "encodedBytes": 77122,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "14100.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 35.9969999990426,
+          "endMs": 69.20300002093427,
+          "status": 200,
+          "encodedBytes": 22620,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.3",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.p.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 36.84000001521781,
+          "endMs": 75.0160000170581,
+          "status": 200,
+          "encodedBytes": 74873,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.4",
+          "url": "http://localhost:3005/_next/static/media/382deb9213921acf-s.p.2eanmhcy0knut.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 36.91100000287406,
+          "endMs": 72.33500000438653,
+          "status": 200,
+          "encodedBytes": 10808,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.5",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 36.95900001912378,
+          "endMs": 73.94100000965409,
+          "status": 200,
+          "encodedBytes": 40780,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.6",
+          "url": "http://localhost:3005/_next/static/media/6e7755c9813efd51-s.p.0pan85mumqyf3.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 37.00000001117587,
+          "endMs": 74.73400002345443,
+          "status": 200,
+          "encodedBytes": 12304,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.7",
+          "url": "http://localhost:3005/_next/static/media/d902bc2bfdd0a4cb-s.p.1g73gv09-xcb6.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 37.04900000593625,
+          "endMs": 145.94899999792688,
+          "status": 200,
+          "encodedBytes": 15340,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.8",
+          "url": "http://localhost:3005/_next/static/media/e63b65bb308a9351-s.p.3j3877k49yy0l.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 37.093999999342486,
+          "endMs": 149.73100001225248,
+          "status": 200,
+          "encodedBytes": 15984,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "14100.9",
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.16000000713393,
+          "endMs": 329.94600001256913,
+          "status": 200,
+          "encodedBytes": 9337,
+          "mimeType": "image/avif",
+          "failed": false
+        },
+        {
+          "requestId": "14100.10",
+          "url": "http://localhost:3005/skills/html/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.234999996144325,
+          "endMs": 150.33600002061576,
+          "status": 200,
+          "encodedBytes": 690,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "14100.11",
+          "url": "http://localhost:3005/skills/css/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.28600000613369,
+          "endMs": 152.94700002414174,
+          "status": 200,
+          "encodedBytes": 1090,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "14100.12",
+          "url": "http://localhost:3005/skills/javascript/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.326999998185784,
+          "endMs": 158.83100000792183,
+          "status": 200,
+          "encodedBytes": 930,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "14100.13",
+          "url": "http://localhost:3005/skills/react/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.36800001934171,
+          "endMs": 163.90100002172403,
+          "status": 200,
+          "encodedBytes": 3274,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "14100.14",
+          "url": "http://localhost:3005/skills/tailwind-css/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.41800002171658,
+          "endMs": 158.44800000195391,
+          "status": 200,
+          "encodedBytes": 1055,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "14100.15",
+          "url": "http://localhost:3005/skills/postman/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 37.45299999718554,
+          "endMs": 165.04300001543015,
+          "status": 200,
+          "encodedBytes": 2559,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        }
+      ],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "location": {
+            "url": "http://localhost:3005/_vercel/insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "location": {
+            "url": "http://localhost:3005/_vercel/speed-insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "consoleWarnings": [
+        {
+          "text": "[.WebGL-0x1fc00c21200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x1fc00c21200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x1fc00c21200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "[.WebGL-0x1fc00c21200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "filmstrip": {
+        "frameCount": 30,
+        "requestedFrames": 30,
+        "intervalMs": 200,
+        "contactSheet": "filmstrip/desktop/contact-sheet.jpg"
+      }
+    },
+    "mobile": {
+      "profile": "mobile",
+      "viewport": {
+        "width": 412,
+        "height": 823
+      },
+      "throttling": {
+        "network": "Slow 4G (1.6 Mbps down / 750 Kbps up / 150ms RTT)",
+        "cpu": "4x"
+      },
+      "gotoError": null,
+      "navigation": {
+        "ttfb": 16.80000001192093,
+        "domContentLoaded": 4503.4000000059605,
+        "loadEventEnd": 8016.800000011921,
+        "transferSize": 76868
+      },
+      "fp": 1776,
+      "fcp": 1776,
+      "lcp": {
+        "startTime": 2276,
+        "renderTime": 2276,
+        "loadTime": 1998.5,
+        "size": 215888,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "tagName": "img",
+        "text": ""
+      },
+      "lcpEntries": [
+        {
+          "startTime": 1776,
+          "renderTime": 1776,
+          "loadTime": 0,
+          "size": 23675,
+          "url": "",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-var--ink",
+          "tagName": "span",
+          "text": "BUILD YOUR"
+        },
+        {
+          "startTime": 2276,
+          "renderTime": 2276,
+          "loadTime": 1998.5,
+          "size": 215888,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "tagName": "img",
+          "text": ""
+        }
+      ],
+      "cls": {
+        "total": 0,
+        "shiftCount": 0,
+        "allEntryCount": 0,
+        "shifts": []
+      },
+      "tbt": 4688,
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 2070.100000023842,
+          "duration": 93
+        },
+        {
+          "name": "self",
+          "startTime": 2223.100000023842,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 2447.300000011921,
+          "duration": 77
+        },
+        {
+          "name": "self",
+          "startTime": 5647.800000011921,
+          "duration": 411
+        },
+        {
+          "name": "self",
+          "startTime": 6787.200000017881,
+          "duration": 97
+        },
+        {
+          "name": "self",
+          "startTime": 6927.9000000059605,
+          "duration": 91
+        },
+        {
+          "name": "self",
+          "startTime": 7128.800000011921,
+          "duration": 88
+        },
+        {
+          "name": "self",
+          "startTime": 7294.4000000059605,
+          "duration": 70
+        },
+        {
+          "name": "self",
+          "startTime": 7967.700000017881,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 8196.700000017881,
+          "duration": 189
+        },
+        {
+          "name": "self",
+          "startTime": 8386.5,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 8446.5,
+          "duration": 1249
+        },
+        {
+          "name": "self",
+          "startTime": 9699.600000023842,
+          "duration": 106
+        },
+        {
+          "name": "self",
+          "startTime": 9825.5,
+          "duration": 61
+        },
+        {
+          "name": "self",
+          "startTime": 9903.100000023842,
+          "duration": 127
+        },
+        {
+          "name": "self",
+          "startTime": 10291.800000011921,
+          "duration": 70
+        },
+        {
+          "name": "self",
+          "startTime": 10902.200000017881,
+          "duration": 121
+        },
+        {
+          "name": "self",
+          "startTime": 11278.5,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 11418.700000017881,
+          "duration": 117
+        },
+        {
+          "name": "self",
+          "startTime": 11656.600000023842,
+          "duration": 102
+        },
+        {
+          "name": "self",
+          "startTime": 11792.200000017881,
+          "duration": 76
+        },
+        {
+          "name": "self",
+          "startTime": 11879.5,
+          "duration": 53
+        },
+        {
+          "name": "self",
+          "startTime": 12172.5,
+          "duration": 50
+        },
+        {
+          "name": "self",
+          "startTime": 13315.300000011921,
+          "duration": 63
+        },
+        {
+          "name": "self",
+          "startTime": 13437.700000017881,
+          "duration": 387
+        },
+        {
+          "name": "self",
+          "startTime": 14146.100000023842,
+          "duration": 129
+        },
+        {
+          "name": "self",
+          "startTime": 14276.5,
+          "duration": 99
+        },
+        {
+          "name": "self",
+          "startTime": 14432.300000011921,
+          "duration": 67
+        },
+        {
+          "name": "self",
+          "startTime": 14657.600000023842,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 14713.100000023842,
+          "duration": 608
+        },
+        {
+          "name": "self",
+          "startTime": 15321.40000000596,
+          "duration": 234
+        },
+        {
+          "name": "self",
+          "startTime": 15609.300000011921,
+          "duration": 74
+        },
+        {
+          "name": "self",
+          "startTime": 15813.5,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 15902.600000023842,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 16125.90000000596,
+          "duration": 52
+        },
+        {
+          "name": "self",
+          "startTime": 16270.90000000596,
+          "duration": 67
+        },
+        {
+          "name": "self",
+          "startTime": 16369.40000000596,
+          "duration": 63
+        },
+        {
+          "name": "self",
+          "startTime": 16631.5,
+          "duration": 58
+        },
+        {
+          "name": "self",
+          "startTime": 16713.40000000596,
+          "duration": 147
+        },
+        {
+          "name": "self",
+          "startTime": 16872,
+          "duration": 54
+        },
+        {
+          "name": "self",
+          "startTime": 16928.40000000596,
+          "duration": 53
+        },
+        {
+          "name": "self",
+          "startTime": 17027.100000023842,
+          "duration": 85
+        },
+        {
+          "name": "self",
+          "startTime": 17160.100000023842,
+          "duration": 92
+        },
+        {
+          "name": "self",
+          "startTime": 17274.100000023842,
+          "duration": 59
+        },
+        {
+          "name": "self",
+          "startTime": 17493,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 17665.70000001788,
+          "duration": 83
+        },
+        {
+          "name": "self",
+          "startTime": 17802.30000001192,
+          "duration": 78
+        },
+        {
+          "name": "self",
+          "startTime": 18116.40000000596,
+          "duration": 86
+        },
+        {
+          "name": "self",
+          "startTime": 18300.100000023842,
+          "duration": 81
+        },
+        {
+          "name": "self",
+          "startTime": 18426.80000001192,
+          "duration": 92
+        },
+        {
+          "name": "self",
+          "startTime": 18725,
+          "duration": 87
+        },
+        {
+          "name": "self",
+          "startTime": 18961.20000001788,
+          "duration": 84
+        },
+        {
+          "name": "self",
+          "startTime": 19092.100000023842,
+          "duration": 88
+        },
+        {
+          "name": "self",
+          "startTime": 19386.40000000596,
+          "duration": 85
+        },
+        {
+          "name": "self",
+          "startTime": 19531.40000000596,
+          "duration": 88
+        },
+        {
+          "name": "self",
+          "startTime": 19681,
+          "duration": 69
+        },
+        {
+          "name": "self",
+          "startTime": 19972.80000001192,
+          "duration": 81
+        },
+        {
+          "name": "self",
+          "startTime": 20116.5,
+          "duration": 86
+        },
+        {
+          "name": "self",
+          "startTime": 20248.30000001192,
+          "duration": 88
+        },
+        {
+          "name": "self",
+          "startTime": 20551.30000001192,
+          "duration": 79
+        },
+        {
+          "name": "self",
+          "startTime": 20735.20000001788,
+          "duration": 86
+        },
+        {
+          "name": "self",
+          "startTime": 20870.5,
+          "duration": 81
+        },
+        {
+          "name": "self",
+          "startTime": 21149.90000000596,
+          "duration": 70
+        },
+        {
+          "name": "self",
+          "startTime": 21342.20000001788,
+          "duration": 74
+        },
+        {
+          "name": "self",
+          "startTime": 21451.600000023842,
+          "duration": 85
+        },
+        {
+          "name": "self",
+          "startTime": 21759.40000000596,
+          "duration": 73
+        },
+        {
+          "name": "self",
+          "startTime": 21903,
+          "duration": 58
+        },
+        {
+          "name": "self",
+          "startTime": 22000.80000001192,
+          "duration": 71
+        },
+        {
+          "name": "self",
+          "startTime": 22252.30000001192,
+          "duration": 72
+        },
+        {
+          "name": "self",
+          "startTime": 22433.20000001788,
+          "duration": 55
+        },
+        {
+          "name": "self",
+          "startTime": 22533,
+          "duration": 66
+        },
+        {
+          "name": "self",
+          "startTime": 22809.30000001192,
+          "duration": 60
+        },
+        {
+          "name": "self",
+          "startTime": 22915.30000001192,
+          "duration": 74
+        },
+        {
+          "name": "self",
+          "startTime": 23033.600000023842,
+          "duration": 68
+        },
+        {
+          "name": "self",
+          "startTime": 23304.600000023842,
+          "duration": 66
+        }
+      ],
+      "bytesByType": {
+        "script": 464375,
+        "stylesheet": 61061,
+        "image": 899155,
+        "font": 211933,
+        "media": 304067,
+        "other": 126023
+      },
+      "totalBytes": 2066614,
+      "requestCount": 101,
+      "topByBytes": [
+        {
+          "requestId": "8032.480",
+          "url": "http://localhost:3005/preloader/preloader.webm",
+          "method": "GET",
+          "type": "media",
+          "rawType": "Media",
+          "startMs": 9814.711999992142,
+          "endMs": 11922.982999996748,
+          "status": 206,
+          "encodedBytes": 304067,
+          "mimeType": "video/webm",
+          "failed": false
+        },
+        {
+          "requestId": "8032.466",
+          "url": "http://localhost:3005/story/textures/leather-navy.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 2854.4760000077076,
+          "endMs": 7965.555000002496,
+          "status": 200,
+          "encodedBytes": 146346,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "8032.49",
+          "url": "http://localhost:3005/story/shadows/foliage-over.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 259.3219999980647,
+          "endMs": 7473.216999991564,
+          "status": 200,
+          "encodedBytes": 84513,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "AE003CB09AB1F1796D155E4B905B78AC",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 1157.8990000125486,
+          "status": 200,
+          "encodedBytes": 77122,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "8032.18",
+          "url": "http://localhost:3005/story/shadows/foliage-under.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 240.06400001235306,
+          "endMs": 5639.339999994263,
+          "status": 200,
+          "encodedBytes": 77019,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "8032.3",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.p.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 229.0060000086669,
+          "endMs": 1939.4629999878816,
+          "status": 200,
+          "encodedBytes": 74873,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.28",
+          "url": "http://localhost:3005/_next/static/chunks/376xacxxp_isp.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 246.09699999564327,
+          "endMs": 5634.664999990491,
+          "status": 200,
+          "encodedBytes": 72635,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "8032.40",
+          "url": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 253.8770000101067,
+          "endMs": 6347.03500001342,
+          "status": 200,
+          "encodedBytes": 54511,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "8032.501",
+          "url": "http://localhost:3005/sounds/PageTurnSound.mp3",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Fetch",
+          "startMs": 15302.66099999426,
+          "endMs": 15697.685999999521,
+          "status": 200,
+          "encodedBytes": 47943,
+          "mimeType": "audio/mpeg",
+          "failed": false
+        },
+        {
+          "requestId": "8032.27",
+          "url": "http://localhost:3005/_next/static/chunks/2tgpdtu_4-emo.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 245.4849999921862,
+          "endMs": 4970.8990000071935,
+          "status": 200,
+          "encodedBytes": 45593,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "8032.5",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 230.8539999939967,
+          "endMs": 1409.607000008691,
+          "status": 200,
+          "encodedBytes": 40780,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.19",
+          "url": "http://localhost:3005/_next/static/chunks/1w-ftbyd1b5ee.css",
+          "method": "GET",
+          "type": "stylesheet",
+          "rawType": "Stylesheet",
+          "startMs": 240.47499999869615,
+          "endMs": 1534.404000005452,
+          "status": 200,
+          "encodedBytes": 35848,
+          "mimeType": "text/css",
+          "failed": false
+        },
+        {
+          "requestId": "8032.46",
+          "url": "http://localhost:3005/_next/static/chunks/0_64d2atlha51.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 257.86599999992177,
+          "endMs": 6755.85799998953,
+          "status": 200,
+          "encodedBytes": 35280,
+          "mimeType": "application/javascript",
+          "failed": false
+        },
+        {
+          "requestId": "8032.475",
+          "url": "http://localhost:3005/projects/gst-saathi/cover.webp",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 9639.755999989575,
+          "endMs": 10487.64000000665,
+          "status": 200,
+          "encodedBytes": 31606,
+          "mimeType": "image/webp",
+          "failed": false
+        },
+        {
+          "requestId": "8032.41",
+          "url": "http://localhost:3005/_next/static/chunks/0xvzzc4yru6vx.js",
+          "method": "GET",
+          "type": "script",
+          "rawType": "Script",
+          "startMs": 254.5220000029076,
+          "endMs": 6022.564000013517,
+          "status": 200,
+          "encodedBytes": 28163,
+          "mimeType": "application/javascript",
+          "failed": false
+        }
+      ],
+      "topByStart": [
+        {
+          "requestId": "AE003CB09AB1F1796D155E4B905B78AC",
+          "url": "http://localhost:3005/",
+          "method": "GET",
+          "type": "other",
+          "rawType": "Document",
+          "startMs": 0,
+          "endMs": 1157.8990000125486,
+          "status": 200,
+          "encodedBytes": 77122,
+          "mimeType": "text/html",
+          "failed": false
+        },
+        {
+          "requestId": "8032.2",
+          "url": "http://localhost:3005/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 226.47900000447407,
+          "endMs": 972.9020000086166,
+          "status": 200,
+          "encodedBytes": 22620,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.3",
+          "url": "http://localhost:3005/_next/static/media/3679aa72a9b9035f-s.p.0h6ig86gwutp4.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 229.0060000086669,
+          "endMs": 1939.4629999878816,
+          "status": 200,
+          "encodedBytes": 74873,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.4",
+          "url": "http://localhost:3005/_next/static/media/382deb9213921acf-s.p.2eanmhcy0knut.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 229.84400001587346,
+          "endMs": 721.3629999896511,
+          "status": 200,
+          "encodedBytes": 10808,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.5",
+          "url": "http://localhost:3005/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 230.8539999939967,
+          "endMs": 1409.607000008691,
+          "status": 200,
+          "encodedBytes": 40780,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.6",
+          "url": "http://localhost:3005/_next/static/media/6e7755c9813efd51-s.p.0pan85mumqyf3.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 231.5029999881517,
+          "endMs": 768.1790000060573,
+          "status": 200,
+          "encodedBytes": 12304,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.7",
+          "url": "http://localhost:3005/_next/static/media/d902bc2bfdd0a4cb-s.p.1g73gv09-xcb6.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 232.54600001382641,
+          "endMs": 1813.2869999972172,
+          "status": 200,
+          "encodedBytes": 15340,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.8",
+          "url": "http://localhost:3005/_next/static/media/e63b65bb308a9351-s.p.3j3877k49yy0l.woff2",
+          "method": "GET",
+          "type": "font",
+          "rawType": "Font",
+          "startMs": 233.36800001561642,
+          "endMs": 1877.003000001423,
+          "status": 200,
+          "encodedBytes": 15984,
+          "mimeType": "font/woff2",
+          "failed": false
+        },
+        {
+          "requestId": "8032.9",
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=1080&q=75",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 234.42399999476038,
+          "endMs": 1926.3890000001993,
+          "status": 200,
+          "encodedBytes": 16630,
+          "mimeType": "image/avif",
+          "failed": false
+        },
+        {
+          "requestId": "8032.10",
+          "url": "http://localhost:3005/skills/html/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 235.89899999205954,
+          "endMs": 1682.3870000080206,
+          "status": 200,
+          "encodedBytes": 690,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "8032.11",
+          "url": "http://localhost:3005/skills/css/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 236.72700001043268,
+          "endMs": 1720.8559999999125,
+          "status": 200,
+          "encodedBytes": 1090,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "8032.12",
+          "url": "http://localhost:3005/skills/javascript/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 237.35000001033768,
+          "endMs": 1861.7969999904744,
+          "status": 200,
+          "encodedBytes": 930,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "8032.13",
+          "url": "http://localhost:3005/skills/react/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 237.7670000132639,
+          "endMs": 1970.709999994142,
+          "status": 200,
+          "encodedBytes": 3274,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "8032.14",
+          "url": "http://localhost:3005/skills/tailwind-css/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 238.16800001077354,
+          "endMs": 2042.83600000781,
+          "status": 200,
+          "encodedBytes": 1055,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        },
+        {
+          "requestId": "8032.15",
+          "url": "http://localhost:3005/skills/postman/default.svg",
+          "method": "GET",
+          "type": "image",
+          "rawType": "Image",
+          "startMs": 238.40000000200234,
+          "endMs": 2235.0830000068527,
+          "status": 200,
+          "encodedBytes": 2559,
+          "mimeType": "image/svg+xml",
+          "failed": false
+        }
+      ],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "location": {
+            "url": "http://localhost:3005/_vercel/insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "location": {
+            "url": "http://localhost:3005/_vercel/speed-insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "consoleWarnings": [
+        {
+          "text": "The resource http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "The resource http://localhost:3005/_next/image?url=%2Fportrait.png&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+          "location": {
+            "url": "http://localhost:3005/",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "filmstrip": {
+        "frameCount": 30,
+        "requestedFrames": 30,
+        "intervalMs": 200,
+        "contactSheet": "filmstrip/mobile/contact-sheet.jpg"
+      }
+    }
+  },
+  "lighthouse": {
+    "mobile": {
+      "ok": true,
+      "scores": {
+        "performance": 75,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1812.948,
+        "lcp": 2422.6590000000006,
+        "tbt": 632.0260000000001,
+        "cls": 0,
+        "si": 6419.315652091582
+      }
+    },
+    "desktop": {
+      "ok": true,
+      "scores": {
+        "performance": 46,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1812.6779999999999,
+        "lcp": 1812.6779999999999,
+        "tbt": 3005.1695,
+        "cls": 0,
+        "si": 5308.802403120237
+      }
+    }
+  }
+}

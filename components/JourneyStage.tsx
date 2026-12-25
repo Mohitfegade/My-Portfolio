@@ -39,7 +39,7 @@ export function JourneyStage({
   return (
     <div
       ref={stageRef}
-      className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[var(--bg)] will-change-transform"
+      className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[var(--bg)]"
     >
       <JourneyPanel
         outerClipPath={outerClipPath}

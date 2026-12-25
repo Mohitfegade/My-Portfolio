@@ -38,7 +38,7 @@ export function PassportPortraitFrame({
   src,
   fallbackSrc,
   alt,
-  caption = "MOHIT · PUNE, IN",
+  caption = "MOHIT · IND",
   widthC = 2.74,
   centered = true,
 }: {
@@ -91,7 +91,7 @@ export function PassportPortraitFrame({
             alt={alt}
             fill
             sizes="(max-width: 768px) 180px, 220px"
-            loading="eager"
+            loading="lazy"
             decoding="async"
             className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
             onError={() => {
@@ -596,8 +596,8 @@ export function AboutRightPlayground({
     { title: string; detail: string; action?: () => void; actionLabel?: string }
   > = {
     seal: {
-      title: "Origin Trail",
-      detail: route.filter(Boolean).join(" → ") || "Pune, India",
+      title: "Builder Stamp",
+      detail: "IND · Open to internships",
     },
     projects: {
       title: `${projectsCount} Shipped Builds`,
@@ -842,12 +842,12 @@ export function AboutRightPlayground({
           className="relative flex-1"
           style={{ height: c(2.6) }}
         >
-          {/* Circle 1: Blue Double-Ring Seal (MF · PUNE) */}
+          {/* Circle 1: Blue Double-Ring Seal (MF · IND) */}
           <button
             type="button"
             data-no-flip="true"
             aria-pressed={activeCircle === "seal"}
-            aria-label="Inspect location seal"
+            aria-label="Inspect builder stamp"
             onClick={() =>
               setActiveCircle((prev) => (prev === "seal" ? null : "seal"))
             }
@@ -876,7 +876,7 @@ export function AboutRightPlayground({
                 className="mt-0.5 font-mono uppercase opacity-90"
                 style={{ fontSize: c(0.095), letterSpacing: "0.08em" }}
               >
-                PUNE · IN
+                IND
               </span>
             </div>
           </button>

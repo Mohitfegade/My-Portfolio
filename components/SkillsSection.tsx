@@ -521,6 +521,9 @@ export function SkillsSection({
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTab}
+              id="skills-tabpanel"
+              role="tabpanel"
+              aria-labelledby={`skills-tab-${activeTab}`}
               className="absolute inset-0"
               initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}

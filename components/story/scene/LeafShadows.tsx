@@ -29,7 +29,7 @@ export function LeafShadows({
       alt=""
       aria-hidden="true"
       decoding="async"
-      loading="eager"
+      loading="lazy"
       draggable={false}
       width={1920}
       height={1080}

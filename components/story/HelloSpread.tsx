@@ -187,7 +187,7 @@ export function buildHelloSpread(
             className="flex items-center justify-between border-t border-[#14110F]/15 pt-[4%] font-mono text-[#14110F]/65"
             style={{ fontSize: c(0.135), letterSpacing: "0.12em" }}
           >
-            <span>ISSUED · PUNE / BHUSAWAL</span>
+            <span>ISSUED · IND</span>
             <span>LEGACY 2026</span>
           </div>
         </div>

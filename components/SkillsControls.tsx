@@ -84,6 +84,7 @@ export function SkillsControls({
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls="skills-tabpanel"
                 tabIndex={isActive || (!hasActiveTab && index === 0) ? 0 : -1}
                 onClick={() => {
                   if (!isActive) {

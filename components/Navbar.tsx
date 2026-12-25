@@ -128,6 +128,12 @@ export function Navbar({
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-4 z-navbar flex justify-center">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-[var(--bg)] focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Skip to main content
+      </a>
       <motion.header
         initial={prefersReducedMotion ? false : { opacity: 0, y: -24 }}
         animate={{
@@ -139,7 +145,7 @@ export function Navbar({
           if (!hasEntered) setHasEntered(true);
         }}
         onFocusCapture={() => setIsHidden(false)}
-        className={`flex w-[calc(100%-2rem)] max-w-[880px] items-center justify-between rounded-full border border-[var(--ink)]/10 bg-[var(--surface)]/80 px-4 py-2 shadow-[0_4px_24px_rgba(20,17,15,0.06)] backdrop-blur-md md:px-6 md:py-2.5 ${
+        className={`flex h-[var(--nav-height)] w-[calc(100%-2rem)] max-w-[880px] items-center justify-between rounded-full border border-[var(--ink)]/10 bg-[var(--surface)]/80 px-4 shadow-[0_4px_24px_rgba(20,17,15,0.06)] backdrop-blur-md md:px-6 ${
           isHidden ? "pointer-events-none" : "pointer-events-auto"
         }`}
       >

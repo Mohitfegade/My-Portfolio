@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
   FIT_TEXT_SSR_FALLBACK_SIZE,
   FIT_TEXT_SSR_LINE_HEIGHT,
   useFitText,
 } from "@/hooks/useFitText";
+import {
+  enqueueBootTask,
+  startBootScheduler,
+} from "@/lib/boot/scheduler";
 import {
   HOVER_LIFT_EM,
   HOVER_TILT_DEG,
@@ -114,6 +118,29 @@ const WORDMARK_CSS = `
 }
 `;
 
+interface FitTextMeasurerProps {
+  containerRef: RefObject<HTMLDivElement | null>;
+  textRef: RefObject<HTMLSpanElement | null>;
+  onFit: (size: number | null) => void;
+}
+
+function FitTextMeasurer({
+  containerRef,
+  textRef,
+  onFit,
+}: FitTextMeasurerProps) {
+  const fittedFontSize = useFitText(containerRef, textRef, {
+    min: 28,
+    max: 320,
+  });
+
+  useEffect(() => {
+    onFit(fittedFontSize);
+  }, [fittedFontSize, onFit]);
+
+  return null;
+}
+
 export function FooterWordmark({
   text = WORDMARK_TEXT,
   letterCase = WORDMARK_CASE,
@@ -122,6 +149,10 @@ export function FooterWordmark({
   const textRef = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const inView = useInViewOnce(containerRef, { threshold: 0.1 });
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [canMeasure, setCanMeasure] = useState(false);
+  const [fittedFontSize, setFittedFontSize] = useState<number | null>(null);
+  const taskSeqRef = useRef(0);
 
   useEffect(() => {
     if (inView) {
@@ -129,13 +160,54 @@ export function FooterWordmark({
     }
   }, [inView]);
 
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || isNearViewport) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px", threshold: 0 },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+    };
+  }, [isNearViewport]);
+
+  useEffect(() => {
+    if (!isNearViewport || canMeasure) return;
+    let cancelled = false;
+    taskSeqRef.current += 1;
+
+    enqueueBootTask({
+      id: `footer-wordmark-fit-${taskSeqRef.current}`,
+      priority: 90,
+      run: () => {
+        if (!cancelled) {
+          setCanMeasure(true);
+        }
+      },
+    });
+    void startBootScheduler({ waitForPreloader: true });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isNearViewport, canMeasure]);
+
   const displayText = resolveWordmarkText(text, letterCase);
   const accessibleName = resolveWordmarkText(text, "as-typed");
-
-  const fittedFontSize = useFitText(containerRef, textRef, {
-    min: 28,
-    max: 320,
-  });
 
   const wordTokens = useMemo(() => {
     const words = displayText.trim().split(/\s+/);
@@ -166,6 +238,13 @@ export function FooterWordmark({
       className="w-full overflow-x-clip overflow-y-visible pt-6 pb-6"
     >
       <style>{WORDMARK_CSS}</style>
+      {canMeasure ? (
+        <FitTextMeasurer
+          containerRef={containerRef}
+          textRef={textRef}
+          onFit={setFittedFontSize}
+        />
+      ) : null}
       <span
         ref={textRef}
         aria-hidden="true"

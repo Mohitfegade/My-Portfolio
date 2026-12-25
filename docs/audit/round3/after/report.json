@@ -1,0 +1,5734 @@
+{
+  "generatedAt": "2026-12-25T04:36:33.249Z",
+  "url": "http://localhost:3005",
+  "outDir": "docs/audit/round3/after",
+  "intervalMs": 100,
+  "scenarios": [
+    {
+      "id": "desktop-first-visit",
+      "label": "Desktop First Visit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "/",
+      "seedPreloaderSeen": false,
+      "intervalMs": 100,
+      "frameCount": 31,
+      "capturedDurationMs": 8179,
+      "contactSheet": "desktop-first-visit/contact-sheet.jpg",
+      "fcpMs": 1608,
+      "lcpFinal": {
+        "ms": 1608,
+        "size": 330602,
+        "url": null,
+        "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+        "loadTime": 0,
+        "renderTime": 1608
+      },
+      "lcpHistory": [
+        {
+          "ms": 1608,
+          "size": 330602,
+          "url": null,
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "loadTime": 0,
+          "renderTime": 1608
+        }
+      ],
+      "clsTotal": 0,
+      "layoutShifts": [],
+      "popIns": [
+        {
+          "ms": 4895.2,
+          "afterFcpMs": 3287.2,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:src",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 4915.5,
+          "afterFcpMs": 3307.5,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "media-load",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 5276.6,
+          "afterFcpMs": 3668.6,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 5358.7,
+          "afterFcpMs": 3750.7,
+          "tag": "div",
+          "selector": "div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          }
+        },
+        {
+          "ms": 5517.2,
+          "afterFcpMs": 3909.2,
+          "tag": "div",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(3) > div.pointer-events-none.relative",
+          "reason": "attr:style",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 900
+          }
+        },
+        {
+          "ms": 5713.7,
+          "afterFcpMs": 4105.7,
+          "tag": "div",
+          "selector": "#home > div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          }
+        },
+        {
+          "ms": 5747.8,
+          "afterFcpMs": 4139.8,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "reason": "attr:style",
+          "areaPct": 29.14,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 251,
+            "w": 1408,
+            "h": 268
+          }
+        },
+        {
+          "ms": 5854.3,
+          "afterFcpMs": 4246.3,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(3) > span.block.text-[var(--accent)]",
+          "reason": "attr:style",
+          "areaPct": 29.14,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 525,
+            "w": 1408,
+            "h": 268
+          }
+        },
+        {
+          "ms": 6114.9,
+          "afterFcpMs": 4506.9,
+          "tag": "header",
+          "selector": "html.gaEpZa_variable.nUDhwG_variable > body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(3) > header.flex.h-[var(--nav-height)]",
+          "reason": "attr:style",
+          "areaPct": 4.21,
+          "opacity": 1,
+          "rect": {
+            "x": 280,
+            "y": 16,
+            "w": 880,
+            "h": 62
+          }
+        },
+        {
+          "ms": 7099.4,
+          "afterFcpMs": 5491.4,
+          "tag": "h1",
+          "selector": "div.w-full > div.w-full.will-change-transform > div.relative.w-full > h1.w-full.font-display",
+          "reason": "attr:class",
+          "areaPct": 60.23,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 245,
+            "w": 1408,
+            "h": 554
+          }
+        }
+      ],
+      "fontSwaps": [
+        {
+          "ms": 1637.9,
+          "afterFcp": false,
+          "family": "JetBrains Mono",
+          "weight": "100 800",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1638.2,
+          "afterFcp": false,
+          "family": "Space Grotesk",
+          "weight": "300 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1638.4,
+          "afterFcp": false,
+          "family": "Anton",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        }
+      ],
+      "fontSwapsAfterFcpCount": 0,
+      "elementTiming": [],
+      "longTasks": [
+        {
+          "ms": 1350.8,
+          "duration": 222,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 1653.8,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2070.7,
+          "duration": 492,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2863.8,
+          "duration": 358,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4126.7,
+          "duration": 146,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4309.3,
+          "duration": 119,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4530.1,
+          "duration": 114,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4791.2,
+          "duration": 105,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4925.2,
+          "duration": 390,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5315.4,
+          "duration": 102,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5617.7,
+          "duration": 84,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6249.2,
+          "duration": 118,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6895.7,
+          "duration": 171,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7102.1,
+          "duration": 170,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7280.9,
+          "duration": 81,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7370.6,
+          "duration": 68,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7453.4,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7522.1,
+          "duration": 55,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7584.6,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7651.3,
+          "duration": 60,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7719,
+          "duration": 59,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7785.3,
+          "duration": 57,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7858.2,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7924.2,
+          "duration": 51,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7982.3,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8045.8,
+          "duration": 55,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8108.1,
+          "duration": 59,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8175.8,
+          "duration": 55,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        }
+      ],
+      "totalLongTaskMs": 3477,
+      "loaf": [
+        {
+          "ms": 351.7,
+          "duration": 1205.9,
+          "blockingDuration": 175.3,
+          "renderStart": 1351.4,
+          "styleAndLayoutStart": 1353.1,
+          "scripts": []
+        },
+        {
+          "ms": 1653.8,
+          "duration": 81.8,
+          "blockingDuration": 17.2,
+          "renderStart": 1727.3,
+          "styleAndLayoutStart": 1734.8,
+          "scripts": []
+        },
+        {
+          "ms": 1739,
+          "duration": 186.9,
+          "blockingDuration": 71.8,
+          "renderStart": 1819,
+          "styleAndLayoutStart": 1819.1,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 6,
+              "executionStart": 1739.2
+            },
+            {
+              "sourceURL": "",
+              "sourceFunctionName": "",
+              "invoker": "PerformanceObserverCallback",
+              "invokerType": "user-callback",
+              "duration": 5.5,
+              "executionStart": 1763
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/turbopack-27u243h3tbor7.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/turbopack-27u243h3tbor7.js",
+              "invokerType": "classic-script",
+              "duration": 10.6,
+              "executionStart": 1775.7
+            }
+          ]
+        },
+        {
+          "ms": 2070.7,
+          "duration": 496.6,
+          "blockingDuration": 446.1,
+          "renderStart": 2563.3,
+          "styleAndLayoutStart": 2563.5,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 492,
+              "executionStart": 2070.7
+            }
+          ]
+        },
+        {
+          "ms": 2863.8,
+          "duration": 358.9,
+          "blockingDuration": 308.7,
+          "renderStart": 3222.5,
+          "styleAndLayoutStart": 3222.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "invokerType": "classic-script",
+              "duration": 351.6,
+              "executionStart": 2864
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "lX",
+              "invoker": "#document.onload",
+              "invokerType": "event-listener",
+              "duration": 6.7,
+              "executionStart": 3215.6
+            }
+          ]
+        },
+        {
+          "ms": 4126.7,
+          "duration": 146.2,
+          "blockingDuration": 96.3,
+          "renderStart": 0,
+          "styleAndLayoutStart": 0,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "invokerType": "classic-script",
+              "duration": 145.6,
+              "executionStart": 4127.1
+            }
+          ]
+        },
+        {
+          "ms": 4309.3,
+          "duration": 120.8,
+          "blockingDuration": 70.6,
+          "renderStart": 4429.5,
+          "styleAndLayoutStart": 4429.9,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 119.9,
+              "executionStart": 4309.3
+            }
+          ]
+        },
+        {
+          "ms": 4530.1,
+          "duration": 117.9,
+          "blockingDuration": 67.2,
+          "renderStart": 4644.8,
+          "styleAndLayoutStart": 4645.9,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 113.8,
+              "executionStart": 4530.3
+            }
+          ]
+        },
+        {
+          "ms": 4791.2,
+          "duration": 115.5,
+          "blockingDuration": 65.3,
+          "renderStart": 4896.5,
+          "styleAndLayoutStart": 4905.8,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 104.7,
+              "executionStart": 4791.4
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 8.6,
+              "executionStart": 4897.1
+            }
+          ]
+        },
+        {
+          "ms": 4910.7,
+          "duration": 478.4,
+          "blockingDuration": 411.1,
+          "renderStart": 5318.2,
+          "styleAndLayoutStart": 5381.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 389.9,
+              "executionStart": 4925.3
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 39,
+              "executionStart": 5319.7
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/3tajecy6k1e6w.js",
+              "sourceFunctionName": "",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 14.4,
+              "executionStart": 5358.7
+            }
+          ]
+        },
+        {
+          "ms": 5613.1,
+          "duration": 103.7,
+          "blockingDuration": 43.4,
+          "renderStart": 5708,
+          "styleAndLayoutStart": 5715.5,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 84.1,
+              "executionStart": 5618
+            }
+          ]
+        },
+        {
+          "ms": 6247.4,
+          "duration": 124.8,
+          "blockingDuration": 71.4,
+          "renderStart": 6369.4,
+          "styleAndLayoutStart": 6371.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 118.3,
+              "executionStart": 6249.3
+            }
+          ]
+        },
+        {
+          "ms": 6894,
+          "duration": 182.7,
+          "blockingDuration": 128.3,
+          "renderStart": 7069.9,
+          "styleAndLayoutStart": 7075.3,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 171.4,
+              "executionStart": 6895.8
+            }
+          ]
+        }
+      ],
+      "totalLoafBlockingMs": 1972.7,
+      "preloaderDoneMs": null,
+      "preloaderTimeline": [
+        {
+          "ms": 2030.9,
+          "dataPreloader": "on",
+          "dataHandoff": "on",
+          "reason": "init"
+        }
+      ],
+      "htmlAttrs": {
+        "dataPreloader": "on",
+        "dataHandoff": "on"
+      },
+      "supportedObservers": {
+        "layoutShift": true,
+        "lcp": true,
+        "element": true,
+        "longtask": true,
+        "loaf": true
+      },
+      "frameDiffSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 2041,
+          "prevMs": 1725,
+          "meanDiffPct": 8.78,
+          "changedPxPct": 99.86,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 26,
+          "ms": 6556,
+          "prevMs": 6239,
+          "meanDiffPct": 4.19,
+          "changedPxPct": 7.57,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 27,
+          "ms": 6767,
+          "prevMs": 6556,
+          "meanDiffPct": 6.49,
+          "changedPxPct": 12.52,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 28,
+          "ms": 7374,
+          "prevMs": 6767,
+          "meanDiffPct": 8.11,
+          "changedPxPct": 15.6,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 29,
+          "ms": 7789,
+          "prevMs": 7374,
+          "meanDiffPct": 7.48,
+          "changedPxPct": 17.29,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 30,
+          "ms": 8179,
+          "prevMs": 7789,
+          "meanDiffPct": 6.47,
+          "changedPxPct": 16.04,
+          "duringPreloader": true
+        }
+      ],
+      "outsidePreloaderSpikes": [],
+      "flickers": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "desktop-repeat-visit",
+      "label": "Desktop Repeat Visit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "/",
+      "seedPreloaderSeen": true,
+      "intervalMs": 100,
+      "frameCount": 34,
+      "capturedDurationMs": 8402,
+      "contactSheet": "desktop-repeat-visit/contact-sheet.jpg",
+      "fcpMs": 1620,
+      "lcpFinal": {
+        "ms": 1620,
+        "size": 321625,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "loadTime": 1443.4,
+        "renderTime": 1620
+      },
+      "lcpHistory": [
+        {
+          "ms": 1620,
+          "size": 321625,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "loadTime": 1443.4,
+          "renderTime": 1620
+        }
+      ],
+      "clsTotal": 0,
+      "layoutShifts": [],
+      "popIns": [
+        {
+          "ms": 4675.2,
+          "afterFcpMs": 3055.2,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:src",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -403,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 4688.9,
+          "afterFcpMs": 3068.9,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "media-load",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -403,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 4949.6,
+          "afterFcpMs": 3329.6,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -403,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 4967.5,
+          "afterFcpMs": 3347.5,
+          "tag": "div",
+          "selector": "div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -403,
+            "w": 1058,
+            "h": 1323
+          }
+        },
+        {
+          "ms": 5238.7,
+          "afterFcpMs": 3618.7,
+          "tag": "div",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(3) > div.pointer-events-none.relative",
+          "reason": "attr:style",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 900
+          }
+        },
+        {
+          "ms": 5522.3,
+          "afterFcpMs": 3902.3,
+          "tag": "div",
+          "selector": "#home > div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          }
+        },
+        {
+          "ms": 5587.4,
+          "afterFcpMs": 3967.4,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "reason": "attr:style",
+          "areaPct": 29.14,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 251,
+            "w": 1408,
+            "h": 268
+          }
+        },
+        {
+          "ms": 5622.1,
+          "afterFcpMs": 4002.1,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(3) > span.block.text-[var(--accent)]",
+          "reason": "attr:style",
+          "areaPct": 29.14,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 525,
+            "w": 1408,
+            "h": 268
+          }
+        },
+        {
+          "ms": 5847.1,
+          "afterFcpMs": 4227.1,
+          "tag": "header",
+          "selector": "html.gaEpZa_variable.nUDhwG_variable > body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(2) > header.flex.h-[var(--nav-height)]",
+          "reason": "attr:style",
+          "areaPct": 4.21,
+          "opacity": 1,
+          "rect": {
+            "x": 280,
+            "y": 16,
+            "w": 880,
+            "h": 62
+          }
+        },
+        {
+          "ms": 6722.6,
+          "afterFcpMs": 5102.6,
+          "tag": "h1",
+          "selector": "div.w-full > div.w-full.will-change-transform > div.relative.w-full > h1.w-full.font-display",
+          "reason": "attr:class",
+          "areaPct": 60.23,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 245,
+            "w": 1408,
+            "h": 554
+          }
+        },
+        {
+          "ms": 7071.4,
+          "afterFcpMs": 5451.4,
+          "tag": "canvas",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(4) > div.pointer-events-none.absolute > canvas.pointer-events-none.absolute",
+          "reason": "added",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 900
+          }
+        }
+      ],
+      "fontSwaps": [
+        {
+          "ms": 1611,
+          "afterFcp": false,
+          "family": "Space Grotesk",
+          "weight": "300 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1611.6,
+          "afterFcp": false,
+          "family": "Anton",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1611.6,
+          "afterFcp": false,
+          "family": "JetBrains Mono",
+          "weight": "100 800",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        }
+      ],
+      "fontSwapsAfterFcpCount": 0,
+      "elementTiming": [],
+      "longTasks": [
+        {
+          "ms": 1709.3,
+          "duration": 88,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2873.5,
+          "duration": 365,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4162.1,
+          "duration": 96,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4286.2,
+          "duration": 86,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4442.1,
+          "duration": 83,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4606.3,
+          "duration": 69,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4694.4,
+          "duration": 257,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5120.7,
+          "duration": 60,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5388.2,
+          "duration": 125,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6225.5,
+          "duration": 92,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6539.2,
+          "duration": 146,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6723.9,
+          "duration": 195,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6959.8,
+          "duration": 67,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7073.2,
+          "duration": 75,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7149.7,
+          "duration": 125,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7279.2,
+          "duration": 76,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7363.5,
+          "duration": 327,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7705.3,
+          "duration": 157,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7893.5,
+          "duration": 163,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8081.1,
+          "duration": 146,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8234.2,
+          "duration": 155,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8400.6,
+          "duration": 139,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8551.1,
+          "duration": 136,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        }
+      ],
+      "totalLongTaskMs": 3228,
+      "loaf": [
+        {
+          "ms": 374.5,
+          "duration": 1167.8,
+          "blockingDuration": 140.1,
+          "renderStart": 1372.6,
+          "styleAndLayoutStart": 1372.9,
+          "scripts": []
+        },
+        {
+          "ms": 1677.6,
+          "duration": 123.9,
+          "blockingDuration": 40.6,
+          "renderStart": 1799.6,
+          "styleAndLayoutStart": 1799.8,
+          "scripts": [
+            {
+              "sourceURL": "",
+              "sourceFunctionName": "",
+              "invoker": "PerformanceObserverCallback",
+              "invokerType": "user-callback",
+              "duration": 7.2,
+              "executionStart": 1690.4
+            }
+          ]
+        },
+        {
+          "ms": 1890,
+          "duration": 261.9,
+          "blockingDuration": 200.3,
+          "renderStart": 1920.2,
+          "styleAndLayoutStart": 1920.4,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 9,
+              "executionStart": 1910.9
+            }
+          ]
+        },
+        {
+          "ms": 2873.5,
+          "duration": 366.8,
+          "blockingDuration": 316.1,
+          "renderStart": 3239.9,
+          "styleAndLayoutStart": 3239.9,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "invokerType": "classic-script",
+              "duration": 359.4,
+              "executionStart": 2873.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "lX",
+              "invoker": "#document.onload",
+              "invokerType": "event-listener",
+              "duration": 6,
+              "executionStart": 3233.2
+            }
+          ]
+        },
+        {
+          "ms": 4162.1,
+          "duration": 96.7,
+          "blockingDuration": 46.6,
+          "renderStart": 0,
+          "styleAndLayoutStart": 0,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "invokerType": "classic-script",
+              "duration": 96.5,
+              "executionStart": 4162.5
+            }
+          ]
+        },
+        {
+          "ms": 4286.2,
+          "duration": 88.9,
+          "blockingDuration": 37.2,
+          "renderStart": 4374.6,
+          "styleAndLayoutStart": 4375,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 86.4,
+              "executionStart": 4286.5
+            }
+          ]
+        },
+        {
+          "ms": 4436,
+          "duration": 90.9,
+          "blockingDuration": 34.6,
+          "renderStart": 4525.5,
+          "styleAndLayoutStart": 4526,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.6,
+              "executionStart": 4436.3
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 82.9,
+              "executionStart": 4442.3
+            }
+          ]
+        },
+        {
+          "ms": 4590.9,
+          "duration": 92.8,
+          "blockingDuration": 27.2,
+          "renderStart": 4676.2,
+          "styleAndLayoutStart": 4682.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.3,
+              "executionStart": 4591.1
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 9.6,
+              "executionStart": 4596.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 69.4,
+              "executionStart": 4606.4
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6,
+              "executionStart": 4676.7
+            }
+          ]
+        },
+        {
+          "ms": 4686.2,
+          "duration": 287.4,
+          "blockingDuration": 228.1,
+          "renderStart": 4952.6,
+          "styleAndLayoutStart": 4971.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 256.7,
+              "executionStart": 4694.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 14.1,
+              "executionStart": 4953.8
+            }
+          ]
+        },
+        {
+          "ms": 5115,
+          "duration": 69.7,
+          "blockingDuration": 13.6,
+          "renderStart": 5181.7,
+          "styleAndLayoutStart": 5182.5,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.1,
+              "executionStart": 5115.3
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 60.6,
+              "executionStart": 5120.7
+            }
+          ]
+        },
+        {
+          "ms": 5382.3,
+          "duration": 142.1,
+          "blockingDuration": 82.7,
+          "renderStart": 5516.8,
+          "styleAndLayoutStart": 5523,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.5,
+              "executionStart": 5382.5
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 124.9,
+              "executionStart": 5388.2
+            }
+          ]
+        },
+        {
+          "ms": 5533.1,
+          "duration": 56.3,
+          "blockingDuration": 0,
+          "renderStart": 5580.5,
+          "styleAndLayoutStart": 5588.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.7,
+              "executionStart": 5535.1
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/2yj6tbu1m5i-d.js",
+              "sourceFunctionName": "",
+              "invoker": "IMG[src=\"/_next/image?url=%2Fportrait.png&w=384&q=75\"].onload",
+              "invokerType": "event-listener",
+              "duration": 38.3,
+              "executionStart": 5541.5
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "u",
+              "invoker": "Animation.onfinish",
+              "invokerType": "event-listener",
+              "duration": 6.5,
+              "executionStart": 5581.1
+            }
+          ]
+        },
+        {
+          "ms": 6211.6,
+          "duration": 109.4,
+          "blockingDuration": 45,
+          "renderStart": 6318.7,
+          "styleAndLayoutStart": 6320.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 12.9,
+              "executionStart": 6211.8
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 92.8,
+              "executionStart": 6225.5
+            }
+          ]
+        },
+        {
+          "ms": 6326.9,
+          "duration": 56.2,
+          "blockingDuration": 0,
+          "renderStart": 6380.2,
+          "styleAndLayoutStart": 6382.1,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.4,
+              "executionStart": 6327.9
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/06u8b8wnzvm_5.js",
+              "sourceFunctionName": "f",
+              "invoker": "IdleRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 44.1,
+              "executionStart": 6334.2
+            }
+          ]
+        },
+        {
+          "ms": 6517,
+          "duration": 174,
+          "blockingDuration": 101.1,
+          "renderStart": 6685.8,
+          "styleAndLayoutStart": 6688.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/06u8b8wnzvm_5.js",
+              "sourceFunctionName": "e",
+              "invoker": "IdleRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 13.1,
+              "executionStart": 6517.7
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 8,
+              "executionStart": 6531.2
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 145.7,
+              "executionStart": 6539.4
+            }
+          ]
+        },
+        {
+          "ms": 7027.3,
+          "duration": 56,
+          "blockingDuration": 0,
+          "renderStart": 7073.5,
+          "styleAndLayoutStart": 7080,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 6.3,
+              "executionStart": 7029.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 35.1,
+              "executionStart": 7036.5
+            }
+          ]
+        },
+        {
+          "ms": 7149.1,
+          "duration": 140.1,
+          "blockingDuration": 85.5,
+          "renderStart": 7279.2,
+          "styleAndLayoutStart": 7285.2,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 125.5,
+              "executionStart": 7149.7
+            }
+          ]
+        }
+      ],
+      "totalLoafBlockingMs": 1398.7,
+      "preloaderDoneMs": 2222.2,
+      "preloaderTimeline": [
+        {
+          "ms": 2222.2,
+          "dataPreloader": "off",
+          "dataHandoff": null,
+          "reason": "init"
+        }
+      ],
+      "htmlAttrs": {
+        "dataPreloader": "off",
+        "dataHandoff": null
+      },
+      "supportedObservers": {
+        "layoutShift": true,
+        "lcp": true,
+        "element": true,
+        "longtask": true,
+        "loaf": true
+      },
+      "frameDiffSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 2251,
+          "prevMs": 1711,
+          "meanDiffPct": 19.65,
+          "changedPxPct": 35.51,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 25,
+          "ms": 5194,
+          "prevMs": 4689,
+          "meanDiffPct": 20.1,
+          "changedPxPct": 41.34,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 26,
+          "ms": 5536,
+          "prevMs": 5194,
+          "meanDiffPct": 3.02,
+          "changedPxPct": 8.83,
+          "duringPreloader": false
+        }
+      ],
+      "outsidePreloaderSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 2251,
+          "prevMs": 1711,
+          "meanDiffPct": 19.65,
+          "changedPxPct": 35.51,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 25,
+          "ms": 5194,
+          "prevMs": 4689,
+          "meanDiffPct": 20.1,
+          "changedPxPct": 41.34,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 26,
+          "ms": 5536,
+          "prevMs": 5194,
+          "meanDiffPct": 3.02,
+          "changedPxPct": 8.83,
+          "duringPreloader": false
+        }
+      ],
+      "flickers": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "desktop-nopreload",
+      "label": "Desktop No-Preload (?nopreload)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "/?nopreload",
+      "seedPreloaderSeen": false,
+      "intervalMs": 100,
+      "frameCount": 45,
+      "capturedDurationMs": 8376,
+      "contactSheet": "desktop-nopreload/contact-sheet.jpg",
+      "fcpMs": 1456,
+      "lcpFinal": {
+        "ms": 1656,
+        "size": 330602,
+        "url": null,
+        "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+        "loadTime": 0,
+        "renderTime": 1656
+      },
+      "lcpHistory": [
+        {
+          "ms": 1656,
+          "size": 330602,
+          "url": null,
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "loadTime": 0,
+          "renderTime": 1656
+        }
+      ],
+      "clsTotal": 0,
+      "layoutShifts": [],
+      "popIns": [
+        {
+          "ms": 4678.2,
+          "afterFcpMs": 3222.2,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:src",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 4688.8,
+          "afterFcpMs": 3232.8,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "media-load",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 4987,
+          "afterFcpMs": 3531,
+          "tag": "div",
+          "selector": "div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          }
+        },
+        {
+          "ms": 5045.9,
+          "afterFcpMs": 3589.9,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=640&q=75"
+        },
+        {
+          "ms": 5260.2,
+          "afterFcpMs": 3804.2,
+          "tag": "div",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(3) > div.pointer-events-none.relative",
+          "reason": "attr:style",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 900
+          }
+        },
+        {
+          "ms": 5423.2,
+          "afterFcpMs": 3967.2,
+          "tag": "div",
+          "selector": "#home > div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 73.5,
+          "opacity": 1,
+          "rect": {
+            "x": 191,
+            "y": -423,
+            "w": 1058,
+            "h": 1323
+          }
+        },
+        {
+          "ms": 5471.8,
+          "afterFcpMs": 4015.8,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "reason": "attr:style",
+          "areaPct": 29.14,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 251,
+            "w": 1408,
+            "h": 268
+          }
+        },
+        {
+          "ms": 5681.2,
+          "afterFcpMs": 4225.2,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(3) > span.block.text-[var(--accent)]",
+          "reason": "attr:style",
+          "areaPct": 29.14,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 525,
+            "w": 1408,
+            "h": 268
+          }
+        },
+        {
+          "ms": 5883.6,
+          "afterFcpMs": 4427.6,
+          "tag": "header",
+          "selector": "html.gaEpZa_variable.nUDhwG_variable > body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(3) > header.flex.h-[var(--nav-height)]",
+          "reason": "attr:style",
+          "areaPct": 4.21,
+          "opacity": 1,
+          "rect": {
+            "x": 280,
+            "y": 16,
+            "w": 880,
+            "h": 62
+          }
+        },
+        {
+          "ms": 6862.5,
+          "afterFcpMs": 5406.5,
+          "tag": "h1",
+          "selector": "div.w-full > div.w-full.will-change-transform > div.relative.w-full > h1.w-full.font-display",
+          "reason": "attr:class",
+          "areaPct": 60.23,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 245,
+            "w": 1408,
+            "h": 554
+          }
+        }
+      ],
+      "fontSwaps": [
+        {
+          "ms": 1677.7,
+          "afterFcp": false,
+          "family": "Anton",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1678.3,
+          "afterFcp": false,
+          "family": "Space Grotesk",
+          "weight": "300 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1678.4,
+          "afterFcp": false,
+          "family": "JetBrains Mono",
+          "weight": "100 800",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        }
+      ],
+      "fontSwapsAfterFcpCount": 0,
+      "elementTiming": [],
+      "longTasks": [
+        {
+          "ms": 1776.4,
+          "duration": 88,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2839.3,
+          "duration": 366,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4195.1,
+          "duration": 91,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4305.6,
+          "duration": 82,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4468.6,
+          "duration": 78,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4623.9,
+          "duration": 54,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4693,
+          "duration": 277,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4972.4,
+          "duration": 52,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5180.5,
+          "duration": 53,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5498.3,
+          "duration": 112,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6467.3,
+          "duration": 60,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6700.8,
+          "duration": 134,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6864,
+          "duration": 151,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7025.2,
+          "duration": 65,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7096.4,
+          "duration": 68,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7172,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7244.7,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7310.6,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7374.8,
+          "duration": 61,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7443.2,
+          "duration": 54,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7504.1,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7568.4,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7641.7,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7707.4,
+          "duration": 55,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7769.5,
+          "duration": 54,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7830.1,
+          "duration": 57,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7894.1,
+          "duration": 57,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7960.7,
+          "duration": 55,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8087.5,
+          "duration": 61,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8167.3,
+          "duration": 57,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8236.7,
+          "duration": 57,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8302.4,
+          "duration": 61,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8373.4,
+          "duration": 62,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 8447.3,
+          "duration": 58,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        }
+      ],
+      "totalLongTaskMs": 2822,
+      "loaf": [
+        {
+          "ms": 372.9,
+          "duration": 1057.4,
+          "blockingDuration": 28.7,
+          "renderStart": 1370.7,
+          "styleAndLayoutStart": 1371.1,
+          "scripts": []
+        },
+        {
+          "ms": 1434.8,
+          "duration": 166.3,
+          "blockingDuration": 104.8,
+          "renderStart": 1456.7,
+          "styleAndLayoutStart": 1456.7,
+          "scripts": []
+        },
+        {
+          "ms": 1776.4,
+          "duration": 92.4,
+          "blockingDuration": 40.2,
+          "renderStart": 1866.9,
+          "styleAndLayoutStart": 1867.1,
+          "scripts": []
+        },
+        {
+          "ms": 1972.5,
+          "duration": 236,
+          "blockingDuration": 0,
+          "renderStart": 2203.2,
+          "styleAndLayoutStart": 2203.3,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/?nopreload",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 7.5,
+              "executionStart": 1983.5
+            }
+          ]
+        },
+        {
+          "ms": 2839.3,
+          "duration": 366.7,
+          "blockingDuration": 316.4,
+          "renderStart": 3205.8,
+          "styleAndLayoutStart": 3206,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "invokerType": "classic-script",
+              "duration": 359.8,
+              "executionStart": 2839.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "lX",
+              "invoker": "#document.onload",
+              "invokerType": "event-listener",
+              "duration": 6.5,
+              "executionStart": 3199.1
+            }
+          ]
+        },
+        {
+          "ms": 4195.1,
+          "duration": 91.3,
+          "blockingDuration": 41.3,
+          "renderStart": 0,
+          "styleAndLayoutStart": 0,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "invokerType": "classic-script",
+              "duration": 91,
+              "executionStart": 4195.2
+            }
+          ]
+        },
+        {
+          "ms": 4305.6,
+          "duration": 89.2,
+          "blockingDuration": 34,
+          "renderStart": 4393.5,
+          "styleAndLayoutStart": 4394.1,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 82.5,
+              "executionStart": 4305.7
+            }
+          ]
+        },
+        {
+          "ms": 4468.6,
+          "duration": 79.6,
+          "blockingDuration": 29.5,
+          "renderStart": 4546.8,
+          "styleAndLayoutStart": 4547.5,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 77.8,
+              "executionStart": 4468.6
+            }
+          ]
+        },
+        {
+          "ms": 4614.7,
+          "duration": 70,
+          "blockingDuration": 10.3,
+          "renderStart": 4679.1,
+          "styleAndLayoutStart": 4684,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 8.8,
+              "executionStart": 4614.8
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 54.7,
+              "executionStart": 4623.9
+            }
+          ]
+        },
+        {
+          "ms": 4686.6,
+          "duration": 316.9,
+          "blockingDuration": 258.2,
+          "renderStart": 4972.5,
+          "styleAndLayoutStart": 4999.9,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 277.1,
+              "executionStart": 4693.2
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 14.1,
+              "executionStart": 4973.2
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/3tajecy6k1e6w.js",
+              "sourceFunctionName": "",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6.7,
+              "executionStart": 4987.3
+            }
+          ]
+        },
+        {
+          "ms": 5180.3,
+          "duration": 59.7,
+          "blockingDuration": 6.8,
+          "renderStart": 5236.6,
+          "styleAndLayoutStart": 5237.9,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 53.2,
+              "executionStart": 5180.7
+            }
+          ]
+        },
+        {
+          "ms": 5497.9,
+          "duration": 123.7,
+          "blockingDuration": 66.7,
+          "renderStart": 5617.4,
+          "styleAndLayoutStart": 5621,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 112.3,
+              "executionStart": 5498.3
+            }
+          ]
+        },
+        {
+          "ms": 5626.4,
+          "duration": 58.9,
+          "blockingDuration": 0,
+          "renderStart": 5674.8,
+          "styleAndLayoutStart": 5684.2,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 10.2,
+              "executionStart": 5629
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/2yj6tbu1m5i-d.js",
+              "sourceFunctionName": "",
+              "invoker": "IMG[src=\"/_next/image?url=%2Fportrait.png&w=384&q=75\"].onload",
+              "invokerType": "event-listener",
+              "duration": 33,
+              "executionStart": 5640.5
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "u",
+              "invoker": "Animation.onfinish",
+              "invokerType": "event-listener",
+              "duration": 7.6,
+              "executionStart": 5675.2
+            }
+          ]
+        },
+        {
+          "ms": 6465.8,
+          "duration": 68,
+          "blockingDuration": 14.3,
+          "renderStart": 6530.2,
+          "styleAndLayoutStart": 6533.1,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 60.5,
+              "executionStart": 6467.4
+            }
+          ]
+        },
+        {
+          "ms": 6699.7,
+          "duration": 141.5,
+          "blockingDuration": 89.7,
+          "renderStart": 6835.8,
+          "styleAndLayoutStart": 6840,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 134.2,
+              "executionStart": 6700.8
+            }
+          ]
+        }
+      ],
+      "totalLoafBlockingMs": 1040.9,
+      "preloaderDoneMs": null,
+      "preloaderTimeline": [
+        {
+          "ms": 2243,
+          "dataPreloader": "on",
+          "dataHandoff": "on",
+          "reason": "init"
+        }
+      ],
+      "htmlAttrs": {
+        "dataPreloader": "on",
+        "dataHandoff": "on"
+      },
+      "supportedObservers": {
+        "layoutShift": true,
+        "lcp": true,
+        "element": true,
+        "longtask": true,
+        "loaf": true
+      },
+      "frameDiffSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 1940,
+          "prevMs": 1677,
+          "meanDiffPct": 8.79,
+          "changedPxPct": 99.93,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 37,
+          "ms": 6054,
+          "prevMs": 5906,
+          "meanDiffPct": 4.06,
+          "changedPxPct": 7.81,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 38,
+          "ms": 6226,
+          "prevMs": 6054,
+          "meanDiffPct": 5.79,
+          "changedPxPct": 11.63,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 39,
+          "ms": 6392,
+          "prevMs": 6226,
+          "meanDiffPct": 5.72,
+          "changedPxPct": 12.29,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 40,
+          "ms": 6611,
+          "prevMs": 6392,
+          "meanDiffPct": 5.23,
+          "changedPxPct": 10.96,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 41,
+          "ms": 7175,
+          "prevMs": 6611,
+          "meanDiffPct": 7.5,
+          "changedPxPct": 15.99,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 42,
+          "ms": 7571,
+          "prevMs": 7175,
+          "meanDiffPct": 6.84,
+          "changedPxPct": 16.73,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 43,
+          "ms": 7963,
+          "prevMs": 7571,
+          "meanDiffPct": 4.87,
+          "changedPxPct": 12.79,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 44,
+          "ms": 8376,
+          "prevMs": 7963,
+          "meanDiffPct": 17.33,
+          "changedPxPct": 33.18,
+          "duringPreloader": false
+        }
+      ],
+      "outsidePreloaderSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 1940,
+          "prevMs": 1677,
+          "meanDiffPct": 8.79,
+          "changedPxPct": 99.93,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 37,
+          "ms": 6054,
+          "prevMs": 5906,
+          "meanDiffPct": 4.06,
+          "changedPxPct": 7.81,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 38,
+          "ms": 6226,
+          "prevMs": 6054,
+          "meanDiffPct": 5.79,
+          "changedPxPct": 11.63,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 39,
+          "ms": 6392,
+          "prevMs": 6226,
+          "meanDiffPct": 5.72,
+          "changedPxPct": 12.29,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 40,
+          "ms": 6611,
+          "prevMs": 6392,
+          "meanDiffPct": 5.23,
+          "changedPxPct": 10.96,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 41,
+          "ms": 7175,
+          "prevMs": 6611,
+          "meanDiffPct": 7.5,
+          "changedPxPct": 15.99,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 42,
+          "ms": 7571,
+          "prevMs": 7175,
+          "meanDiffPct": 6.84,
+          "changedPxPct": 16.73,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 43,
+          "ms": 7963,
+          "prevMs": 7571,
+          "meanDiffPct": 4.87,
+          "changedPxPct": 12.79,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 44,
+          "ms": 8376,
+          "prevMs": 7963,
+          "meanDiffPct": 17.33,
+          "changedPxPct": 33.18,
+          "duringPreloader": false
+        }
+      ],
+      "flickers": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "mobile-first-visit",
+      "label": "Mobile First Visit",
+      "viewport": {
+        "width": 412,
+        "height": 823
+      },
+      "path": "/",
+      "seedPreloaderSeen": false,
+      "intervalMs": 100,
+      "frameCount": 9,
+      "capturedDurationMs": 8228,
+      "contactSheet": "mobile-first-visit/contact-sheet.jpg",
+      "fcpMs": 1464,
+      "lcpFinal": {
+        "ms": 1600,
+        "size": 215888,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "loadTime": 1499.4,
+        "renderTime": 1600
+      },
+      "lcpHistory": [
+        {
+          "ms": 1600,
+          "size": 215888,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "loadTime": 1499.4,
+          "renderTime": 1600
+        }
+      ],
+      "clsTotal": 0,
+      "layoutShifts": [],
+      "popIns": [
+        {
+          "ms": 5712,
+          "afterFcpMs": 4248,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:src",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 5725.3,
+          "afterFcpMs": 4261.3,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "media-load",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 6074.4,
+          "afterFcpMs": 4610.4,
+          "tag": "div",
+          "selector": "#home > div.relative.z-[10]:nth-of-type(5) > div.w-full > div.w-full",
+          "reason": "attr:class",
+          "areaPct": 18.01,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 94,
+            "w": 412,
+            "h": 148
+          }
+        },
+        {
+          "ms": 6074.7,
+          "afterFcpMs": 4610.7,
+          "tag": "div",
+          "selector": "div.relative.flex > div.relative.flex > div.relative.flex > div.relative.h-full",
+          "reason": "attr:class",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 6074.9,
+          "afterFcpMs": 4610.9,
+          "tag": "div",
+          "selector": "div.relative.flex > div.relative.flex > div.relative.flex > div.relative.h-full",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 6168.5,
+          "afterFcpMs": 4704.5,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 6413.8,
+          "afterFcpMs": 4949.8,
+          "tag": "div",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(3) > div.pointer-events-none.relative",
+          "reason": "attr:style",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 823
+          }
+        },
+        {
+          "ms": 6465,
+          "afterFcpMs": 5001,
+          "tag": "div",
+          "selector": "#home > div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 6517.4,
+          "afterFcpMs": 5053.4,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "reason": "attr:style",
+          "areaPct": 8.72,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 96,
+            "w": 412,
+            "h": 72
+          }
+        },
+        {
+          "ms": 6672.2,
+          "afterFcpMs": 5208.2,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(3) > span.block.text-[var(--accent)]",
+          "reason": "attr:style",
+          "areaPct": 8.72,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 169,
+            "w": 412,
+            "h": 72
+          }
+        },
+        {
+          "ms": 6901.2,
+          "afterFcpMs": 5437.2,
+          "tag": "header",
+          "selector": "html.gaEpZa_variable.nUDhwG_variable > body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(3) > header.flex.h-[var(--nav-height)]",
+          "reason": "attr:style",
+          "areaPct": 6.95,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "w": 380,
+            "h": 62
+          }
+        },
+        {
+          "ms": 7840.7,
+          "afterFcpMs": 6376.7,
+          "tag": "h1",
+          "selector": "div.w-full > div.w-full > div.relative.w-full > h1.w-full.font-display",
+          "reason": "attr:class",
+          "areaPct": 18.01,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 94,
+            "w": 412,
+            "h": 148
+          }
+        }
+      ],
+      "fontSwaps": [
+        {
+          "ms": 1629.7,
+          "afterFcp": false,
+          "family": "Anton",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1630.3,
+          "afterFcp": false,
+          "family": "Space Grotesk",
+          "weight": "300 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1630.5,
+          "afterFcp": false,
+          "family": "JetBrains Mono",
+          "weight": "100 800",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 4883.1,
+          "afterFcp": true,
+          "family": "Caveat Fallback",
+          "weight": "normal",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 4883.3,
+          "afterFcp": true,
+          "family": "JetBrains Mono Fallback",
+          "weight": "normal",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 4883.3,
+          "afterFcp": true,
+          "family": "Instrument Serif Fallback",
+          "weight": "normal",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 4883.3,
+          "afterFcp": true,
+          "family": "Space Grotesk Fallback",
+          "weight": "normal",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 4883.4,
+          "afterFcp": true,
+          "family": "Instrument Serif",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 4883.4,
+          "afterFcp": true,
+          "family": "Caveat",
+          "weight": "400 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        }
+      ],
+      "fontSwapsAfterFcpCount": 6,
+      "elementTiming": [],
+      "longTasks": [
+        {
+          "ms": 1712.2,
+          "duration": 68,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 1906.6,
+          "duration": 2252,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4448.8,
+          "duration": 404,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5090.2,
+          "duration": 158,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5255.6,
+          "duration": 102,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5420,
+          "duration": 77,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5635,
+          "duration": 77,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5727.9,
+          "duration": 365,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6095.6,
+          "duration": 61,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6223,
+          "duration": 167,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7116.5,
+          "duration": 114,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7716.7,
+          "duration": 96,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7842.5,
+          "duration": 63,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        }
+      ],
+      "totalLongTaskMs": 4004,
+      "loaf": [
+        {
+          "ms": 354,
+          "duration": 1090,
+          "blockingDuration": 22.4,
+          "renderStart": 1387,
+          "styleAndLayoutStart": 1387.2,
+          "scripts": []
+        },
+        {
+          "ms": 1448.2,
+          "duration": 119.9,
+          "blockingDuration": 65.6,
+          "renderStart": 1462.7,
+          "styleAndLayoutStart": 1462.9,
+          "scripts": []
+        },
+        {
+          "ms": 1712.2,
+          "duration": 70,
+          "blockingDuration": 19.8,
+          "renderStart": 1780.6,
+          "styleAndLayoutStart": 1780.8,
+          "scripts": []
+        },
+        {
+          "ms": 1902.6,
+          "duration": 2388.7,
+          "blockingDuration": 2310.8,
+          "renderStart": 4183.4,
+          "styleAndLayoutStart": 4183.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 2252.7,
+              "executionStart": 1906.6
+            }
+          ]
+        },
+        {
+          "ms": 4312.9,
+          "duration": 100.6,
+          "blockingDuration": 0,
+          "renderStart": 4413,
+          "styleAndLayoutStart": 4413.1,
+          "scripts": []
+        },
+        {
+          "ms": 4414.4,
+          "duration": 454.7,
+          "blockingDuration": 357.6,
+          "renderStart": 4865.8,
+          "styleAndLayoutStart": 4866,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "invokerType": "classic-script",
+              "duration": 397.5,
+              "executionStart": 4449
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "lX",
+              "invoker": "#document.onload",
+              "invokerType": "event-listener",
+              "duration": 6.3,
+              "executionStart": 4846.6
+            }
+          ]
+        },
+        {
+          "ms": 5090.2,
+          "duration": 162.6,
+          "blockingDuration": 109.5,
+          "renderStart": 5252.2,
+          "styleAndLayoutStart": 5252.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 158.2,
+              "executionStart": 5090.6
+            }
+          ]
+        },
+        {
+          "ms": 5254.8,
+          "duration": 105.5,
+          "blockingDuration": 53.3,
+          "renderStart": 5359.8,
+          "styleAndLayoutStart": 5360,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 102.6,
+              "executionStart": 5255.6
+            }
+          ]
+        },
+        {
+          "ms": 5413.6,
+          "duration": 90.5,
+          "blockingDuration": 33,
+          "renderStart": 5498.6,
+          "styleAndLayoutStart": 5499,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.7,
+              "executionStart": 5414.2
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 77.5,
+              "executionStart": 5420.1
+            }
+          ]
+        },
+        {
+          "ms": 5635,
+          "duration": 85.5,
+          "blockingDuration": 35.2,
+          "renderStart": 5712.8,
+          "styleAndLayoutStart": 5719.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 77.2,
+              "executionStart": 5635.2
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6.5,
+              "executionStart": 5713
+            }
+          ]
+        },
+        {
+          "ms": 5723.9,
+          "duration": 398.1,
+          "blockingDuration": 341.7,
+          "renderStart": 6095.7,
+          "styleAndLayoutStart": 6117.5,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 365.2,
+              "executionStart": 5728.1
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 9.2,
+              "executionStart": 6096.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/3tajecy6k1e6w.js",
+              "sourceFunctionName": "",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 7.1,
+              "executionStart": 6105.8
+            }
+          ]
+        },
+        {
+          "ms": 6215.6,
+          "duration": 141.5,
+          "blockingDuration": 88.4,
+          "renderStart": 6223.1,
+          "styleAndLayoutStart": 6353.5,
+          "scripts": []
+        },
+        {
+          "ms": 6552.5,
+          "duration": 54.1,
+          "blockingDuration": 2.7,
+          "renderStart": 6601.9,
+          "styleAndLayoutStart": 6605.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 47.9,
+              "executionStart": 6553.1
+            }
+          ]
+        },
+        {
+          "ms": 6742.7,
+          "duration": 62.1,
+          "blockingDuration": 0,
+          "renderStart": 6795.9,
+          "styleAndLayoutStart": 6799.8,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/2yj6tbu1m5i-d.js",
+              "sourceFunctionName": "",
+              "invoker": "IMG[src=\"/_next/image?url=%2Fportrait.png&w=384&q=75\"].onload",
+              "invokerType": "event-listener",
+              "duration": 35.4,
+              "executionStart": 6744.8
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 12,
+              "executionStart": 6782
+            }
+          ]
+        },
+        {
+          "ms": 7115.2,
+          "duration": 120.6,
+          "blockingDuration": 67.3,
+          "renderStart": 7233.3,
+          "styleAndLayoutStart": 7235.2,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 114.5,
+              "executionStart": 7116.7
+            }
+          ]
+        },
+        {
+          "ms": 7716.1,
+          "duration": 102.6,
+          "blockingDuration": 50.8,
+          "renderStart": 7813.8,
+          "styleAndLayoutStart": 7817.1,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 95.8,
+              "executionStart": 7716.8
+            }
+          ]
+        }
+      ],
+      "totalLoafBlockingMs": 3558.1,
+      "preloaderDoneMs": null,
+      "preloaderTimeline": [
+        {
+          "ms": 1904.5,
+          "dataPreloader": "on",
+          "dataHandoff": "on",
+          "reason": "init"
+        }
+      ],
+      "htmlAttrs": {
+        "dataPreloader": "on",
+        "dataHandoff": "on"
+      },
+      "supportedObservers": {
+        "layoutShift": true,
+        "lcp": true,
+        "element": true,
+        "longtask": true,
+        "loaf": true
+      },
+      "frameDiffSpikes": [
+        {
+          "frameIndex": 5,
+          "ms": 7100,
+          "prevMs": 6821,
+          "meanDiffPct": 3.43,
+          "changedPxPct": 6.72,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 6,
+          "ms": 7520,
+          "prevMs": 7100,
+          "meanDiffPct": 9.71,
+          "changedPxPct": 16.32,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 7,
+          "ms": 7916,
+          "prevMs": 7520,
+          "meanDiffPct": 7.55,
+          "changedPxPct": 12.92,
+          "duringPreloader": true
+        },
+        {
+          "frameIndex": 8,
+          "ms": 8228,
+          "prevMs": 7916,
+          "meanDiffPct": 9.31,
+          "changedPxPct": 18.22,
+          "duringPreloader": true
+        }
+      ],
+      "outsidePreloaderSpikes": [],
+      "flickers": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "mobile-repeat-visit",
+      "label": "Mobile Repeat Visit",
+      "viewport": {
+        "width": 412,
+        "height": 823
+      },
+      "path": "/",
+      "seedPreloaderSeen": true,
+      "intervalMs": 100,
+      "frameCount": 11,
+      "capturedDurationMs": 8117,
+      "contactSheet": "mobile-repeat-visit/contact-sheet.jpg",
+      "fcpMs": 1684,
+      "lcpFinal": {
+        "ms": 1684,
+        "size": 207648,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "loadTime": 1545,
+        "renderTime": 1684
+      },
+      "lcpHistory": [
+        {
+          "ms": 1684,
+          "size": 207648,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "loadTime": 1545,
+          "renderTime": 1684
+        }
+      ],
+      "clsTotal": 0,
+      "layoutShifts": [],
+      "popIns": [
+        {
+          "ms": 4832.4,
+          "afterFcpMs": 3148.4,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:src",
+          "areaPct": 96.57,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 28,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 4845.1,
+          "afterFcpMs": 3161.1,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "media-load",
+          "areaPct": 96.57,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 28,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 5124.7,
+          "afterFcpMs": 3440.7,
+          "tag": "div",
+          "selector": "#home > div.relative.z-[10]:nth-of-type(5) > div.w-full > div.w-full",
+          "reason": "attr:class",
+          "areaPct": 18.01,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 94,
+            "w": 412,
+            "h": 148
+          }
+        },
+        {
+          "ms": 5125.6,
+          "afterFcpMs": 3441.6,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:style",
+          "areaPct": 96.57,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 28,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 5128.1,
+          "afterFcpMs": 3444.1,
+          "tag": "div",
+          "selector": "div.relative.flex > div.relative.flex > div.relative.flex > div.relative.h-full",
+          "reason": "attr:class",
+          "areaPct": 96.57,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 28,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 5128.7,
+          "afterFcpMs": 3444.7,
+          "tag": "div",
+          "selector": "div.relative.flex > div.relative.flex > div.relative.flex > div.relative.h-full",
+          "reason": "attr:style",
+          "areaPct": 96.57,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 28,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 5399.4,
+          "afterFcpMs": 3715.4,
+          "tag": "div",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(3) > div.pointer-events-none.relative",
+          "reason": "attr:style",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 823
+          }
+        },
+        {
+          "ms": 5570.7,
+          "afterFcpMs": 3886.7,
+          "tag": "div",
+          "selector": "#home > div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 5596.9,
+          "afterFcpMs": 3912.9,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "reason": "attr:style",
+          "areaPct": 8.72,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 96,
+            "w": 412,
+            "h": 72
+          }
+        },
+        {
+          "ms": 5739.3,
+          "afterFcpMs": 4055.3,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(3) > span.block.text-[var(--accent)]",
+          "reason": "attr:style",
+          "areaPct": 8.72,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 169,
+            "w": 412,
+            "h": 72
+          }
+        },
+        {
+          "ms": 6038.1,
+          "afterFcpMs": 4354.1,
+          "tag": "canvas",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(4) > div.pointer-events-none.absolute > canvas.pointer-events-none.absolute",
+          "reason": "added",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 823
+          }
+        },
+        {
+          "ms": 6215.6,
+          "afterFcpMs": 4531.6,
+          "tag": "header",
+          "selector": "html.gaEpZa_variable.nUDhwG_variable > body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(2) > header.flex.h-[var(--nav-height)]",
+          "reason": "attr:style",
+          "areaPct": 6.95,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "w": 380,
+            "h": 62
+          }
+        },
+        {
+          "ms": 6965.9,
+          "afterFcpMs": 5281.9,
+          "tag": "h1",
+          "selector": "div.w-full > div.w-full > div.relative.w-full > h1.w-full.font-display",
+          "reason": "attr:class",
+          "areaPct": 18.01,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 94,
+            "w": 412,
+            "h": 148
+          }
+        }
+      ],
+      "fontSwaps": [
+        {
+          "ms": 1740.1,
+          "afterFcp": false,
+          "family": "Anton",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1741.2,
+          "afterFcp": false,
+          "family": "Space Grotesk",
+          "weight": "300 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 2487.4,
+          "afterFcp": true,
+          "family": "JetBrains Mono",
+          "weight": "100 800",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        }
+      ],
+      "fontSwapsAfterFcpCount": 1,
+      "elementTiming": [],
+      "longTasks": [
+        {
+          "ms": 1836.1,
+          "duration": 141,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2347.6,
+          "duration": 144,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2964.6,
+          "duration": 377,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4170.5,
+          "duration": 91,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4311.1,
+          "duration": 112,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4426.4,
+          "duration": 51,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4541.3,
+          "duration": 79,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4747.9,
+          "duration": 85,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4851.4,
+          "duration": 280,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5132.7,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5201.5,
+          "duration": 72,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5884.5,
+          "duration": 183,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6067.9,
+          "duration": 133,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6207.8,
+          "duration": 74,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6302.4,
+          "duration": 51,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6829.1,
+          "duration": 82,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6972.2,
+          "duration": 116,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7254.2,
+          "duration": 50,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7416.8,
+          "duration": 120,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        }
+      ],
+      "totalLongTaskMs": 2297,
+      "loaf": [
+        {
+          "ms": 373.2,
+          "duration": 1096.2,
+          "blockingDuration": 54.1,
+          "renderStart": 1401.4,
+          "styleAndLayoutStart": 1401.9,
+          "scripts": []
+        },
+        {
+          "ms": 1471.1,
+          "duration": 167.9,
+          "blockingDuration": 102.5,
+          "renderStart": 1498.1,
+          "styleAndLayoutStart": 1498.3,
+          "scripts": []
+        },
+        {
+          "ms": 1836.1,
+          "duration": 144.2,
+          "blockingDuration": 93.6,
+          "renderStart": 1978.1,
+          "styleAndLayoutStart": 1978.3,
+          "scripts": []
+        },
+        {
+          "ms": 2005.3,
+          "duration": 241,
+          "blockingDuration": 159.1,
+          "renderStart": 2053.5,
+          "styleAndLayoutStart": 2053.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 11.8,
+              "executionStart": 2034.3
+            }
+          ]
+        },
+        {
+          "ms": 2258.3,
+          "duration": 62.2,
+          "blockingDuration": 0,
+          "renderStart": 2318,
+          "styleAndLayoutStart": 2318.1,
+          "scripts": []
+        },
+        {
+          "ms": 2325.4,
+          "duration": 174.9,
+          "blockingDuration": 101.9,
+          "renderStart": 2492.9,
+          "styleAndLayoutStart": 2493.2,
+          "scripts": []
+        },
+        {
+          "ms": 2949.8,
+          "duration": 394.2,
+          "blockingDuration": 328.9,
+          "renderStart": 3342.7,
+          "styleAndLayoutStart": 3342.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "invokerType": "classic-script",
+              "duration": 370.6,
+              "executionStart": 2964.8
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "lX",
+              "invoker": "#document.onload",
+              "invokerType": "event-listener",
+              "duration": 6.9,
+              "executionStart": 3335.3
+            }
+          ]
+        },
+        {
+          "ms": 3863.7,
+          "duration": 179,
+          "blockingDuration": 128.9,
+          "renderStart": 3863.7,
+          "styleAndLayoutStart": 4042.5,
+          "scripts": []
+        },
+        {
+          "ms": 4170.5,
+          "duration": 92,
+          "blockingDuration": 42,
+          "renderStart": 0,
+          "styleAndLayoutStart": 0,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "invokerType": "classic-script",
+              "duration": 91.6,
+              "executionStart": 4170.7
+            }
+          ]
+        },
+        {
+          "ms": 4311.1,
+          "duration": 164.9,
+          "blockingDuration": 111.8,
+          "renderStart": 4426.4,
+          "styleAndLayoutStart": 4475.8,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 112.1,
+              "executionStart": 4311.1
+            }
+          ]
+        },
+        {
+          "ms": 4527,
+          "duration": 95.6,
+          "blockingDuration": 31.1,
+          "renderStart": 4621.1,
+          "styleAndLayoutStart": 4621.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 7.3,
+              "executionStart": 4527.3
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 6,
+              "executionStart": 4535.3
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 79.4,
+              "executionStart": 4541.4
+            }
+          ]
+        },
+        {
+          "ms": 4747.9,
+          "duration": 93.2,
+          "blockingDuration": 42.9,
+          "renderStart": 4833.2,
+          "styleAndLayoutStart": 4840.2,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 84.8,
+              "executionStart": 4748.1
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6.4,
+              "executionStart": 4833.7
+            }
+          ]
+        },
+        {
+          "ms": 4844,
+          "duration": 306.4,
+          "blockingDuration": 247.7,
+          "renderStart": 5132.9,
+          "styleAndLayoutStart": 5146.2,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 279.8,
+              "executionStart": 4851.6
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6.2,
+              "executionStart": 5135.2
+            }
+          ]
+        },
+        {
+          "ms": 5188.7,
+          "duration": 51.1,
+          "blockingDuration": 0,
+          "renderStart": 5201.7,
+          "styleAndLayoutStart": 5236.1,
+          "scripts": []
+        },
+        {
+          "ms": 5645.1,
+          "duration": 50.8,
+          "blockingDuration": 0,
+          "renderStart": 5684.9,
+          "styleAndLayoutStart": 5689.4,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 7,
+              "executionStart": 5647.5
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/2yj6tbu1m5i-d.js",
+              "sourceFunctionName": "",
+              "invoker": "IMG[src=\"/_next/image?url=%2Fportrait.png&w=384&q=75\"].onload",
+              "invokerType": "event-listener",
+              "duration": 28.9,
+              "executionStart": 5654.8
+            }
+          ]
+        },
+        {
+          "ms": 5877.4,
+          "duration": 209.4,
+          "blockingDuration": 143.9,
+          "renderStart": 6076.3,
+          "styleAndLayoutStart": 6080.5,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.6,
+              "executionStart": 5878.1
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 183.1,
+              "executionStart": 5884.8
+            }
+          ]
+        },
+        {
+          "ms": 6404.3,
+          "duration": 51.4,
+          "blockingDuration": 0,
+          "renderStart": 6452.4,
+          "styleAndLayoutStart": 6454.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 46.1,
+              "executionStart": 6404.8
+            }
+          ]
+        },
+        {
+          "ms": 6828.9,
+          "duration": 91.7,
+          "blockingDuration": 39.8,
+          "renderStart": 6912.8,
+          "styleAndLayoutStart": 6917.4,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 82,
+              "executionStart": 6829.1
+            }
+          ]
+        },
+        {
+          "ms": 7410.3,
+          "duration": 132.9,
+          "blockingDuration": 75.9,
+          "renderStart": 7537.9,
+          "styleAndLayoutStart": 7540.4,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 5.2,
+              "executionStart": 7411.4
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 120.2,
+              "executionStart": 7417.1
+            }
+          ]
+        }
+      ],
+      "totalLoafBlockingMs": 1704.1,
+      "preloaderDoneMs": 2591.5,
+      "preloaderTimeline": [
+        {
+          "ms": 2591.5,
+          "dataPreloader": "off",
+          "dataHandoff": null,
+          "reason": "init"
+        }
+      ],
+      "htmlAttrs": {
+        "dataPreloader": "off",
+        "dataHandoff": null
+      },
+      "supportedObservers": {
+        "layoutShift": true,
+        "lcp": true,
+        "element": true,
+        "longtask": true,
+        "loaf": true
+      },
+      "frameDiffSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 3420,
+          "prevMs": 1992,
+          "meanDiffPct": 34.91,
+          "changedPxPct": 67.15,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 5,
+          "ms": 5364,
+          "prevMs": 4627,
+          "meanDiffPct": 19.56,
+          "changedPxPct": 50.84,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 8,
+          "ms": 6914,
+          "prevMs": 6206,
+          "meanDiffPct": 2.79,
+          "changedPxPct": 8.45,
+          "duringPreloader": false
+        }
+      ],
+      "outsidePreloaderSpikes": [
+        {
+          "frameIndex": 1,
+          "ms": 3420,
+          "prevMs": 1992,
+          "meanDiffPct": 34.91,
+          "changedPxPct": 67.15,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 5,
+          "ms": 5364,
+          "prevMs": 4627,
+          "meanDiffPct": 19.56,
+          "changedPxPct": 50.84,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 8,
+          "ms": 6914,
+          "prevMs": 6206,
+          "meanDiffPct": 2.79,
+          "changedPxPct": 8.45,
+          "duringPreloader": false
+        }
+      ],
+      "flickers": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "mobile-nopreload",
+      "label": "Mobile No-Preload (?nopreload)",
+      "viewport": {
+        "width": 412,
+        "height": 823
+      },
+      "path": "/?nopreload",
+      "seedPreloaderSeen": false,
+      "intervalMs": 100,
+      "frameCount": 15,
+      "capturedDurationMs": 7985,
+      "contactSheet": "mobile-nopreload/contact-sheet.jpg",
+      "fcpMs": 1556,
+      "lcpFinal": {
+        "ms": 1628,
+        "size": 215888,
+        "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75",
+        "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+        "loadTime": 1583.1,
+        "renderTime": 1628
+      },
+      "lcpHistory": [
+        {
+          "ms": 1556,
+          "size": 864,
+          "url": null,
+          "selector": "body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(3) > header.flex.h-[var(--nav-height)] > a.font-display.text-2xl",
+          "loadTime": 0,
+          "renderTime": 1556
+        },
+        {
+          "ms": 1628,
+          "size": 215888,
+          "url": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "loadTime": 1583.1,
+          "renderTime": 1628
+        }
+      ],
+      "clsTotal": 0,
+      "layoutShifts": [],
+      "popIns": [
+        {
+          "ms": 4903.9,
+          "afterFcpMs": 3347.9,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:src",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 4922.4,
+          "afterFcpMs": 3366.4,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "media-load",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 5269.8,
+          "afterFcpMs": 3713.8,
+          "tag": "div",
+          "selector": "#home > div.relative.z-[10]:nth-of-type(5) > div.w-full > div.w-full",
+          "reason": "attr:class",
+          "areaPct": 18.01,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 94,
+            "w": 412,
+            "h": 148
+          }
+        },
+        {
+          "ms": 5270.9,
+          "afterFcpMs": 3714.9,
+          "tag": "img",
+          "selector": "div.relative.flex > div.relative.h-full > div.relative.h-full > img.object-contain.object-bottom",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          },
+          "src": "http://localhost:3005/_next/image?url=%2Fportrait.png&w=750&q=75"
+        },
+        {
+          "ms": 5271.7,
+          "afterFcpMs": 3715.7,
+          "tag": "div",
+          "selector": "div.relative.flex > div.relative.flex > div.relative.flex > div.relative.h-full",
+          "reason": "attr:class",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 5272,
+          "afterFcpMs": 3716,
+          "tag": "div",
+          "selector": "div.relative.flex > div.relative.flex > div.relative.flex > div.relative.h-full",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 5521.2,
+          "afterFcpMs": 3965.2,
+          "tag": "div",
+          "selector": "#home > div.pointer-events-none.absolute:nth-of-type(3) > div.pointer-events-none.relative",
+          "reason": "attr:style",
+          "areaPct": 100,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 823
+          }
+        },
+        {
+          "ms": 5675.7,
+          "afterFcpMs": 4119.7,
+          "tag": "div",
+          "selector": "#home > div.absolute.bottom-0:nth-of-type(6) > div.relative.flex > div.relative.flex",
+          "reason": "attr:style",
+          "areaPct": 99,
+          "opacity": 1,
+          "rect": {
+            "x": -120,
+            "y": 8,
+            "w": 652,
+            "h": 815
+          }
+        },
+        {
+          "ms": 5707.8,
+          "afterFcpMs": 4151.8,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(1) > span.block.text-[var(--ink)]",
+          "reason": "attr:style",
+          "areaPct": 8.72,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 96,
+            "w": 412,
+            "h": 72
+          }
+        },
+        {
+          "ms": 5885.4,
+          "afterFcpMs": 4329.4,
+          "tag": "span",
+          "selector": "div.relative.w-full > h1.w-full.font-display > span.block.overflow-hidden:nth-of-type(3) > span.block.text-[var(--accent)]",
+          "reason": "attr:style",
+          "areaPct": 8.72,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 169,
+            "w": 412,
+            "h": 72
+          }
+        },
+        {
+          "ms": 6226.9,
+          "afterFcpMs": 4670.9,
+          "tag": "header",
+          "selector": "html.gaEpZa_variable.nUDhwG_variable > body.bg-[var(--bg)].text-[var(--ink)] > div.pointer-events-none.fixed:nth-of-type(3) > header.flex.h-[var(--nav-height)]",
+          "reason": "attr:style",
+          "areaPct": 6.95,
+          "opacity": 1,
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "w": 380,
+            "h": 62
+          }
+        },
+        {
+          "ms": 7120.6,
+          "afterFcpMs": 5564.6,
+          "tag": "h1",
+          "selector": "div.w-full > div.w-full > div.relative.w-full > h1.w-full.font-display",
+          "reason": "attr:class",
+          "areaPct": 18.01,
+          "opacity": 1,
+          "rect": {
+            "x": 0,
+            "y": 94,
+            "w": 412,
+            "h": 148
+          }
+        }
+      ],
+      "fontSwaps": [
+        {
+          "ms": 1626.8,
+          "afterFcp": false,
+          "family": "JetBrains Mono",
+          "weight": "100 800",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1627.3,
+          "afterFcp": false,
+          "family": "Space Grotesk",
+          "weight": "300 700",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        },
+        {
+          "ms": 1627.4,
+          "afterFcp": false,
+          "family": "Anton",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded",
+          "reason": "loadingdone"
+        }
+      ],
+      "fontSwapsAfterFcpCount": 0,
+      "elementTiming": [],
+      "longTasks": [
+        {
+          "ms": 1748,
+          "duration": 56,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 2842.4,
+          "duration": 399,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4177.3,
+          "duration": 141,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4362.7,
+          "duration": 91,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4535.3,
+          "duration": 105,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4653.1,
+          "duration": 75,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4842.7,
+          "duration": 61,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 4928.4,
+          "duration": 363,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5292.9,
+          "duration": 59,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 5554.1,
+          "duration": 50,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6096.8,
+          "duration": 123,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 6961.4,
+          "duration": 118,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7122,
+          "duration": 72,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        },
+        {
+          "ms": 7901.7,
+          "duration": 78,
+          "name": "self",
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerSrc": "",
+              "containerName": "",
+              "containerId": ""
+            }
+          ]
+        }
+      ],
+      "totalLongTaskMs": 1791,
+      "loaf": [
+        {
+          "ms": 334.8,
+          "duration": 1195.1,
+          "blockingDuration": 121.9,
+          "renderStart": 1377.5,
+          "styleAndLayoutStart": 1377.5,
+          "scripts": []
+        },
+        {
+          "ms": 1538.2,
+          "duration": 65.6,
+          "blockingDuration": 0,
+          "renderStart": 1566.5,
+          "styleAndLayoutStart": 1568,
+          "scripts": []
+        },
+        {
+          "ms": 1672.4,
+          "duration": 56.8,
+          "blockingDuration": 0,
+          "renderStart": 1699,
+          "styleAndLayoutStart": 1726.4,
+          "scripts": []
+        },
+        {
+          "ms": 1730.6,
+          "duration": 76.2,
+          "blockingDuration": 7.8,
+          "renderStart": 1806,
+          "styleAndLayoutStart": 1806,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/turbopack-27u243h3tbor7.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/turbopack-27u243h3tbor7.js",
+              "invokerType": "classic-script",
+              "duration": 12,
+              "executionStart": 1733.2
+            }
+          ]
+        },
+        {
+          "ms": 1914.5,
+          "duration": 274.5,
+          "blockingDuration": 0,
+          "renderStart": 2181.3,
+          "styleAndLayoutStart": 2181.3,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/?nopreload",
+              "sourceFunctionName": "$RV",
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "duration": 7.6,
+              "executionStart": 1914.7
+            }
+          ]
+        },
+        {
+          "ms": 2842.4,
+          "duration": 401,
+          "blockingDuration": 350.6,
+          "renderStart": 3242.4,
+          "styleAndLayoutStart": 3242.6,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "invokerType": "classic-script",
+              "duration": 392.8,
+              "executionStart": 2842.8
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "lX",
+              "invoker": "#document.onload",
+              "invokerType": "event-listener",
+              "duration": 6.3,
+              "executionStart": 3235.7
+            }
+          ]
+        },
+        {
+          "ms": 4177.3,
+          "duration": 141.3,
+          "blockingDuration": 91.3,
+          "renderStart": 0,
+          "styleAndLayoutStart": 0,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "",
+              "invoker": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "invokerType": "classic-script",
+              "duration": 140.5,
+              "executionStart": 4177.4
+            }
+          ]
+        },
+        {
+          "ms": 4083.7,
+          "duration": 75.8,
+          "blockingDuration": 26,
+          "renderStart": 4083.7,
+          "styleAndLayoutStart": 4159.3,
+          "scripts": []
+        },
+        {
+          "ms": 4355.8,
+          "duration": 99.8,
+          "blockingDuration": 42.4,
+          "renderStart": 4454.5,
+          "styleAndLayoutStart": 4454.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 91.3,
+              "executionStart": 4362.8
+            }
+          ]
+        },
+        {
+          "ms": 4535.3,
+          "duration": 107.3,
+          "blockingDuration": 57,
+          "renderStart": 4640.5,
+          "styleAndLayoutStart": 4641.3,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 104.6,
+              "executionStart": 4535.4
+            }
+          ]
+        },
+        {
+          "ms": 4645.7,
+          "duration": 81.9,
+          "blockingDuration": 31,
+          "renderStart": 4653.3,
+          "styleAndLayoutStart": 4727.4,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 6.6,
+              "executionStart": 4645.9
+            }
+          ]
+        },
+        {
+          "ms": 4842.7,
+          "duration": 73.4,
+          "blockingDuration": 22.6,
+          "renderStart": 4905.3,
+          "styleAndLayoutStart": 4911.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 61.8,
+              "executionStart": 4842.7
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6,
+              "executionStart": 4905.5
+            }
+          ]
+        },
+        {
+          "ms": 4920.4,
+          "duration": 396.6,
+          "blockingDuration": 337.5,
+          "renderStart": 5293.1,
+          "styleAndLayoutStart": 5313.4,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 362,
+              "executionStart": 4929.9
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1z6u4yw254vkc.js",
+              "sourceFunctionName": "s",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 7.3,
+              "executionStart": 5294
+            },
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/3tajecy6k1e6w.js",
+              "sourceFunctionName": "",
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "duration": 6.3,
+              "executionStart": 5301.3
+            }
+          ]
+        },
+        {
+          "ms": 5551.7,
+          "duration": 57.6,
+          "blockingDuration": 3.1,
+          "renderStart": 5606.4,
+          "styleAndLayoutStart": 5607.3,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 50.2,
+              "executionStart": 5554.1
+            }
+          ]
+        },
+        {
+          "ms": 6095,
+          "duration": 141.5,
+          "blockingDuration": 87.7,
+          "renderStart": 6222,
+          "styleAndLayoutStart": 6235.3,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 123.3,
+              "executionStart": 6096.9
+            }
+          ]
+        },
+        {
+          "ms": 6959.8,
+          "duration": 134.4,
+          "blockingDuration": 73.5,
+          "renderStart": 7088.6,
+          "styleAndLayoutStart": 7092.7,
+          "scripts": [
+            {
+              "sourceURL": "http://localhost:3005/_next/static/chunks/1xjxc2fgo7fd3.js",
+              "sourceFunctionName": "E",
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "duration": 117.8,
+              "executionStart": 6961.6
+            }
+          ]
+        }
+      ],
+      "totalLoafBlockingMs": 1252.4,
+      "preloaderDoneMs": null,
+      "preloaderTimeline": [
+        {
+          "ms": 2257.2,
+          "dataPreloader": "on",
+          "dataHandoff": "on",
+          "reason": "init"
+        }
+      ],
+      "htmlAttrs": {
+        "dataPreloader": "on",
+        "dataHandoff": "on"
+      },
+      "supportedObservers": {
+        "layoutShift": true,
+        "lcp": true,
+        "element": true,
+        "longtask": true,
+        "loaf": true
+      },
+      "frameDiffSpikes": [
+        {
+          "frameIndex": 10,
+          "ms": 6524,
+          "prevMs": 6252,
+          "meanDiffPct": 4.98,
+          "changedPxPct": 10.64,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 11,
+          "ms": 6777,
+          "prevMs": 6524,
+          "meanDiffPct": 10.93,
+          "changedPxPct": 18.07,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 12,
+          "ms": 7282,
+          "prevMs": 6777,
+          "meanDiffPct": 8.68,
+          "changedPxPct": 15.68,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 13,
+          "ms": 7600,
+          "prevMs": 7282,
+          "meanDiffPct": 12.91,
+          "changedPxPct": 26.73,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 14,
+          "ms": 7985,
+          "prevMs": 7600,
+          "meanDiffPct": 11.43,
+          "changedPxPct": 24.65,
+          "duringPreloader": false
+        }
+      ],
+      "outsidePreloaderSpikes": [
+        {
+          "frameIndex": 10,
+          "ms": 6524,
+          "prevMs": 6252,
+          "meanDiffPct": 4.98,
+          "changedPxPct": 10.64,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 11,
+          "ms": 6777,
+          "prevMs": 6524,
+          "meanDiffPct": 10.93,
+          "changedPxPct": 18.07,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 12,
+          "ms": 7282,
+          "prevMs": 6777,
+          "meanDiffPct": 8.68,
+          "changedPxPct": 15.68,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 13,
+          "ms": 7600,
+          "prevMs": 7282,
+          "meanDiffPct": 12.91,
+          "changedPxPct": 26.73,
+          "duringPreloader": false
+        },
+        {
+          "frameIndex": 14,
+          "ms": 7985,
+          "prevMs": 7600,
+          "meanDiffPct": 11.43,
+          "changedPxPct": 24.65,
+          "duringPreloader": false
+        }
+      ],
+      "flickers": [],
+      "consoleErrors": []
+    }
+  ]
+}

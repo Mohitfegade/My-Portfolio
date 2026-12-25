@@ -155,7 +155,8 @@ export function LinkedinLeftBlueprint({
             alt={fullName}
             fill
             sizes="76px"
-            loading="eager"
+            loading="lazy"
+            decoding="async"
             onError={() => setImgFailed(true)}
             className="object-cover object-top"
           />
@@ -181,7 +182,7 @@ export function LinkedinLeftBlueprint({
             className="truncate font-sans text-[#14110F]/76"
             style={{ fontSize: c(0.17), marginTop: c(0.03) }}
           >
-            B.Tech CSE, 2nd Year · Full-stack Builder
+            B.Tech CSE · Full-stack Builder
           </p>
 
           <div className="mt-2 flex flex-wrap" style={{ gap: c(0.08) }}>
@@ -291,7 +292,8 @@ function EditorialLinkedinCard({
               alt=""
               fill
               sizes="120px"
-              loading="eager"
+              loading="lazy"
+              decoding="async"
               onError={() => setImgFailed(true)}
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />

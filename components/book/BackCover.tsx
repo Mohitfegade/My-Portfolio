@@ -105,7 +105,7 @@ export function BackCover({ onClose, className = "" }: BackCoverProps) {
             letterSpacing: "0.18em",
           }}
         >
-          {showSiteUrl ? storyData.siteUrl : "MOHIT FEGADE · PUNE"}
+          {showSiteUrl ? storyData.siteUrl : "MOHIT FEGADE · IND"}
         </p>
       </div>
     </div>

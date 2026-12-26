@@ -5,7 +5,7 @@
   "profileUrl": "https://github.com/Mohitfegade",
   "joinedAt": "2025-06-22T14:21:36Z",
   "joinedYear": 2025,
-  "fetchedAt": "2026-12-25T11:12:07.672Z",
+  "fetchedAt": "2026-12-26T10:41:16.859Z",
   "range": {
     "from": "Jun 2025",
     "to": "Dec 2026"
@@ -13,11 +13,11 @@
   "monthsActive": "12 of 12",
   "isSnapshot": true,
   "totals": {
-    "contributions": 167,
-    "commits": 139,
+    "contributions": 169,
+    "commits": 140,
     "pullRequests": 1,
     "issues": 0,
-    "publicRepos": 21,
+    "publicRepos": 22,
     "stars": 5
   },
   "days": [
@@ -4380,6 +4380,10 @@
     {
       "date": "2026-12-25",
       "count": 1
+    },
+    {
+      "date": "2026-12-26",
+      "count": 2
     }
   ],
   "dayCategories": [
@@ -4634,6 +4638,12 @@
       "count": 1,
       "category": "TypeScript",
       "color": "#3178c6"
+    },
+    {
+      "date": "2026-12-26",
+      "count": 2,
+      "category": "JavaScript",
+      "color": "#f1e05a"
     }
   ],
   "categoryTotals": [
@@ -4647,7 +4657,7 @@
       "name": "JavaScript",
       "subtitle": "Repositories & commits",
       "color": "#f1e05a",
-      "count": 50
+      "count": 52
     },
     {
       "name": "TypeScript",
@@ -4674,12 +4684,12 @@
     25,
     13,
     34,
-    13,
+    15,
     36
   ],
-  "activeDays": 42,
+  "activeDays": 43,
   "longestStreak": 3,
-  "currentStreak": 1,
+  "currentStreak": 2,
   "repos": [
     {
       "name": "dispatchai",
@@ -4722,6 +4732,16 @@
       "updatedAt": "2026-05-23T08:26:45Z"
     },
     {
+      "name": "FingerSnap",
+      "description": "",
+      "url": "https://github.com/Mohitfegade/FingerSnap",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-26T09:35:55Z"
+    },
+    {
       "name": "Weather-App",
       "description": "Weather application using Java Servlet, JSP and OpenWeather API",
       "url": "https://github.com/Mohitfegade/Weather-App",
@@ -4730,38 +4750,28 @@
       "stars": 0,
       "forks": 0,
       "updatedAt": "2026-12-11T15:26:46Z"
-    },
-    {
-      "name": "My-Portfolio",
-      "description": "My personal space to showcase my work, skills, projects, and professional journey while connecting with opportunities worldwide.",
-      "url": "https://github.com/Mohitfegade/My-Portfolio",
-      "language": "TypeScript",
-      "languageColor": "#3178c6",
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2026-12-10T04:27:57Z"
     }
   ],
   "languages": [
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "share": 0.6111
+      "share": 0.6316
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "share": 0.2222
+      "share": 0.2105
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "share": 0.1111
+      "share": 0.1053
     },
     {
       "name": "Java",
       "color": "#b07219",
-      "share": 0.0556
+      "share": 0.0526
     }
   ]
 }

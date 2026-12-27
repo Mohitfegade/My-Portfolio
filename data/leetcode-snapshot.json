@@ -2,27 +2,27 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2379398,
+  "ranking": 2263763,
   "solved": {
-    "all": 66,
-    "easy": 31,
-    "medium": 34,
-    "hard": 1
+    "all": 71,
+    "easy": 33,
+    "medium": 36,
+    "hard": 2
   },
   "submissionsByDifficulty": {
-    "all": 133,
-    "easy": 62,
-    "medium": 66,
-    "hard": 5
+    "all": 139,
+    "easy": 65,
+    "medium": 68,
+    "hard": 6
   },
   "totals": {
-    "all": 4152,
-    "easy": 982,
-    "medium": 2166,
-    "hard": 1004
+    "all": 4156,
+    "easy": 983,
+    "medium": 2168,
+    "hard": 1005
   },
-  "acceptanceRate": 60.9,
-  "totalSubmissions": 133,
+  "acceptanceRate": 62.6,
+  "totalSubmissions": 139,
   "days": [
     {
       "date": "2026-04-04",
@@ -182,10 +182,14 @@
     },
     {
       "date": "2026-12-26",
-      "count": 3
+      "count": 7
+    },
+    {
+      "date": "2026-12-27",
+      "count": 2
     }
   ],
-  "activeDays": 40,
+  "activeDays": 41,
   "currentStreak": 13,
   "longestStreak": 13,
   "weekdayTotals": [
@@ -194,8 +198,8 @@
     7,
     44,
     15,
-    21,
-    21
+    25,
+    23
   ],
   "badges": [],
   "topicCounts": [
@@ -213,15 +217,15 @@
     },
     {
       "name": "Two Pointers",
+      "count": 17
+    },
+    {
+      "name": "Linked List",
       "count": 13
     },
     {
       "name": "Hash Table",
-      "count": 8
-    },
-    {
-      "name": "Linked List",
-      "count": 8
+      "count": 11
     },
     {
       "name": "Sorting",
@@ -232,11 +236,11 @@
       "count": 6
     },
     {
-      "name": "Matrix",
-      "count": 5
+      "name": "Recursion",
+      "count": 6
     },
     {
-      "name": "Recursion",
+      "name": "Matrix",
       "count": 5
     },
     {
@@ -276,6 +280,6 @@
       "count": 1
     }
   ],
-  "fetchedAt": "2026-12-26T10:47:31.214Z",
+  "fetchedAt": "2026-12-27T10:55:35.825Z",
   "isSnapshot": true
 }

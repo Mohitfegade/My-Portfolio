@@ -2,16 +2,16 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2221053,
+  "ranking": 2138862,
   "solved": {
-    "all": 73,
-    "easy": 34,
+    "all": 77,
+    "easy": 38,
     "medium": 37,
     "hard": 2
   },
   "submissionsByDifficulty": {
-    "all": 141,
-    "easy": 66,
+    "all": 146,
+    "easy": 71,
     "medium": 69,
     "hard": 6
   },
@@ -21,8 +21,8 @@
     "medium": 2168,
     "hard": 1005
   },
-  "acceptanceRate": 63.1,
-  "totalSubmissions": 141,
+  "acceptanceRate": 63.7,
+  "totalSubmissions": 146,
   "days": [
     {
       "date": "2026-04-04",
@@ -191,14 +191,18 @@
     {
       "date": "2026-12-28",
       "count": 1
+    },
+    {
+      "date": "2026-12-29",
+      "count": 5
     }
   ],
-  "activeDays": 42,
+  "activeDays": 43,
   "currentStreak": 13,
   "longestStreak": 13,
   "weekdayTotals": [
     10,
-    16,
+    21,
     7,
     44,
     15,
@@ -209,7 +213,7 @@
   "topicCounts": [
     {
       "name": "Array",
-      "count": 43
+      "count": 45
     },
     {
       "name": "Binary Search",
@@ -217,11 +221,11 @@
     },
     {
       "name": "Two Pointers",
-      "count": 18
+      "count": 19
     },
     {
       "name": "Math",
-      "count": 17
+      "count": 18
     },
     {
       "name": "Linked List",
@@ -233,27 +237,31 @@
     },
     {
       "name": "Sorting",
-      "count": 9
+      "count": 10
     },
     {
       "name": "Recursion",
-      "count": 7
+      "count": 8
     },
     {
       "name": "Dynamic Programming",
       "count": 6
     },
     {
+      "name": "Greedy",
+      "count": 6
+    },
+    {
+      "name": "Divide and Conquer",
+      "count": 5
+    },
+    {
       "name": "Matrix",
       "count": 5
     },
     {
-      "name": "Divide and Conquer",
-      "count": 4
-    },
-    {
-      "name": "Greedy",
-      "count": 4
+      "name": "Bit Manipulation",
+      "count": 3
     },
     {
       "name": "Simulation",
@@ -268,10 +276,6 @@
       "count": 2
     },
     {
-      "name": "Bit Manipulation",
-      "count": 1
-    },
-    {
       "name": "Game Theory",
       "count": 1
     },
@@ -284,6 +288,6 @@
       "count": 1
     }
   ],
-  "fetchedAt": "2026-12-28T12:45:12.939Z",
+  "fetchedAt": "2026-12-29T11:57:10.860Z",
   "isSnapshot": true
 }

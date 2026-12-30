@@ -2,27 +2,27 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2138862,
+  "ranking": 2119734,
   "solved": {
-    "all": 77,
+    "all": 78,
     "easy": 38,
-    "medium": 37,
+    "medium": 38,
     "hard": 2
   },
   "submissionsByDifficulty": {
-    "all": 146,
+    "all": 147,
     "easy": 71,
-    "medium": 69,
+    "medium": 70,
     "hard": 6
   },
   "totals": {
-    "all": 4156,
+    "all": 4157,
     "easy": 983,
     "medium": 2168,
-    "hard": 1005
+    "hard": 1006
   },
-  "acceptanceRate": 63.7,
-  "totalSubmissions": 146,
+  "acceptanceRate": 63.9,
+  "totalSubmissions": 147,
   "days": [
     {
       "date": "2026-04-04",
@@ -195,15 +195,19 @@
     {
       "date": "2026-12-29",
       "count": 5
+    },
+    {
+      "date": "2026-12-30",
+      "count": 1
     }
   ],
-  "activeDays": 43,
+  "activeDays": 44,
   "currentStreak": 13,
   "longestStreak": 13,
   "weekdayTotals": [
     10,
     21,
-    7,
+    8,
     44,
     15,
     25,
@@ -213,7 +217,7 @@
   "topicCounts": [
     {
       "name": "Array",
-      "count": 45
+      "count": 46
     },
     {
       "name": "Binary Search",
@@ -245,11 +249,11 @@
     },
     {
       "name": "Dynamic Programming",
-      "count": 6
+      "count": 7
     },
     {
       "name": "Greedy",
-      "count": 6
+      "count": 7
     },
     {
       "name": "Divide and Conquer",
@@ -288,6 +292,6 @@
       "count": 1
     }
   ],
-  "fetchedAt": "2026-12-29T11:57:10.860Z",
+  "fetchedAt": "2026-12-30T11:30:34.400Z",
   "isSnapshot": true
 }

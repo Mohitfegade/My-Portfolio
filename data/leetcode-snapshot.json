@@ -2,17 +2,17 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2082242,
+  "ranking": 2045568,
   "solved": {
-    "all": 80,
+    "all": 82,
     "easy": 38,
-    "medium": 40,
+    "medium": 42,
     "hard": 2
   },
   "submissionsByDifficulty": {
-    "all": 149,
+    "all": 153,
     "easy": 71,
-    "medium": 72,
+    "medium": 76,
     "hard": 6
   },
   "totals": {
@@ -21,8 +21,8 @@
     "medium": 2168,
     "hard": 1006
   },
-  "acceptanceRate": 64.4,
-  "totalSubmissions": 149,
+  "acceptanceRate": 64.1,
+  "totalSubmissions": 153,
   "days": [
     {
       "date": "2026-04-04",
@@ -203,9 +203,13 @@
     {
       "date": "2026-12-31",
       "count": 2
+    },
+    {
+      "date": "2027-01-01",
+      "count": 4
     }
   ],
-  "activeDays": 45,
+  "activeDays": 46,
   "currentStreak": 13,
   "longestStreak": 13,
   "weekdayTotals": [
@@ -213,7 +217,7 @@
     21,
     8,
     46,
-    15,
+    19,
     25,
     24
   ],
@@ -221,14 +225,14 @@
   "topicCounts": [
     {
       "name": "Array",
-      "count": 48
-    },
-    {
-      "name": "Binary Search",
-      "count": 19
+      "count": 50
     },
     {
       "name": "Two Pointers",
+      "count": 20
+    },
+    {
+      "name": "Binary Search",
       "count": 19
     },
     {
@@ -240,19 +244,19 @@
       "count": 15
     },
     {
+      "name": "Sorting",
+      "count": 13
+    },
+    {
       "name": "Hash Table",
       "count": 11
     },
     {
-      "name": "Sorting",
-      "count": 11
+      "name": "Greedy",
+      "count": 9
     },
     {
       "name": "Dynamic Programming",
-      "count": 8
-    },
-    {
-      "name": "Greedy",
       "count": 8
     },
     {
@@ -296,6 +300,6 @@
       "count": 1
     }
   ],
-  "fetchedAt": "2026-12-31T11:52:07.854Z",
+  "fetchedAt": "2027-01-01T12:05:13.670Z",
   "isSnapshot": true
 }

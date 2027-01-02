@@ -2,17 +2,17 @@
   "username": "Mohit_fegade",
   "profileUrl": "https://leetcode.com/u/Mohit_fegade/",
   "avatarUrl": "https://assets.leetcode.com/users/Mohit_fegade/avatar_1779082655.png",
-  "ranking": 2045568,
+  "ranking": 2028265,
   "solved": {
-    "all": 82,
+    "all": 83,
     "easy": 38,
-    "medium": 42,
+    "medium": 43,
     "hard": 2
   },
   "submissionsByDifficulty": {
-    "all": 153,
-    "easy": 71,
-    "medium": 76,
+    "all": 160,
+    "easy": 72,
+    "medium": 82,
     "hard": 6
   },
   "totals": {
@@ -21,8 +21,8 @@
     "medium": 2168,
     "hard": 1006
   },
-  "acceptanceRate": 64.1,
-  "totalSubmissions": 153,
+  "acceptanceRate": 63.7,
+  "totalSubmissions": 160,
   "days": [
     {
       "date": "2026-04-04",
@@ -207,9 +207,13 @@
     {
       "date": "2027-01-01",
       "count": 4
+    },
+    {
+      "date": "2027-01-02",
+      "count": 7
     }
   ],
-  "activeDays": 46,
+  "activeDays": 47,
   "currentStreak": 13,
   "longestStreak": 13,
   "weekdayTotals": [
@@ -218,14 +222,14 @@
     8,
     46,
     19,
-    25,
+    32,
     24
   ],
   "badges": [],
   "topicCounts": [
     {
       "name": "Array",
-      "count": 50
+      "count": 51
     },
     {
       "name": "Two Pointers",
@@ -252,12 +256,12 @@
       "count": 11
     },
     {
-      "name": "Greedy",
+      "name": "Dynamic Programming",
       "count": 9
     },
     {
-      "name": "Dynamic Programming",
-      "count": 8
+      "name": "Greedy",
+      "count": 9
     },
     {
       "name": "Recursion",
@@ -300,6 +304,6 @@
       "count": 1
     }
   ],
-  "fetchedAt": "2027-01-01T12:05:13.670Z",
+  "fetchedAt": "2027-01-02T11:02:58.557Z",
   "isSnapshot": true
 }
